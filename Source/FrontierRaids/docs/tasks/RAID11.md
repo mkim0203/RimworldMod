@@ -1,4 +1,4 @@
-# Frontier Raids — 습격 11 - 구현 보류
+﻿# Frontier Raids — 습격 11 - 구현 보류
 
 > TASK.md에서 분리한 습격 하나의 요구사항입니다(원문 그대로). 공통 규칙은 [COMMON.md](COMMON.md), 구조·클래스·미정 항목은 [../CONTEXT.md](../CONTEXT.md)를 함께 보세요.
 
@@ -18,3 +18,15 @@
 - 구현: (없음)
 - 결정: 2026-12-20 보류 유지 (사용자 결정)
 - 남은 일: (없음)
+
+## 메모 (2026-12-20 CONTEXT.md에서 옮김)
+
+| # | 이름 | 상태 | 필요 DLC (2026-12-20 검토, 위키 기준) | 핵심 동작 |
+|---|---|---|---|---|
+| 11 | 아이템 탈취 | **보류** | 코어, 파괴용 망치가 브리치 도끼면 Ideology일 수 있음 [추측] | 보호막 벨트 + 파괴용 망치. 대기 후 고주스 사용, 침대 파괴, 아이템 탈취 후 도주. 정착민은 공격하지 않음 |
+
+| # | 보류 이유 | 해제 조건 |
+|---|---|---|
+| 11 아이템 탈취 | 대기→고주스→침대 파괴→탈취→도주 AI를 직접 만들어야 하고, 정착민 반격까지 막아야 함 | **사용자 결정으로 보류 유지** |
+
+필요한 RimWorld 클래스·Def (작성 당시 [추측]): **습격 11**: `ThingDef "Apparel_ShieldBelt"`, `"GoJuice"`, `Thing.Ingested` 또는 `JobDefOf.Ingest`, 파괴용 망치 = `MeleeWeapon_BreachAxe`(?), `LordJob`(`LordJob_Steal`, `LordJob_AssaultColony` 계열), `LordToil`, `JobDefOf.AttackMelee`(침대 대상), `Building_Bed`.

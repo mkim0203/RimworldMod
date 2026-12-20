@@ -5,21 +5,22 @@
 상태 값: 대기 / 진행 중 / 완료 / 보류. 습격 작업을 시작하거나 끝내면 이 표의 상태만 바꿉니다.
 
 - 공통 규칙(발동 조건 5,000점, 중간 포인트 정의, 모드 옵션): [tasks/COMMON.md](tasks/COMMON.md)
+- 공통 코드 위치(부모 클래스, 염색, 설정, 여러 습격이 쓰는 패치): [tasks/COMMON_CODE.md](tasks/COMMON_CODE.md)
 - 구조·클래스·빌드·미정 항목 요약: [CONTEXT.md](CONTEXT.md)
 
-| # | 파일 | 상태 | 요약 |
-|---|---|---|---|
-| 1 | [tasks/RAID01.md](tasks/RAID01.md) | 완료 | 특제 무기 습격. |
-| 2 | [tasks/RAID02.md](tasks/RAID02.md) | 완료 | 사격 전문가+사수 감독 |
-| 3 | [tasks/RAID03.md](tasks/RAID03.md) | 완료 | 근접 전문가+광폭화 |
-| 4 | [tasks/RAID04.md](tasks/RAID04.md) | 완료 | 크립조이너 모조먼지 방출(Shambler dust/raise)  을 사용한 습격 |
-| 5 | [tasks/RAID05.md](tasks/RAID05.md) | 완료 | 포탑 배낭(Turret pack) 을 활용한 습격 |
-| 6 | [tasks/RAID06.md](tasks/RAID06.md) | 보류 | 모조생명 등짐(Deadlife pack), 모조생명 포탄(Deadlife shell)+폰 사망시 폭발 |
-| 7 | [tasks/RAID07.md](tasks/RAID07.md) | 완료 | 정신 파동기(Psychic animal pulser) + 식인동물 습격 |
-| 8 | [tasks/RAID08.md](tasks/RAID08.md) | 완료 | 생체변이 파동기(Biomutation pulser) |
-| 9 | [tasks/RAID09.md](tasks/RAID09.md) | 완료 | 1회성 신규 새력 등장 메카+혼합종족+아노말리+곤충 등 혼합 습격 |
-| 10 | [tasks/RAID10.md](tasks/RAID10.md) | 완료 | 2세력간 서로 싸우는 전투가 내 거주지에서 진행 이벤트 |
-| 11 | [tasks/RAID11.md](tasks/RAID11.md) | 보류 | 아이템 탈취 습격 |
-| 12 | [tasks/RAID12.md](tasks/RAID12.md) | 완료 | 부자연적 재생 습격(급속 재생 폰) |
-| 13 | [tasks/RAID13.md](tasks/RAID13.md) | 완료 | 생귀오파지 분노(임프 + 생귀오파지) |
-| 14 | [tasks/RAID14.md](tasks/RAID14.md) | 완료 | 속에서 우러나오는 분사(화염·산성 분사 유전자) |
+| # | 요구사항 | 코드 위치 | 상태 | 요약 |
+|---|---|---|---|---|
+| 1 | [tasks/RAID01.md](tasks/RAID01.md) | [tasks/RAID01_CODE.md](tasks/RAID01_CODE.md) | 완료 | 특제 무기 습격. |
+| 2 | [tasks/RAID02.md](tasks/RAID02.md) | [tasks/RAID02_CODE.md](tasks/RAID02_CODE.md) | 완료 | 사격 전문가+사수 감독 |
+| 3 | [tasks/RAID03.md](tasks/RAID03.md) | [tasks/RAID03_CODE.md](tasks/RAID03_CODE.md) | 완료 | 근접 전문가+광폭화 |
+| 4 | [tasks/RAID04.md](tasks/RAID04.md) | [tasks/RAID04_CODE.md](tasks/RAID04_CODE.md) | 완료 | 크립조이너 모조먼지 방출(Shambler dust/raise)  을 사용한 습격 |
+| 5 | [tasks/RAID05.md](tasks/RAID05.md) | [tasks/RAID05_CODE.md](tasks/RAID05_CODE.md) | 완료 | 포탑 배낭(Turret pack) 을 활용한 습격 |
+| 6 | [tasks/RAID06.md](tasks/RAID06.md) | - | 보류 | 모조생명 등짐(Deadlife pack), 모조생명 포탄(Deadlife shell)+폰 사망시 폭발 |
+| 7 | [tasks/RAID07.md](tasks/RAID07.md) | [tasks/RAID07_CODE.md](tasks/RAID07_CODE.md) | 완료 | 정신 파동기(Psychic animal pulser) + 식인동물 습격 |
+| 8 | [tasks/RAID08.md](tasks/RAID08.md) | [tasks/RAID08_CODE.md](tasks/RAID08_CODE.md) | 완료 | 생체변이 파동기(Biomutation pulser) |
+| 9 | [tasks/RAID09.md](tasks/RAID09.md) | [tasks/RAID09_CODE.md](tasks/RAID09_CODE.md) | 완료 | 1회성 신규 새력 등장 메카+혼합종족+아노말리+곤충 등 혼합 습격 |
+| 10 | [tasks/RAID10.md](tasks/RAID10.md) | [tasks/RAID10_CODE.md](tasks/RAID10_CODE.md) | 완료 | 2세력간 서로 싸우는 전투가 내 거주지에서 진행 이벤트 |
+| 11 | [tasks/RAID11.md](tasks/RAID11.md) | - | 보류 | 아이템 탈취 습격 |
+| 12 | [tasks/RAID12.md](tasks/RAID12.md) | [tasks/RAID12_CODE.md](tasks/RAID12_CODE.md) | 완료 | 부자연적 재생 습격(급속 재생 폰) |
+| 13 | [tasks/RAID13.md](tasks/RAID13.md) | [tasks/RAID13_CODE.md](tasks/RAID13_CODE.md) | 완료 | 생귀오파지 분노(임프 + 생귀오파지) |
+| 14 | [tasks/RAID14.md](tasks/RAID14.md) | [tasks/RAID14_CODE.md](tasks/RAID14_CODE.md) | 완료 | 속에서 우러나오는 분사(화염·산성 분사 유전자) |
