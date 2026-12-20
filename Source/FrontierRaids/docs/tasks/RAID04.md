@@ -21,3 +21,4 @@
 - 추가 (2026-12-20 사용자): 모조생명 먼지 방출 능력을 가진 적대 폰(크립조이너 습격자) 몸 중앙에 그 능력 아이콘(`AbilityDef.uiIcon`, 흰색) 표시. `SpecialistIconDrawer`(습격 2·3 아이콘과 같은 방식).
 - 오류 수정 (2026-12-20 게임 테스트): 습격 4가 가끔 발생하지 않음. `PawnGenerator.GeneratePawn`은 생성에 계속 실패하면 null을 돌려주거나 예외를 다시 던짐(IL 확인) → 크립조이너 생성 실패 시 null이 습격 목록에 들어가 습격 전체가 실패할 수 있었음. → `SwapCreepjoiners`가 예외·null이면 원래 습격자를 그대로 둠. 함께 보고된 "Could not get new name (CC_NamerPerson_Chapchu)" 로그는 다른 모드(Chapchu 습격 동행 + Kimchianz 이름 규칙)의 오류 로그이며 습격을 멈추지 않음(Chapchu 소스 확인). Chapchu는 적대 인간형 습격마다 1~2명을 자기 종족으로 바꾸므로 크립조이너가 바뀔 수도 있음(그때는 능력이 일반 습격자에게 감).
 - 남은 일: 게임 안 테스트.
+- 구조 변경 (2026-12-20, 습격 13 구현): 바꿔치기를 공용으로 바꿈. `Patch_PawnGroupMakerUtility_GeneratePawns.SetSwap(비율, 최대, 생성 함수)`에 크립조이너 생성 함수(`MakeCreepjoiner`)를 넘김. 동작은 같음.

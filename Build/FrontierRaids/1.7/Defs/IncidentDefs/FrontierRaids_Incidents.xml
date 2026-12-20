@@ -146,4 +146,52 @@
     </modExtensions>
   </IncidentDef>
 
+  <IncidentDef ParentName="FrontierRaidBase">
+    <defName>FrontierRaid_UnnaturalRegeneration</defName>
+    <label>부자연적 재생 습격</label>
+    <description>습격자 일부(5%, 최대 10명)가 급속 재생 능력을 가지고 등장합니다. 저장된 재생력이 바닥날 때까지 상처를 빠르게 회복하고 쓰러지지 않습니다.</description>
+    <workerClass>FrontierRaids.IncidentWorker_RaidUnnaturalRegeneration</workerClass>
+    <modExtensions>
+      <li Class="FrontierRaids.FrontierRaidExtension">
+        <raidNumber>12</raidNumber>
+        <requiredPackageIds>
+          <li>Ludeon.RimWorld.Anomaly</li>
+        </requiredPackageIds>
+        <letterExtraText>선호하는 색으로 옷과 머리를 물들인 습격자들은 부자연스러운 재생력을 지니고 있습니다. 재생력이 바닥날 때까지 상처가 빠르게 아물고 죽지 않습니다.</letterExtraText>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <IncidentDef ParentName="FrontierRaidBase">
+    <defName>FrontierRaid_SanguophageFury</defName>
+    <label>생귀오파지 분노</label>
+    <description>습격자 일부(5%, 최대 20명)가 생귀오파지 유전자를 지닌 임프로 등장합니다.</description>
+    <workerClass>FrontierRaids.IncidentWorker_RaidSanguophageFury</workerClass>
+    <modExtensions>
+      <li Class="FrontierRaids.FrontierRaidExtension">
+        <raidNumber>13</raidNumber>
+        <requiredPackageIds>
+          <li>Ludeon.RimWorld.Biotech</li>
+        </requiredPackageIds>
+        <letterExtraText>습격자 무리에 생귀오파지의 피를 이은 임프들이 섞여 있습니다. 선호하는 색으로 옷과 머리를 물들인 자들입니다.</letterExtraText>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <IncidentDef ParentName="FrontierRaidBase">
+    <defName>FrontierRaid_InnerSpew</defName>
+    <label>속에서 우러나오는 분사</label>
+    <description>습격자 일부(10%, 최대 30명)가 화염 분사 또는 산성 분사 유전자를 가지고 등장합니다. 화염 분사는 붉은색, 산성 분사는 녹색으로 옷과 머리를 물들였습니다.</description>
+    <workerClass>FrontierRaids.IncidentWorker_RaidInnerSpew</workerClass>
+    <modExtensions>
+      <li Class="FrontierRaids.FrontierRaidExtension">
+        <raidNumber>14</raidNumber>
+        <requiredPackageIds>
+          <li>Ludeon.RimWorld.Biotech</li>
+        </requiredPackageIds>
+        <letterExtraText>붉게 물들인 습격자는 화염을, 녹색으로 물들인 습격자는 산을 뿜어냅니다.</letterExtraText>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
 </Defs>

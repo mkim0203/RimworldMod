@@ -20,6 +20,20 @@ namespace FrontierRaids
             return base.FactionCanBeGroupSource(f, parms, desperate) && f.def.humanlikeFaction;
         }
 
+        // 2026-12-20 사용자 요청: 특제 무기는 원거리만이라 근접 전용 편성(예: 부족 근접 편성)은 뽑지 않음(습격 2와 같은 방식).
+        protected override bool TryExecuteWorker(IncidentParms parms)
+        {
+            Patch_PawnGroupMakerUtility_TryGetRandomPawnGroupMaker.requiredGroup = Patch_PawnGroupMakerUtility_TryGetRandomPawnGroupMaker.HasRangedKind;
+            try
+            {
+                return base.TryExecuteWorker(parms);
+            }
+            finally
+            {
+                Patch_PawnGroupMakerUtility_TryGetRandomPawnGroupMaker.requiredGroup = null;
+            }
+        }
+
         protected override void ApplyRaidEffect(IncidentParms parms, Map map, List<Pawn> pawns)
         {
             List<ThingDef> uniqueWeapons = DefDatabase<ThingDef>.AllDefs

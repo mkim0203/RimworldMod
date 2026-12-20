@@ -70,7 +70,7 @@ namespace FrontierRaids
             }
         }
 
-        // 습격 1, 2, 3 공통: 입은 옷과 머리카락을 폰 본인의 선호색으로 염색합니다.
+        // 습격 1, 2, 3, 12, 13 공통: 입은 옷과 머리카락을 폰 본인의 선호색으로 염색합니다.
         public static void DyeApparelFavoriteColor(Pawn pawn)
         {
             ColorDef favorite = pawn.story?.favoriteColor;
@@ -79,14 +79,23 @@ namespace FrontierRaids
                 return;
             }
 
-            // 2026-12-20 사용자: 머리카락도 선호색으로 염색.
-            pawn.story.HairColor = favorite.color;
+            DyeApparelAndHair(pawn, favorite.color);
+        }
+
+        // 입은 옷과 머리카락을 지정한 색으로 염색합니다(습격 14는 분사 종류별 색).
+        public static void DyeApparelAndHair(Pawn pawn, UnityEngine.Color color)
+        {
+            // 2026-12-20 사용자: 머리카락도 염색.
+            if (pawn.story != null)
+            {
+                pawn.story.HairColor = color;
+            }
 
             if (pawn.apparel != null)
             {
                 foreach (Apparel apparel in pawn.apparel.WornApparel)
                 {
-                    apparel.TryGetComp<CompColorable>()?.SetColor(favorite.color);
+                    apparel.TryGetComp<CompColorable>()?.SetColor(color);
                 }
             }
 

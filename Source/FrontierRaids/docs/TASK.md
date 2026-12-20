@@ -1,4 +1,4 @@
-# 변경계 습격 모드 Frontier Raids — 작업 목록
+﻿# 변경계 습격 모드 Frontier Raids — 작업 목록
 
 요구사항을 습격별 파일로 나눴습니다. 작업할 때는 해당 습격 파일 하나와 공통 규칙만 읽으세요.
 
@@ -20,3 +20,6 @@
 | 9 | [tasks/RAID09.md](tasks/RAID09.md) | 완료 | 1회성 신규 새력 등장 메카+혼합종족+아노말리+곤충 등 혼합 습격 |
 | 10 | [tasks/RAID10.md](tasks/RAID10.md) | 완료 | 2세력간 서로 싸우는 전투가 내 거주지에서 진행 이벤트 |
 | 11 | [tasks/RAID11.md](tasks/RAID11.md) | 보류 | 아이템 탈취 습격 |
+| 12 | [tasks/RAID12.md](tasks/RAID12.md) | 완료 | 부자연적 재생 습격(급속 재생 폰) |
+| 13 | [tasks/RAID13.md](tasks/RAID13.md) | 완료 | 생귀오파지 분노(임프 + 생귀오파지) |
+| 14 | [tasks/RAID14.md](tasks/RAID14.md) | 완료 | 속에서 우러나오는 분사(화염·산성 분사 유전자) |

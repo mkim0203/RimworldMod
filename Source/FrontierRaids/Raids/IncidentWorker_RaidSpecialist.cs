@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
 using Verse;
@@ -26,8 +26,19 @@ namespace FrontierRaids
                 parms.faction = band;
             }
 
-            return base.TryExecuteWorker(parms);
+            // 2026-12-20 사용자 요청: 전문가가 나올 수 없는 편성(습격 2는 근접 전용, 습격 3은 원거리 전용)은 뽑지 않음.
+            Patch_PawnGroupMakerUtility_TryGetRandomPawnGroupMaker.requiredGroup = GroupFits;
+            try
+            {
+                return base.TryExecuteWorker(parms);
+            }
+            finally
+            {
+                Patch_PawnGroupMakerUtility_TryGetRandomPawnGroupMaker.requiredGroup = null;
+            }
         }
+
+        protected abstract bool GroupFits(PawnGroupMaker group);
 
         private static Faction GetOrCreateSpecialistFaction()
         {
@@ -161,6 +172,9 @@ namespace FrontierRaids
         protected override int DelayAfterArrivalTicks => 300;
         protected override bool WaitUntilCombat => false;
 
+        // 원거리 무기를 드는 폰 종류가 있는 편성만(근접 전용 편성 제외).
+        protected override bool GroupFits(PawnGroupMaker group) => Patch_PawnGroupMakerUtility_TryGetRandomPawnGroupMaker.HasRangedKind(group);
+
         protected override bool IsCandidate(Pawn pawn)
         {
             return pawn.equipment?.Primary != null && pawn.equipment.Primary.def.IsRangedWeapon
@@ -175,6 +189,9 @@ namespace FrontierRaids
         protected override string AbilityDefName => "BerserkTrance";
         protected override int DelayAfterArrivalTicks => 0;
         protected override bool WaitUntilCombat => true;
+
+        // 근접 무기나 맨손인 폰 종류가 있는 편성만(원거리 전용 편성 제외).
+        protected override bool GroupFits(PawnGroupMaker group) => Patch_PawnGroupMakerUtility_TryGetRandomPawnGroupMaker.HasMeleeKind(group);
 
         // 근접 무기를 들었거나 맨손인 폰. 근접 전문가 역할은 원거리 무기를 금지하기 때문입니다.
         protected override bool IsCandidate(Pawn pawn)

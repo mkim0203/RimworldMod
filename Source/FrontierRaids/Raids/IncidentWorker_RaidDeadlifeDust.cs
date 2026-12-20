@@ -20,21 +20,34 @@ namespace FrontierRaids
 
         protected override bool TryExecuteWorker(IncidentParms parms)
         {
-            Patch_PawnGroupMakerUtility_GeneratePawns.creepjoinerSwapFraction = SelectFraction;
-            Patch_PawnGroupMakerUtility_GeneratePawns.creepjoinerSwapMax = MaxSelected;
+            Patch_PawnGroupMakerUtility_GeneratePawns.SetSwap(SelectFraction, MaxSelected, MakeCreepjoiner);
             try
             {
                 return base.TryExecuteWorker(parms);
             }
             finally
             {
-                Patch_PawnGroupMakerUtility_GeneratePawns.creepjoinerSwapFraction = 0f;
+                Patch_PawnGroupMakerUtility_GeneratePawns.ClearSwap();
             }
+        }
+
+        // 원래 습격자 대신 같은 세력의 크립조이너 폰(형태는 CanOccurRandomly, Weight 가중)을 만듭니다.
+        private static Pawn MakeCreepjoiner(Pawn original, Faction faction)
+        {
+            List<CreepJoinerFormKindDef> forms = DefDatabase<CreepJoinerFormKindDef>.AllDefs.Where(f => f.CanOccurRandomly).ToList();
+            if (forms.Count == 0)
+            {
+                return null;
+            }
+
+            Pawn creepjoiner = PawnGenerator.GeneratePawn(forms.RandomElementByWeight(f => f.Weight), faction, null);
+            CreepjoinerRaiderUtility.Prepare(creepjoiner);
+            return creepjoiner;
         }
 
         protected override void ApplyRaidEffect(IncidentParms parms, Map map, List<Pawn> pawns)
         {
-            Patch_PawnGroupMakerUtility_GeneratePawns.creepjoinerSwapFraction = 0f;
+            Patch_PawnGroupMakerUtility_GeneratePawns.ClearSwap();
 
             AbilityDef abilityDef = DefDatabase<AbilityDef>.GetNamedSilentFail("ReleaseDeadlifeDust");
             if (abilityDef == null)

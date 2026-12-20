@@ -24,3 +24,4 @@
 - 오류 수정 (2026-12-20 게임 테스트): 사수 감독이 본인에게만 적용됨. 원인: 원래 게임 `MarksmanCommand` 헤디프의 주변 버프(`HediffComp_GiveHediffsInRange`)가 `onlyTargetColonists=true`라 플레이어 정착민만 대상. → `SpecialistAuraUtility`가 30틱마다 전문가 세력의 사수 감독 시전자 주변(9.9칸) 같은 세력 인간형에게 `MarksmanCommandBuff`를 주고 연결선·지속시간을 갱신(원래 게임과 같은 버프·범위).
 - 추가 (2026-12-20 사용자): 옷과 함께 머리카락도 선호색으로 염색(`FrontierRaidUtility.DyeApparelFavoriteColor`에서 `story.HairColor` 설정).
 - 남은 일: 게임 안 테스트.
+- 편성 제한 (2026-12-20 사용자 요청): 근접 전용 편성이 뽑히면 사격 전문가가 나올 수 없어 제외. `Patch_PawnGroupMakerUtility_TryGetRandomPawnGroupMaker`가 이 습격 동안 원거리 무기(폰 종류의 weaponTags로 판정)를 드는 폰 종류가 있는 편성만 남기고, 게임과 같은 commonality 가중치로 다시 고름. 맞는 편성이 없으면 원래 편성 유지.

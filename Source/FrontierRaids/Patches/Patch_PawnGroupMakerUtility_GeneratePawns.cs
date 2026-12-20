@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
 using RimWorld;
@@ -11,7 +11,7 @@ namespace FrontierRaids
     //   결과를 인간형 1명으로 줄입니다. 결과는 지연 실행 목록이라 나머지 폰은 아예 만들어지지 않습니다.
     // 이유 2 (습격 9): 숨은 혼합 세력의 습격 폰을 만들 때, 참여 세력마다 그 세력의 편성으로 폰을 만들어
     //   혼합 세력 소속으로 옮긴 목록으로 바꿉니다.
-    // 이유 3 (습격 4): 습격자 일부를 같은 세력의 크립조이너 폰으로 바꿔치기합니다(인원 그대로).
+    // 이유 3 (습격 4, 13): 습격자 일부를 같은 세력의 다른 폰(크립조이너, 임프 생귀오파지)으로 바꿔치기합니다(인원 그대로).
     // 플래그가 꺼져 있으면(다른 모든 습격) 아무것도 바꾸지 않습니다.
     [HarmonyPatch(typeof(PawnGroupMakerUtility), nameof(PawnGroupMakerUtility.GeneratePawns))]
     public static class Patch_PawnGroupMakerUtility_GeneratePawns
@@ -44,59 +44,93 @@ namespace FrontierRaids
                 __result = __result.Where(p => p.RaceProps.Humanlike).Take(1);
             }
 
-            if (creepjoinerSwapFraction > 0f && __result != null && parms?.faction != null)
+            if (swapFraction > 0f && swapFactory != null && __result != null && parms?.faction != null)
             {
-                __result = SwapCreepjoiners(__result.ToList(), parms.faction);
+                __result = SwapPawns(__result.ToList(), parms.faction);
             }
         }
 
-        // 습격 4: 이 비율(최소 1명, 최대 creepjoinerSwapMax명)만큼 인간형 습격자를 같은 세력의 크립조이너 폰으로 바꿉니다.
-        public static float creepjoinerSwapFraction;
-        public static int creepjoinerSwapMax;
+        // 습격 4, 13: 이 비율(최소 1명, 최대 swapMax명)만큼 인간형 습격자를 swapFactory가 만든 폰으로 바꿉니다(인원 그대로).
+        // swapFactory(원래 폰, 습격 세력)는 새 폰을 돌려주고, 실패하면 null을 돌려줍니다.
+        public static float swapFraction;
+        public static int swapMax;
+        public static System.Func<Pawn, Faction, Pawn> swapFactory;
 
-        private static List<Pawn> SwapCreepjoiners(List<Pawn> pawns, Faction faction)
+        public static void SetSwap(float fraction, int max, System.Func<Pawn, Faction, Pawn> factory)
         {
-            List<CreepJoinerFormKindDef> forms = DefDatabase<CreepJoinerFormKindDef>.AllDefs.Where(f => f.CanOccurRandomly).ToList();
-            if (forms.Count == 0)
-            {
-                return pawns;
-            }
+            swapFraction = fraction;
+            swapMax = max;
+            swapFactory = factory;
+        }
 
-            int count = FrontierRaidUtility.CountByFraction(pawns.Count, creepjoinerSwapFraction, creepjoinerSwapMax);
+        public static void ClearSwap()
+        {
+            swapFraction = 0f;
+            swapFactory = null;
+        }
+
+        private static List<Pawn> SwapPawns(List<Pawn> pawns, Faction faction)
+        {
+            float fraction = swapFraction;
+            int max = swapMax;
+            System.Func<Pawn, Faction, Pawn> factory = swapFactory;
+            int count = FrontierRaidUtility.CountByFraction(pawns.Count, fraction, max);
             List<int> indices = Enumerable.Range(0, pawns.Count)
                 .Where(i => pawns[i].RaceProps.Humanlike)
                 .InRandomOrder()
                 .Take(count)
                 .ToList();
 
-            foreach (int i in indices)
+            // 안쪽에서 폰을 만들 때 이 패치가 다시 걸리지 않게 잠시 끕니다.
+            ClearSwap();
+            try
             {
-                Pawn replaced = pawns[i];
+                foreach (int i in indices)
+                {
+                    Pawn replaced = pawns[i];
 
-                // 2026-12-20 게임 테스트: 습격 4가 가끔 발생하지 않음. 크립조이너 폰 생성은 다른 모드(이름 생성 등)와 겹쳐
-                // 실패하거나(예외 또는 null) 할 수 있고, 그 결과가 목록에 들어가면 습격 전체가 실패함.
-                // → 생성에 실패하면 원래 습격자를 그대로 둡니다(능력은 ApplyRaidEffect의 대체 경로로 일반 습격자에게 감).
-                Pawn creepjoiner = null;
-                try
-                {
-                    creepjoiner = PawnGenerator.GeneratePawn(forms.RandomElementByWeight(f => f.Weight), faction, null);
-                }
-                catch (System.Exception e)
-                {
-                    Log.Warning("[FrontierRaids] Creepjoiner raider generation failed, keeping original raider: " + e.Message);
-                }
+                    // 2026-12-20 게임 테스트: 습격 4가 가끔 발생하지 않음. 폰 생성은 다른 모드(이름 생성 등)와 겹쳐
+                    // 실패하거나(예외 또는 null) 할 수 있고, 그 결과가 목록에 들어가면 습격 전체가 실패함.
+                    // → 생성에 실패하면 원래 습격자를 그대로 둡니다.
+                    Pawn replacement = null;
+                    try
+                    {
+                        replacement = factory(replaced, faction);
+                    }
+                    catch (System.Exception e)
+                    {
+                        Log.Warning("[FrontierRaids] Raider replacement failed, keeping original raider: " + e.Message);
+                    }
 
-                if (creepjoiner == null || creepjoiner.Destroyed)
-                {
-                    continue;
-                }
+                    if (replacement == null || replacement.Destroyed || replacement == replaced)
+                    {
+                        continue;
+                    }
 
-                CreepjoinerRaiderUtility.Prepare(creepjoiner);
-                pawns[i] = creepjoiner;
-                if (!replaced.Destroyed)
-                {
-                    Find.WorldPawns.PassToWorld(replaced, RimWorld.Planet.PawnDiscardDecideMode.Discard);
+                    pawns[i] = replacement;
+
+                    // 2026-12-20 저장 경고(otherPawn) 대응: 버리기 전에 남은 습격자(아직 맵·월드에 없어 게임의 정리 대상이 아님)의
+                    // 관계·기억에서 원래 폰을 지웁니다.
+                    foreach (Pawn other in pawns)
+                    {
+                        if (other == replaced || other == null)
+                        {
+                            continue;
+                        }
+
+                        other.needs?.mood?.thoughts?.memories?.RemoveMemoriesWhereOtherPawnIs(replaced);
+                    }
+
+                    replaced.relations?.ClearAllRelations();
+                    if (!replaced.Destroyed)
+                    {
+                        Find.WorldPawns.PassToWorld(replaced, RimWorld.Planet.PawnDiscardDecideMode.Discard);
+                    }
                 }
+            }
+            finally
+            {
+                SetSwap(fraction, max, factory);
             }
 
             return pawns;

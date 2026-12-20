@@ -38,12 +38,16 @@
 ```
 
 Def는 `Build/FrontierRaids/1.7/Defs/IncidentDefs/FrontierRaids_Incidents.xml`에 있습니다(2026-12-20). `Languages/`, `Patches/` 폴더는 아직 없습니다.
-소스 추가 파일(2026-12-20): `FrontierRaidsSettings.cs`, `FrontierRaidExtension.cs`, `FrontierRaidUtility.cs`, `IncidentWorker_FrontierRaid.cs`, `MapComponent_FrontierRaids.cs`, `RaidPawnTask_*.cs`, 습격별 워커는 `Raids/` 폴더.
+소스 추가 파일(2026-12-20, 습격 12~14 워커 `IncidentWorker_RaidUnnaturalRegeneration`·`RaidSanguophageFury`·`RaidInnerSpew` 포함): `FrontierRaidsSettings.cs`, `FrontierRaidExtension.cs`, `FrontierRaidUtility.cs`, `IncidentWorker_FrontierRaid.cs`, `MapComponent_FrontierRaids.cs`, `RaidPawnTask_*.cs`, 습격별 워커는 `Raids/` 폴더.
 
 ## 3. 기존 클래스 [확인됨]
 
 - **`FrontierRaidsStartup`** (`[StaticConstructorOnStartup]`): `new Harmony("mhkim.frontierraids").PatchAll(...)`. 패치는 `Patches/` 폴더.
-- **`Patch_PawnGroupMakerUtility_GeneratePawns`**: Postfix. `limitToSingleHumanlike` 플래그가 켜진 동안만 결과를 인간형 1명으로 줄임(습격 7, 8). `mixedSources`가 있고 대상 세력이 숨은 혼합 세력이면 참여 세력별로 폰을 만들어 혼합 세력으로 옮긴 목록으로 바꿈(습격 9).
+- **`Patch_PawnGroupMakerUtility_GeneratePawns`**: Postfix. `limitToSingleHumanlike` 플래그가 켜진 동안만 결과를 인간형 1명으로 줄임(습격 7, 8). `mixedSources`가 있고 대상 세력이 숨은 혼합 세력이면 참여 세력별로 폰을 만들어 혼합 세력으로 옮긴 목록으로 바꿈(습격 9). `SetSwap(비율, 최대, 생성 함수)`가 켜져 있으면 인간형 습격자 일부를 생성 함수가 만든 폰으로 바꿔치기(습격 4 크립조이너, 습격 13 임프 겸 생귀오파지; 실패 시 원래 폰 유지).
+- **`Patch_Pawn_HealthTracker_AddHediff`**: Prefix. 부위가 null인 `Hediff_MissingPart` 추가를 막음(습격 12 급속 재생 폰이 쓰러질 때 생기던 매 틱 NRE). 저장된 게임은 `MapComponent_FrontierRaids.FinalizeInit`에서 그런 상태를 지움.
+- **`Patch_GameDataSaveLoader_SaveGame`**: Prefix. 저장(수동·자동) 직전에 버려진(Discarded) 폰을 가리키는 관계(`DirectPawnRelation`)·기억(`Thought_Memory`)을 지움("otherPawn … not deep-saved" 경고 방지). 지운 내용과, 어디에도 속하지 않은 폰을 가리키는 관계는 로그로 남김(원인 확인용).
+- **`Patch_PawnGroupMakerUtility_TryGetRandomPawnGroupMaker`**: Postfix. `requiredGroup` 조건이 켜진 동안(습격 1, 2, 3) 조건에 맞지 않는 편성이 뽑히면 맞는 편성 중에서 commonality 가중치로 다시 고름. 습격 1, 2는 원거리 폰 종류가 있는 편성, 습격 3은 근접·맨손 폰 종류가 있는 편성.
+- **`Patch_VisibleRaidPoints_Compat`**: Postfix(호환, 그 모드가 있을 때만 적용). Visible Raid Points의 `IncidentWorkerTypeEnabled(Type)`이 정확한 타입만 비교해 이 모드 습격에 레이드 포인트가 안 보이던 문제. 이 모드 습격 워커는 그 모드의 "적대 습격(RaidEnemy)" 설정을 따름. 다른 포인트 표시 모드는 각자 판정 방식이 달라 일반 호환은 하지 않음(2026-12-20).
 - Def 파일: `Build/FrontierRaids/1.7/Defs/FactionDefs/FrontierRaids_Factions.xml` (숨은 세력: 습격 9 `FrontierRaids_MixedHorde`, 습격 2·3 `FrontierRaids_SpecialistBand` — 해적 상속, 전용 이념, 습격마다 이름 변경).
 - 확인한 게임 동작(IL 호출 목록, 2026-12-20): `IncidentWorker_Raid.TryExecuteWorker`는 `RaidStrategyWorker.SpawnThreats` 또는 `PawnGroupMakerUtility.GeneratePawns` → `PawnsArrivalModeWorker.Arrive` → `PostProcessSpawnedPawns` 순서. `CompUsable.UsedBy`는 `CanBeUsedBy`(Flesh, 도달·예약 확인) 후 `CompUseEffect.DoEffect` 실행.
 - 게임 코드 확인 방법: 이 PC에는 디컴파일 소스가 없음. 스크래치 폴더의 리플렉션 도구로 시그니처와 메서드의 호출 목록(IL)만 봄.
@@ -74,7 +78,7 @@ Def는 `Build/FrontierRaids/1.7/Defs/IncidentDefs/FrontierRaids_Incidents.xml`�
 - 특정 역할 폰은 **의류를 본인 선호색으로 염색** (습격 1, 2, 3).
 - 필요한 DLC가 없으면 그 습격의 on/off 기본값은 off (2026-12-20, COMMON.md). DLC가 여러 개면 모두 있어야 on.
 
-## 5. 습격 11종 (원문: tasks/RAIDnn.md)
+## 5. 습격 14종 (원문: tasks/RAIDnn.md)
 
 | # | 이름 | 상태 | 필요 DLC (2026-12-20 검토, 위키 기준) | 핵심 동작 |
 |---|---|---|---|---|
@@ -89,6 +93,9 @@ Def는 `Build/FrontierRaids/1.7/Defs/IncidentDefs/FrontierRaids_Incidents.xml`�
 | 9 | 1회성 신규 혼합 세력 | 구현 대상 | 필수 없음. 있는 DLC·모드 세력만 참여(Anomaly 괴물 등) | 플레이어 외 모든 세력+아노말리 괴물 혼합(곤충 제외) |
 | 10 | 2세력 교전 | 구현 대상 | 없음(코어) [추측] | 서로 적대인 두 세력의 기본 습격을 포인트 절반씩 2회 발생. 교전은 기본 룰 |
 | 11 | 아이템 탈취 | **보류** | 코어, 파괴용 망치가 브리치 도끼면 Ideology일 수 있음 [추측] | 보호막 벨트 + 파괴용 망치. 대기 후 고주스 사용, 침대 파괴, 아이템 탈취 후 도주. 정착민은 공격하지 않음 |
+| 12 | 부자연적 재생 | 완료 (2026-12-20) | Anomaly (`RapidRegeneration` 헤디프 [해석]) | 5%, 최대 10명. 급속 재생, 한계량은 원래 게임 규칙(습격 포인트), 재생량이 남으면 죽지 않음. 선호색 염색 |
+| 13 | 생귀오파지 분노 | 완료 (2026-12-20) | Biotech (`Impid`, `TribeSavageImpid`, `Sanguophage`) | 일반 습격자 중 5%(최대 20명)만 임프로 바꾸고 생귀오파지 유전자를 함께 줌(한 폰이 둘 다), 나머지는 그대로. 이 폰들만 선호색 염색 |
+| 14 | 속에서 우러나오는 분사 | 완료 (2026-12-20) | Biotech (`FireSpew`, `AcidSpray` 유전자) | 10%, 최대 30명. 선정 폰을 반으로 나눠 화염/산성 분사 유전자 하나씩. 능력 사용은 게임 기본 AI. 화염 빨강, 산성 초록 염색 |
 
 ### 보류 습격 정리 (2026-12-20 검토, 위키 기준·1.7 코드 미확인)
 
@@ -140,6 +147,7 @@ dotnet build "Source/FrontierRaids/FrontierRaids.1.7.csproj"
 5. **습격 4 모조먼지**: 정확한 능력/아이템 Def. README는 확인 필요 항목으로 두었는데 TASK는 구현 대상.
 6. **습격 11 탈취 AI**: 대기 시간, "아이템"의 범위, 도주 조건, 침대를 몇 개 부수는지. "파괴용 망치"가 어떤 무기인지.
 7. **습격 2·3 스킬**: 적대 폰에게 이념 역할을 줄 수 있는지 1.7에서 확인. 안 되면 스킬 없이 진행(TASK 허용).
+8. ~~습격 12·13·14 확인 필요~~ → 2026-12-20 사용자 결정, 각 RAID 파일 작업 내역 참고.
 
 **불일치**
 - **위협 포인트 기준** (2026-12-20 5,000점 제약이 없어져 발동 조건으로는 더 이상 안 씀 [해석]): TASK는 "Visible Raid Points 1.6 버전을 사용해서 진행", README는 "1.7에서 함께 쓰지 말고 자체 계산기 사용". 코드는 README 쪽(자체 계산기).

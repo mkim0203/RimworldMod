@@ -23,3 +23,4 @@
 - 추가 (2026-12-20 사용자): 전문가 몸 중앙에 이념 역할 아이콘 표시(기본 게임과 같은 아이콘·이념 색, `SpecialistIconDrawer`, `MapComponent_FrontierRaids.MapComponentUpdate`). 고유 능력은 한 번만 사용(현재 방식 유지).
 - 추가 (2026-12-20 사용자): 옷과 함께 머리카락도 선호색으로 염색(`FrontierRaidUtility.DyeApparelFavoriteColor`에서 `story.HairColor` 설정).
 - 남은 일: 게임 안 테스트. 근접 무기 폰이 적은 세력(예: 해적)은 실제 인원이 5%보다 적을 수 있음.
+- 편성 제한 (2026-12-20 사용자 요청): 원거리 전용 편성이 뽑히면 근접 전문가가 나올 수 없어 제외. 이 습격 동안 근접 무기나 맨손인 폰 종류가 있는 편성만 남기고 commonality 가중치로 다시 고름(습격 2와 같은 패치). 맞는 편성이 없으면 원래 편성 유지.

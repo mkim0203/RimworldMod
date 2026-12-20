@@ -45,6 +45,23 @@ namespace FrontierRaids
             {
                 Log.Message("[FrontierRaids] Repaired " + repaired + " creepjoiner raider(s).");
             }
+
+            // 습격 12 오류 수정: 부위가 null인 '부위 없음' 상태를 지웁니다(Patch_Pawn_HealthTracker_AddHediff 참고).
+            int brokenHediffs = 0;
+            foreach (Pawn pawn in map.mapPawns.AllPawns)
+            {
+                brokenHediffs += Patch_Pawn_HealthTracker_AddHediff.RemoveBrokenMissingParts(pawn);
+            }
+
+            foreach (Pawn pawn in Find.WorldPawns.AllPawnsAlive)
+            {
+                brokenHediffs += Patch_Pawn_HealthTracker_AddHediff.RemoveBrokenMissingParts(pawn);
+            }
+
+            if (brokenHediffs > 0)
+            {
+                Log.Message("[FrontierRaids] Removed " + brokenHediffs + " broken missing-part hediff(s).");
+            }
         }
 
         public override void MapComponentTick()

@@ -34,3 +34,4 @@
 - 결정 [해석]: 선정 인원 = 습격 폰 수의 5%를 반올림, 최소 1명·최대 10명(사용자가 바꾸라고 하지 않음). 생체인증은 취소선이라 안 씀.
 - 추가 (2026-12-20 사용자): 옷과 함께 머리카락도 선호색으로 염색(`FrontierRaidUtility.DyeApparelFavoriteColor`에서 `story.HairColor` 설정).
 - 남은 일: 게임 안 테스트(염색 반영, 사망 시 장비 용해).
+- 편성 제한 (2026-12-20 사용자 요청): 특제 무기는 원거리만이라 근접 전용 편성이 뽑히면 대상이 없음. 습격 2와 같은 `Patch_PawnGroupMakerUtility_TryGetRandomPawnGroupMaker`로 원거리 무기를 드는 폰 종류가 있는 편성만 남기고 commonality 가중치로 다시 고름. 맞는 편성이 없으면 원래 편성 유지.
