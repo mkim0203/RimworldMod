@@ -1,0 +1,186 @@
+using System.Collections.Generic;
+using System.Linq;
+using RimWorld;
+using Verse;
+
+namespace FrontierRaids
+{
+    // 습격 2, 3 공통: 숨은 전용 세력(전문가 습격대)이 습격해 오고, 습격 폰의 5%(최소 1명, 최대 10명)를
+    // 전문가로 만들고 옷을 선호색으로 염색한 뒤, 정해진 때에 전문가 능력을 사용하게 합니다. (Ideology 필요)
+    // 2026-12-20 사용자 결정: 전문가 역할이 있는 이념을 가진 신규 1회성 세력으로 습격.
+    //   → 세이브 안전을 위해 숨은 고정 세력 하나를 재사용하고, 습격마다 세력 이름을 새로 지어 1회성처럼 보이게 합니다.
+    //   이 세력 전용 이념이라 사격·근접 전문가 역할이 없으면 넣어 둡니다(다른 세력의 이념은 건드리지 않음).
+    public abstract class IncidentWorker_RaidSpecialist : IncidentWorker_FrontierRaid
+    {
+        private const float SelectFraction = 0.05f;
+        private const int MaxSelected = 10;
+        private const string SpecialistFactionDefName = "FrontierRaids_SpecialistBand";
+        private static readonly string[] SpecialistRoleDefNames = { "IdeoRole_ShootingSpecialist", "IdeoRole_MeleeSpecialist" };
+
+        protected override bool TryExecuteWorker(IncidentParms parms)
+        {
+            Faction band = GetOrCreateSpecialistFaction();
+            if (band != null)
+            {
+                RenameForThisRaid(band);
+                parms.faction = band;
+            }
+
+            return base.TryExecuteWorker(parms);
+        }
+
+        private static Faction GetOrCreateSpecialistFaction()
+        {
+            FactionDef def = DefDatabase<FactionDef>.GetNamedSilentFail(SpecialistFactionDefName);
+            if (def == null)
+            {
+                return null;
+            }
+
+            Faction faction = Find.FactionManager.FirstFactionOfDef(def);
+            if (faction == null)
+            {
+                faction = FactionGenerator.NewGeneratedFaction(new FactionGeneratorParms(def, default, true));
+                Find.FactionManager.Add(faction);
+
+                // 이 세력만 쓰는 새 이념을 만들어 주 이념으로 둡니다(다른 세력과 이념을 공유하지 않게).
+                if (ModsConfig.IdeologyActive)
+                {
+                    Ideo ideo = IdeoGenerator.GenerateIdeo(new IdeoGenerationParms(def));
+                    Find.IdeoManager.Add(ideo);
+                    faction.ideos.SetPrimary(ideo);
+                }
+            }
+
+            EnsureSpecialistRoles(faction);
+            return faction;
+        }
+
+        private static void EnsureSpecialistRoles(Faction faction)
+        {
+            Ideo ideo = faction.ideos?.PrimaryIdeo;
+            if (ideo == null)
+            {
+                return;
+            }
+
+            foreach (string defName in SpecialistRoleDefNames)
+            {
+                PreceptDef roleDef = DefDatabase<PreceptDef>.GetNamedSilentFail(defName);
+                if (roleDef != null && ideo.GetPrecept(roleDef) == null)
+                {
+                    ideo.AddPrecept(PreceptMaker.MakePrecept(roleDef), true, faction.def, null);
+                }
+            }
+        }
+
+        private static void RenameForThisRaid(Faction faction)
+        {
+            if (faction.def.factionNameMaker == null)
+            {
+                return;
+            }
+
+            List<string> usedNames = Find.FactionManager.AllFactions.Select(f => f.Name).ToList();
+            faction.Name = NameGenerator.GenerateName(faction.def.factionNameMaker, usedNames, false, null);
+        }
+
+        protected abstract string RoleDefName { get; }
+        protected abstract string AbilityDefName { get; }
+        protected abstract int DelayAfterArrivalTicks { get; }
+        protected abstract bool WaitUntilCombat { get; }
+        protected abstract bool IsCandidate(Pawn pawn);
+
+        public override bool FactionCanBeGroupSource(Faction f, IncidentParms parms, bool desperate)
+        {
+            return base.FactionCanBeGroupSource(f, parms, desperate) && f.def.humanlikeFaction;
+        }
+
+        protected override void ApplyRaidEffect(IncidentParms parms, Map map, List<Pawn> pawns)
+        {
+            PreceptDef roleDef = DefDatabase<PreceptDef>.GetNamedSilentFail(RoleDefName);
+            AbilityDef abilityDef = DefDatabase<AbilityDef>.GetNamedSilentFail(AbilityDefName);
+            if (abilityDef == null)
+            {
+                return;
+            }
+
+            List<Pawn> candidates = pawns
+                .Where(p => !p.Dead && p.RaceProps.Humanlike && p.abilities != null
+                    && !p.WorkTagIsDisabled(WorkTags.Violent) && IsCandidate(p))
+                .ToList();
+            int count = FrontierRaidUtility.CountByFraction(pawns.Count, SelectFraction, MaxSelected);
+
+            foreach (Pawn pawn in candidates.InRandomOrder().Take(count))
+            {
+                if (!TryAssignRole(pawn, roleDef))
+                {
+                    pawn.abilities.GainAbility(abilityDef);
+                }
+
+                FrontierRaidUtility.DyeApparelFavoriteColor(pawn);
+                FrontierRaidUtility.RaidComp(map).AddTask(new RaidPawnTask_UseAbility
+                {
+                    pawn = pawn,
+                    abilityDef = abilityDef,
+                    delayAfterArrivalTicks = DelayAfterArrivalTicks,
+                    waitUntilCombat = WaitUntilCombat
+                });
+            }
+        }
+
+        private static bool TryAssignRole(Pawn pawn, PreceptDef roleDef)
+        {
+            if (roleDef == null || pawn.ideo == null)
+            {
+                return false;
+            }
+
+            // 세력의 소수 이념을 받은 폰은 역할이 있는 주 이념으로 옮깁니다.
+            Ideo primary = pawn.Faction?.ideos?.PrimaryIdeo;
+            if (primary != null && pawn.Ideo != primary && primary.GetPrecept(roleDef) != null)
+            {
+                pawn.ideo.SetIdeo(primary);
+            }
+
+            if (pawn.Ideo?.GetPrecept(roleDef) is Precept_Role role)
+            {
+                role.Assign(pawn, false);
+                return true;
+            }
+
+            return false;
+        }
+    }
+
+    // 습격 2: 사격 전문가. 등장 5초(300틱) 후 사수 감독 사용.
+    public class IncidentWorker_RaidShootingSpecialist : IncidentWorker_RaidSpecialist
+    {
+        protected override string RoleDefName => "IdeoRole_ShootingSpecialist";
+        protected override string AbilityDefName => "MarksmanCommand";
+        protected override int DelayAfterArrivalTicks => 300;
+        protected override bool WaitUntilCombat => false;
+
+        protected override bool IsCandidate(Pawn pawn)
+        {
+            return pawn.equipment?.Primary != null && pawn.equipment.Primary.def.IsRangedWeapon
+                && !pawn.WorkTagIsDisabled(WorkTags.Shooting);
+        }
+    }
+
+    // 습격 3: 근접 전문가. 전투가 시작되면 광폭화 사용.
+    public class IncidentWorker_RaidMeleeSpecialist : IncidentWorker_RaidSpecialist
+    {
+        protected override string RoleDefName => "IdeoRole_MeleeSpecialist";
+        protected override string AbilityDefName => "BerserkTrance";
+        protected override int DelayAfterArrivalTicks => 0;
+        protected override bool WaitUntilCombat => true;
+
+        // 근접 무기를 들었거나 맨손인 폰. 근접 전문가 역할은 원거리 무기를 금지하기 때문입니다.
+        protected override bool IsCandidate(Pawn pawn)
+        {
+            ThingWithComps primary = pawn.equipment?.Primary;
+            return primary == null || primary.def.IsMeleeWeapon;
+        }
+    }
+}

@@ -2,11 +2,20 @@
 # 이 .gitignore 파일은 Microsoft(R) Visual Studio에서 자동으로 만들어졌습니다.
 ################################################################################
 
-/1.6/Assemblies
-/1.7/Assemblies
-/Source/BabAndJam/.vs
-/Source/BabAndJam/obj
-/.vs/BabAndJam/v17
-/.vs/BabAndJam
-/.vs/림월드 모드 작업/v17
-/.vs
+# 빌드 결과 DLL (Build/모드/버전/Assemblies). About·Defs 등 모드 파일은 커밋합니다.
+/Build/*/*/Assemblies
+
+# 빌드 임시 폴더 (모든 프로젝트)
+[Oo]bj/
+[Bb]in/
+
+# Visual Studio 설정·캐시
+.vs/
+*.user
+*.suo
+*.userprefs
+
+# 기타 임시 파일
+*.log
+Thumbs.db
+Desktop.ini

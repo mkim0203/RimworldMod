@@ -1,0 +1,118 @@
+using System.Collections.Generic;
+using Verse;
+
+namespace FrontierRaids
+{
+    // 습격 폰에게 나중에 해야 할 일(등장 직후 아이템 사용 등)을 맵 틱마다 처리합니다. 세이브에 저장됩니다.
+    public class MapComponent_FrontierRaids : MapComponent
+    {
+        private List<FrontierRaidPawnTask> tasks = new List<FrontierRaidPawnTask>();
+
+        public MapComponent_FrontierRaids(Map map) : base(map)
+        {
+        }
+
+        public void AddTask(FrontierRaidPawnTask task)
+        {
+            task.createdTick = Find.TickManager.TicksGame;
+            tasks.Add(task);
+        }
+
+        // 맵을 불러올 때, 이전 버전에서 만들어져 장단점이 비어 있는 크립조이너 습격자를 고칩니다(습격 4 오류 수정).
+        public override void FinalizeInit()
+        {
+            base.FinalizeInit();
+            int repaired = 0;
+            foreach (Pawn pawn in map.mapPawns.AllPawns)
+            {
+                if (CreepjoinerRaiderUtility.NeedsRepair(pawn))
+                {
+                    CreepjoinerRaiderUtility.Prepare(pawn);
+                    repaired++;
+                }
+            }
+
+            foreach (Pawn pawn in Find.WorldPawns.AllPawnsAlive)
+            {
+                if (CreepjoinerRaiderUtility.NeedsRepair(pawn))
+                {
+                    CreepjoinerRaiderUtility.Prepare(pawn);
+                    repaired++;
+                }
+            }
+
+            if (repaired > 0)
+            {
+                Log.Message("[FrontierRaids] Repaired " + repaired + " creepjoiner raider(s).");
+            }
+        }
+
+        public override void MapComponentTick()
+        {
+            if (Find.TickManager.TicksGame % SpecialistAuraUtility.IntervalTicks == 0)
+            {
+                SpecialistAuraUtility.Tick(map);
+            }
+
+            for (int i = tasks.Count - 1; i >= 0; i--)
+            {
+                FrontierRaidPawnTask task = tasks[i];
+                if (task.pawn == null || task.pawn.Destroyed || task.TickTask(map))
+                {
+                    task.Finish();
+                    tasks.RemoveAt(i);
+                }
+            }
+        }
+
+        // 습격 2, 3: 전문가 몸 중앙에 이념 역할 아이콘을 그립니다(2026-12-20 사용자 결정, 기본 게임 UI처럼 이념 색).
+        public override void MapComponentUpdate()
+        {
+            if (Find.CurrentMap != map || (!ModsConfig.IdeologyActive && !ModsConfig.AnomalyActive))
+            {
+                return;
+            }
+
+            IReadOnlyList<Pawn> pawns = map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < pawns.Count; i++)
+            {
+                SpecialistIconDrawer.TryDraw(pawns[i]);
+            }
+        }
+
+        public override void ExposeData()
+        {
+            Scribe_Collections.Look(ref tasks, "tasks", LookMode.Deep);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                if (tasks == null)
+                {
+                    tasks = new List<FrontierRaidPawnTask>();
+                }
+
+                tasks.RemoveAll(t => t == null);
+            }
+        }
+    }
+
+    public abstract class FrontierRaidPawnTask : IExposable
+    {
+        public Pawn pawn;
+        public int createdTick;
+
+        protected int TicksSinceCreated => Find.TickManager.TicksGame - createdTick;
+
+        // true를 돌려주면 작업이 끝난 것으로 보고 목록에서 뺍니다.
+        public abstract bool TickTask(Map map);
+
+        public virtual void Finish()
+        {
+        }
+
+        public virtual void ExposeData()
+        {
+            Scribe_References.Look(ref pawn, "pawn");
+            Scribe_Values.Look(ref createdTick, "createdTick");
+        }
+    }
+}

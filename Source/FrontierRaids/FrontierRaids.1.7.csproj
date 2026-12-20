@@ -3,7 +3,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <LangVersion>latest</LangVersion>
     <Nullable>disable</Nullable>
-    <OutputPath>..\..\FrontierRaids\1.7\Assemblies\</OutputPath>
+    <OutputPath>..\..\Build\FrontierRaids\1.7\Assemblies\</OutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <AssemblyName>FrontierRaids</AssemblyName>
     <RootNamespace>FrontierRaids</RootNamespace>
@@ -27,5 +27,23 @@
       <HintPath>$(RimWorldDir)\UnityStubs.dll</HintPath>
       <Private>false</Private>
     </Reference>
+    <Reference Include="Waylith">
+      <HintPath>$(RimWorldDir)\Waylith.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
   </ItemGroup>
+
+  <!-- 빌드가 끝나면 Build/FrontierRaids 폴더 전체를 RimWorld Mods 폴더로 복사합니다. -->
+  <PropertyGroup>
+    <ModBuildDir>$(MSBuildProjectDirectory)\..\..\Build\FrontierRaids</ModBuildDir>
+    <ModInstallDir>$(RimWorldDir)\Mods\FrontierRaids</ModInstallDir>
+  </PropertyGroup>
+
+  <Target Name="CopyToRimWorldMods" AfterTargets="Build" Condition="Exists('$(RimWorldDir)\Mods')">
+    <ItemGroup>
+      <ModFiles Include="$(ModBuildDir)\**\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(ModFiles)" DestinationFiles="@(ModFiles->'$(ModInstallDir)\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+    <Message Importance="high" Text="FrontierRaids -> $(ModInstallDir)" />
+  </Target>
 </Project>

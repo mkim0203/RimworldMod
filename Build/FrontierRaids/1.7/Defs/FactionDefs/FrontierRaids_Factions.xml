@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- 습격 9 전용 숨은 적대 세력. 게임에 하나만 만들어 재사용합니다.
+       폰은 다른 세력의 편성으로 만든 뒤 이 세력으로 옮기므로, 아래 편성은 습격 전략·포인트 계산용 자리표시입니다. -->
+  <FactionDef ParentName="FactionBase">
+    <defName>FrontierRaids_MixedHorde</defName>
+    <label>혼합 습격대</label>
+    <fixedName>혼합 습격대</fixedName>
+    <pawnSingular>습격자</pawnSingular>
+    <pawnsPlural>습격자들</pawnsPlural>
+    <requiredCountAtGameStart>0</requiredCountAtGameStart>
+    <maxConfigurableAtWorldCreation>0</maxConfigurableAtWorldCreation>
+    <humanlikeFaction>false</humanlikeFaction>
+    <hidden>true</hidden>
+    <displayInFactionSelection>false</displayInFactionSelection>
+    <permanentEnemy>true</permanentEnemy>
+    <techLevel>Industrial</techLevel>
+    <raidCommonalityFromPointsCurve>
+      <points>
+        <li>(0, 0)</li>
+      </points>
+    </raidCommonalityFromPointsCurve>
+    <settlementTexturePath>World/WorldObjects/DefaultSettlement</settlementTexturePath>
+    <allowedArrivalTemperatureRange>-200~200</allowedArrivalTemperatureRange>
+    <pawnGroupMakers>
+      <li>
+        <kindDef>Combat</kindDef>
+        <options>
+          <Mech_Scyther>1</Mech_Scyther>
+        </options>
+      </li>
+    </pawnGroupMakers>
+  </FactionDef>
+
+  <!-- 습격 2, 3 전용 숨은 적대 세력(해적 편성 그대로). 이념에 사격·근접 전문가 역할을 넣어 둡니다.
+       게임에 하나만 만들어 재사용하고, 습격 때마다 세력 이름을 새로 지어 1회성 세력처럼 보이게 합니다. -->
+  <FactionDef ParentName="PirateBandBase">
+    <defName>FrontierRaids_SpecialistBand</defName>
+    <label>전문가 습격대</label>
+    <hidden>true</hidden>
+    <requiredCountAtGameStart>0</requiredCountAtGameStart>
+    <maxConfigurableAtWorldCreation>0</maxConfigurableAtWorldCreation>
+    <settlementGenerationWeight>0</settlementGenerationWeight>
+    <displayInFactionSelection>false</displayInFactionSelection>
+    <raidCommonalityFromPointsCurve>
+      <points>
+        <li>(0, 0)</li>
+      </points>
+    </raidCommonalityFromPointsCurve>
+  </FactionDef>
+
+</Defs>
