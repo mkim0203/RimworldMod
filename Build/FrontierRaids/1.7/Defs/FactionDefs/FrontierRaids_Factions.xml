@@ -23,6 +23,11 @@
     </raidCommonalityFromPointsCurve>
     <settlementTexturePath>World/WorldObjects/DefaultSettlement</settlementTexturePath>
     <allowedArrivalTemperatureRange>-200~200</allowedArrivalTemperatureRange>
+    <maxPawnCostPerTotalPointsCurve>
+      <points>
+        <li>(0, 10000)</li>
+      </points>
+    </maxPawnCostPerTotalPointsCurve>
     <pawnGroupMakers>
       <li>
         <kindDef>Combat</kindDef>
@@ -156,6 +161,13 @@
     <basicMemberKind>Villager</basicMemberKind>
     <leaderTitle>leader</leaderTitle>
     <generateNewLeaderFromMapMembersOnly>true</generateNewLeaderFromMapMembersOnly>
+    <backstoryFilters>
+      <li>
+        <categories>
+          <li>Outlander</li>
+        </categories>
+      </li>
+    </backstoryFilters>
     <factionIconPath>World/WorldObjects/Expanding/SettlementTemporary</factionIconPath>
     <settlementTexturePath>World/WorldObjects/DefaultSettlement</settlementTexturePath>
     <allowedArrivalTemperatureRange>-200~200</allowedArrivalTemperatureRange>
