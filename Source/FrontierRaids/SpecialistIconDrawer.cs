@@ -51,6 +51,24 @@ namespace FrontierRaids
                 return;
             }
 
+            // 2026-12-21 습격 16: 습격이 지정한 귀족 1명 → 명예(Royal favor) 아이콘을 금색으로.
+            // 제국 전투원도 기본으로 칭호가 있어서, 칭호 유무가 아니라 습격이 표시한 폰만 봅니다(사용자 지적 수정).
+            if (ModsConfig.RoyaltyActive && pawn.Faction.def.defName == IncidentWorker_RaidRebelNoble.RebelFactionDefName
+                && pawn.Map != null && FrontierRaidUtility.RaidComp(pawn.Map).IsMarkedNoble(pawn))
+            {
+                if (!nobleIconResolved)
+                {
+                    nobleIcon = ContentFinder<Texture2D>.Get(NobleIconPath, false);
+                    nobleIconResolved = true;
+                }
+
+                if (nobleIcon != null)
+                {
+                    Draw(pawn, nobleIcon, NobleIconColor);
+                    return;
+                }
+            }
+
             // 2026-12-21 사용자 결정(습격 15): 메크링크를 가진 적대 폰 → 메크링크 아이템 아이콘(흰색).
             if (ModsConfig.BiotechActive && pawn.HostileTo(Faction.OfPlayer) && HediffDefOf.MechlinkImplant != null
                 && pawn.health?.hediffSet != null && pawn.health.hediffSet.HasHediff(HediffDefOf.MechlinkImplant))
@@ -104,6 +122,11 @@ namespace FrontierRaids
 
             return false;
         }
+
+        private const string NobleIconPath = "UI/Icons/RoyalFavor";
+        private static readonly Color NobleIconColor = new Color(1f, 0.82f, 0.3f); // 금색
+        private static Texture2D nobleIcon;
+        private static bool nobleIconResolved;
 
         private const string RegenerationHediffDefName = "RapidRegeneration";
         private const string RegenerationIconPath = "UI/Abilities/UnnaturalHealing";

@@ -58,6 +58,7 @@ namespace FrontierRaids
                 if (!pawn.genes.HasActiveGene(gene))
                 {
                     pawn.genes.AddGene(gene, true);
+                    GameComponent_RaidEffects.Record(pawn, RaidEffectKind.Gene, gene);
                 }
             }
 

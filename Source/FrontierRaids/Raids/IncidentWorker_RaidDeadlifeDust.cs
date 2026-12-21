@@ -68,6 +68,7 @@ namespace FrontierRaids
                 if (pawn.abilities.GetAbility(abilityDef, true) == null)
                 {
                     pawn.abilities.GainAbility(abilityDef);
+                    GameComponent_RaidEffects.Record(pawn, RaidEffectKind.Ability, abilityDef);
                 }
 
                 FrontierRaidUtility.RaidComp(map).AddTask(new RaidPawnTask_DeadlifeDust

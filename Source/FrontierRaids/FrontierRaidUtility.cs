@@ -7,6 +7,9 @@ namespace FrontierRaids
 {
     public static class FrontierRaidUtility
     {
+        // 엔딩 습격(TASK_ENDING)이 습격을 부르는 동안 지정한 세력. 스스로 세력을 고르는 습격(2, 3)이 이 값을 따릅니다.
+        public static Faction forcedFaction;
+
         public static IEnumerable<IncidentDef> AllRaidDefs()
         {
             return DefDatabase<IncidentDef>.AllDefs
@@ -69,6 +72,7 @@ namespace FrontierRaids
             }
 
             pawn.health.AddHediff(acidifier, pawn.RaceProps.body.corePart);
+            GameComponent_RaidEffects.Record(pawn, RaidEffectKind.Hediff, acidifier);
         }
 
         // 습격 발생에 필요한 최소 기지 가치(XML minColonyWealth). 0이면 제한 없음.

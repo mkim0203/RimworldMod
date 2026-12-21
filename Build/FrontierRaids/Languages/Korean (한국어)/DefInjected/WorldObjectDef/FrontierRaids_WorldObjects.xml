@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <FrontierRaids_EndingRaidMarker.label>대규모 습격대</FrontierRaids_EndingRaidMarker.label>
+  <FrontierRaids_EndingRaidMarker.description>엔딩을 향한 정착지의 움직임을 듣고 몰려오는 대규모 습격대입니다. 정착지를 향해 진군하고 있습니다.</FrontierRaids_EndingRaidMarker.description>
+  <FrontierRaids_ExtortionRaidMarker.label>보복 습격대</FrontierRaids_ExtortionRaidMarker.label>
+  <FrontierRaids_ExtortionRaidMarker.description>요구를 거절한 정착지를 응징하러 오는 습격대입니다.</FrontierRaids_ExtortionRaidMarker.description>
+</LanguageData>

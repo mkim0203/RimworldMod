@@ -48,4 +48,34 @@
   <!-- Raid 15 -->
   <FrontierRaids_MechsBerserk>Mechanitor {0} died. {1} mechanoid(s) lost their link and went berserk.</FrontierRaids_MechsBerserk>
 
+  <!-- Raid 16 -->
+  <FrontierRaids_LetterExtra_FrontierRaid_RebelNoble>A noble of the rebel imperials leads this raid. Once wounded, or after six hours, the noble will call in an escort squad by shuttle. Take the noble down first and the escort never comes. The noble carries a psylink neuroformer.</FrontierRaids_LetterExtra_FrontierRaid_RebelNoble>
+  <FrontierRaids_NobleCalledEscort>{0} has called in {1} escort(s) by shuttle.</FrontierRaids_NobleCalledEscort>
+
+  <!-- Raid 17 -->
+  <FrontierRaids_LetterExtra_FrontierRaid_TurretDefense>They seem to be planning to build a turret defense nearby: mini-turrets and hidden conduits powered by an unstable power cell, which explodes violently when damaged. Every three hours they get more supplies (twice in total) and expand it. They will not assault even when attacked, and after a day they retreat, taking their power cells. They brought an advanced component.</FrontierRaids_LetterExtra_FrontierRaid_TurretDefense>
+  <FrontierRaids_TurretDefenseResupply>{0} received more supplies for the turret defense.</FrontierRaids_TurretDefenseResupply>
+  <FrontierRaids_TurretDefenseRetreat>The turret builders are retreating with their power cells. The turrets remain.</FrontierRaids_TurretDefenseRetreat>
+
+  <!-- Ending raid (TASK_ENDING) -->
+  <FrontierRaids_EndingRaidAlarmLabel>Large raid expected</FrontierRaids_EndingRaidAlarmLabel>
+  <FrontierRaids_EndingRaidAlarmText>A large raid is expected soon. Prepare your defenses.</FrontierRaids_EndingRaidAlarmText>
+
+  <FrontierRaids_KeepFledRaiderEffects>Raiders who escape keep their special effects</FrontierRaids_KeepFledRaiderEffects>
+  <FrontierRaids_KeepFledRaiderEffectsDesc>Raiders who survive and leave the map can come back in later raids, including normal ones. When on, effects this mod gave them (rapid regeneration, mechlink, death acidifier, specialist roles and abilities, deadlife dust, sanguophage and spew genes) stay with them. When off, those effects are removed when they leave.</FrontierRaids_KeepFledRaiderEffectsDesc>
+  <FrontierRaids_EndingRaidStartLabel>Large-scale raid</FrontierRaids_EndingRaidStartLabel>
+  <FrontierRaids_EndingRaidStartText>Word of your endgame effort has spread. The large-scale raid you were warned about has begun. Several raids will attack one after another:\n\n{0}</FrontierRaids_EndingRaidStartText>
+  <FrontierRaids_EndingRaidWaveNow>now</FrontierRaids_EndingRaidWaveNow>
+  <FrontierRaids_EndingRaidWaveLater>in {0} hours</FrontierRaids_EndingRaidWaveLater>
+  <FrontierRaids_EndingRaidMarkerEta>Arrives in: {0}</FrontierRaids_EndingRaidMarkerEta>
+  <FrontierRaids_EndingRaidCancelledReactor>The ship reactor was destroyed. The expected large-scale raid has been called off.</FrontierRaids_EndingRaidCancelledReactor>
+  <FrontierRaids_EndingRaidCancelledQuest>The royal ascent has failed. The expected large-scale raid has been called off.</FrontierRaids_EndingRaidCancelledQuest>
+
+  <!-- 습격 18: 은 요구 -->
+  <FrontierRaids_ExtortionLetterLabel>Extortion: {0}</FrontierRaids_ExtortionLetterLabel>
+  <FrontierRaids_ExtortionLetterText>{0}, an envoy of {1}, is walking into your colony to demand {2} silver.\n\nTo pay, select a colonist and right-click {0} within one day.\n\nIf you do not pay in time, {0} will leave and raiders of {1} will arrive two days later. If you harm, capture or kill {0}, the raiders set out at once and arrive in two days.</FrontierRaids_ExtortionLetterText>
+  <FrontierRaids_ExtortionPaid>{0} received the silver and is leaving.</FrontierRaids_ExtortionPaid>
+  <FrontierRaids_ExtortionRaidComingLabel>Retaliation raid: {0}</FrontierRaids_ExtortionRaidComingLabel>
+  <FrontierRaids_ExtortionRefusedText>You did not pay what {1} demanded. Raiders of {0} are marching on your colony and will arrive in two days. You can follow them on the world map.</FrontierRaids_ExtortionRefusedText>
+  <FrontierRaids_ExtortionAttackedText>{1}, the envoy of {0}, was attacked. Raiders of {0} are marching on your colony and will arrive in two days. You can follow them on the world map.</FrontierRaids_ExtortionAttackedText>
 </LanguageData>

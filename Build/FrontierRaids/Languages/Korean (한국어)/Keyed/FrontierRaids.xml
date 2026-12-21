@@ -48,4 +48,34 @@
   <!-- 습격 15 -->
   <FrontierRaids_MechsBerserk>메카니터 {0}이(가) 죽었습니다. 연결이 끊긴 메카노이드 {1}기가 폭주합니다.</FrontierRaids_MechsBerserk>
 
+  <!-- 습격 16 -->
+  <FrontierRaids_LetterExtra_FrontierRaid_RebelNoble>반란 제국군의 귀족이 이 습격을 이끕니다. 다치거나 6시간이 지나면 셔틀로 호위대를 부릅니다. 그 전에 귀족을 쓰러뜨리면 호위대는 오지 않습니다. 귀족은 사이링크 뉴로포머를 지니고 있습니다.</FrontierRaids_LetterExtra_FrontierRaid_RebelNoble>
+  <FrontierRaids_NobleCalledEscort>{0}이(가) 셔틀로 호위대 {1}명을 불렀습니다.</FrontierRaids_NobleCalledEscort>
+
+  <!-- 습격 17 -->
+  <FrontierRaids_LetterExtra_FrontierRaid_TurretDefense>적들은 근처에 포탑 방어선을 지을 작정인 듯합니다. 불안정한 동력 전지로 돌아가는 미니 포탑과 매립 전선을 짓는데, 동력 전지는 손상되면 크게 폭발합니다. 3시간마다 추가 자원을 받아(총 2회) 방어선을 넓힙니다. 공격받아도 돌격하지 않고, 1일이 지나면 동력 전지를 들고 퇴각합니다. 고급 부품을 하나 가져왔습니다.</FrontierRaids_LetterExtra_FrontierRaid_TurretDefense>
+  <FrontierRaids_TurretDefenseResupply>{0}이(가) 포탑 디펜스용 추가 자원을 받았습니다.</FrontierRaids_TurretDefenseResupply>
+  <FrontierRaids_TurretDefenseRetreat>포탑을 짓던 습격자들이 동력 전지를 들고 퇴각합니다. 포탑은 남아 있습니다.</FrontierRaids_TurretDefenseRetreat>
+
+  <!-- 엔딩 습격 (TASK_ENDING) -->
+  <FrontierRaids_EndingRaidAlarmLabel>대규모 습격 예상</FrontierRaids_EndingRaidAlarmLabel>
+  <FrontierRaids_EndingRaidAlarmText>곧 대규모 습격이 예상됩니다. 대비하세요.</FrontierRaids_EndingRaidAlarmText>
+
+  <FrontierRaids_KeepFledRaiderEffects>도망간 습격자의 특수 효과 유지</FrontierRaids_KeepFledRaiderEffects>
+  <FrontierRaids_KeepFledRaiderEffectsDesc>살아서 맵을 떠난 습격자는 나중 습격(일반 습격 포함)에 다시 올 수 있습니다. 켜면 이 모드가 준 효과(급속 재생, 메크링크, 사망 시 산성화 장치, 전문가 역할·능력, 모조먼지 능력, 생귀오파지·분사 유전자)가 그대로 남습니다. 끄면 떠날 때 그 효과를 지웁니다.</FrontierRaids_KeepFledRaiderEffectsDesc>
+  <FrontierRaids_EndingRaidStartLabel>대규모 습격</FrontierRaids_EndingRaidStartLabel>
+  <FrontierRaids_EndingRaidStartText>엔딩을 향한 정착지의 움직임이 알려졌습니다. 예고된 대규모 습격이 시작되어 여러 습격이 차례로 몰려옵니다.\n\n{0}</FrontierRaids_EndingRaidStartText>
+  <FrontierRaids_EndingRaidWaveNow>지금</FrontierRaids_EndingRaidWaveNow>
+  <FrontierRaids_EndingRaidWaveLater>{0}시간 뒤</FrontierRaids_EndingRaidWaveLater>
+  <FrontierRaids_EndingRaidMarkerEta>도착까지: {0}</FrontierRaids_EndingRaidMarkerEta>
+  <FrontierRaids_EndingRaidCancelledReactor>우주선 반응로가 파괴되었습니다. 예고된 대규모 습격이 취소되었습니다.</FrontierRaids_EndingRaidCancelledReactor>
+  <FrontierRaids_EndingRaidCancelledQuest>왕족 승천이 실패했습니다. 예고된 대규모 습격이 취소되었습니다.</FrontierRaids_EndingRaidCancelledQuest>
+
+  <!-- 습격 18: 은 요구 -->
+  <FrontierRaids_ExtortionLetterLabel>금품 요구: {0}</FrontierRaids_ExtortionLetterLabel>
+  <FrontierRaids_ExtortionLetterText>{1}의 사절 {0}이(가) 은 {2}개를 요구하러 정착지로 걸어오고 있습니다.\n\n주려면 1일 안에 정착민을 선택하고 {0}을(를) 우클릭하세요.\n\n기한 안에 주지 않으면 {0}은(는) 떠나고, 2일 뒤 {1}의 습격대가 도착합니다. {0}을(를) 공격하거나 붙잡거나 죽이면 습격대가 바로 출발해 2일 뒤 도착합니다.</FrontierRaids_ExtortionLetterText>
+  <FrontierRaids_ExtortionPaid>{0}이(가) 은을 받고 떠납니다.</FrontierRaids_ExtortionPaid>
+  <FrontierRaids_ExtortionRaidComingLabel>보복 습격: {0}</FrontierRaids_ExtortionRaidComingLabel>
+  <FrontierRaids_ExtortionRefusedText>{1}의 요구를 들어주지 않았습니다. {0}의 습격대가 정착지로 오고 있으며 2일 뒤 도착합니다. 세계 지도에서 이동 상황을 볼 수 있습니다.</FrontierRaids_ExtortionRefusedText>
+  <FrontierRaids_ExtortionAttackedText>{0}의 사절 {1}이(가) 공격받았습니다. {0}의 습격대가 정착지로 오고 있으며 2일 뒤 도착합니다. 세계 지도에서 이동 상황을 볼 수 있습니다.</FrontierRaids_ExtortionAttackedText>
 </LanguageData>

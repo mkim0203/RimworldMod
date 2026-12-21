@@ -8,8 +8,8 @@
 | `FrontierRaidUtility.cs` | `FrontierRaidUtility` | `AllRaidDefs`, `RequiredModsActive`, `FireNow`/`Execute`(즉시 발생·개발자 메뉴), `DyeApparelFavoriteColor`/`DyeApparelAndHair`(옷·머리 염색), `CountByFraction`(비율·최소 1·최대), `RaidComp` |
 | `FrontierRaidExtension.cs` | `FrontierRaidExtension` | IncidentDef 확장: `raidNumber`, `requiredPackageIds`, `letterExtraText` |
 | `FrontierRaidsSettings.cs` | `FrontierRaidsSettings` | `IsEnabled`/`SetEnabled`(습격별 켜기·끄기 저장) |
-| `FrontierRaidsMod.cs` | `FrontierRaidsStartup`, `FrontierRaidsMod` | Harmony `PatchAll`; 설정 창 `DoSettingsWindowContents`, `DrawDlcIcons` |
-| `MapComponent_FrontierRaids.cs` | `MapComponent_FrontierRaids`, `FrontierRaidPawnTask` | `AddTask`, `MapComponentTick`(작업 실행, 30틱마다 전문가 오라), `MapComponentUpdate`(아이콘), `FinalizeInit`(불러오기 정리: 크립조이너, 부위 없는 손상) |
+| `FrontierRaidsMod.cs` | `FrontierRaidsStartup`, `FrontierRaidsMod` | Harmony `PatchAll`; 설정 창 `DoSettingsWindowContents`(설명·아이콘 설정은 고정, 습격 목록은 `Widgets.BeginScrollView` 스크롤, 2026-12-21), `DrawDlcIcons` |
+| `MapComponent_FrontierRaids.cs` | `MapComponent_FrontierRaids`, `FrontierRaidPawnTask` | `AddTask`, `MarkNoble`/`IsMarkedNoble`(습격 16 귀족 아이콘 대상, ID 저장), `MapComponentTick`(작업 실행, 30틱마다 전문가 오라), `MapComponentUpdate`(아이콘), `FinalizeInit`(불러오기 정리: 크립조이너, 부위 없는 손상) |
 | `DebugActions_FrontierRaids.cs` | `DebugActions_FrontierRaids` | 개발자 메뉴 "Execute frontier raid with points..." |
 | `IntermediateThreatPointsCalculator.cs` | `IntermediateThreatPointsCalculator` | 위협 포인트 계산 보조 |
 
@@ -77,7 +77,8 @@ Def: `Build/FrontierRaids/1.7/Defs/IncidentDefs/FrontierRaids_Incidents.xml` (�
 - `FrontierRaidExtension.minColonyWealth` + `FrontierRaidUtility.ColonyWealthEnough`: `IncidentWorker_FrontierRaid.CanFireNowSub`에서 스토리텔러 발생에 기지 가치 조건(수동 발생은 제한 없음).
 - `FrontierRaidUtility.InstallDeathAcidifier`: 산성화 장치 이식(습격 1, 15).
 - `Patch_PawnGroupMakerUtility_GeneratePawns.replaceGenerator`: 습격 폰 결과 전체 바꿔치기(습격 15).
-- `Patch_PawnGroupMakerUtility_GeneratePawns.KeepSingleHumanlike` / `DiscardUnusedPawn`: 쓰지 않는 생성 폰을 관계·기억 정리 후 버림(습격 4, 7, 8, 13).
+- `Patch_PawnGroupMakerUtility_GeneratePawns.ChooseOptions` / `GenerateFromOption`: 적은 인원 습격(7, 8, 17)용 빠른 생성. `TryGetRandomPawnGroupMaker` + `ChoosePawnGenOptionsByPoints`(전체 포인트)로 구성만 고르고, 필요한 폰만 `PawnGenerator.GeneratePawn`(kind, 세력, 타일, 이념, 제노타입, 거주민, 나이 제한은 게임 일반 편성과 같게; 음식 소지품 등 편성 후처리는 없음). 1명 제한(`limitToSingleHumanlike`)은 `GenerateFirstHumanlike`, 실패하면 예전 방식(전체 생성 후 `KeepSingleHumanlike`).
+- `Patch_PawnGroupMakerUtility_GeneratePawns.KeepSingleHumanlike` / `DiscardUnusedPawn`: 쓰지 않는 생성 폰을 관계·기억 정리 후, 비공개 `WorldPawns.DiscardPawn(p, silentlyRemoveReferences: true)`(리플렉션)로 이야기·전투 기록 등 모든 참조를 조용히 지우며 버림(실패하면 tale·battle log 직접 정리 후 `PassToWorld`)(습격 4, 7, 8, 13, 16, 17).
 
 ## 아이콘 표시 설정 (2026-12-21)
 
@@ -85,3 +86,5 @@ Def: `Build/FrontierRaids/1.7/Defs/IncidentDefs/FrontierRaids_Incidents.xml` (�
 - `FrontierRaidsMod.DoIconSettings`: 설정 창 한 줄(위치 메뉴, 배경색 메뉴, 투명도 슬라이더). 번역 키 `FrontierRaids_Icon*`.
 - `SpecialistIconDrawer.Draw`: 모든 아이콘이 설정에 따라 위치·배경 원(`MakeCircleTexture`로 만든 원)을 그림.
 - 외곽선: `FrontierRaidsSettings.iconOutline`, `iconOutlineColor`, `IconOutline`; `SpecialistIconDrawer.Draw`(`OutlineWidth`); 설정 창 두 번째 줄.
+- `RaidEffectTracker.cs`: `GameComponent_RaidEffects`(세이브)가 폰 ID별로 모드가 준 효과(`RaidEffectKind` Hediff·Ability·Gene·Role + defName)를 기록(`Record`, 각 습격 적용 지점과 `InstallDeathAcidifier`에서 호출). `Patches/Patch_WorldPawns_AddPawn.cs`(비공개 `WorldPawns.AddPawn` prefix) → `CleanIfNeeded`: 설정 `keepFledRaiderEffects`(기본 true)가 꺼져 있고 살아 있는 비플레이어·비포로 폰이면 기록된 효과 제거 + 급속 재생 일반 제거(이전 세이브용). `MapComponent_FrontierRaids.FinalizeInit`에서 옵션이 꺼져 있으면 기존 월드 폰도 정리. 설정 키 `FrontierRaids_KeepFledRaiderEffects`/`Desc`(영문·한글).
+- `Patches/Patch_LordToil_Siege_Builder.cs`: 비공개 `LordToil_Siege.CanBeBuilder` postfix(인간형·비변이체·`skills` 있음만 true), `SetAsBuilder` prefix(조건 밖이면 `SetAsDefender`로 대체). 모든 공성 로드에 적용(2026-12-21 오류 수정).

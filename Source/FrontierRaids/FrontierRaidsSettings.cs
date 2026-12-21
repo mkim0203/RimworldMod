@@ -24,6 +24,9 @@ namespace FrontierRaids
         public bool iconOutline = true;
         public int iconOutlineColor; // IconBackgroundColors 번호(0 = 검정)
 
+        // 2026-12-21 사용자 결정: 도망간 습격자의 특수 효과 유지(기본 켬). 끄면 월드로 갈 때 모드 효과를 지움(GameComponent_RaidEffects).
+        public bool keepFledRaiderEffects = true;
+
         public bool IsEnabled(IncidentDef def)
         {
             if (!FrontierRaidUtility.RequiredModsActive(def))
@@ -73,6 +76,7 @@ namespace FrontierRaids
             Scribe_Values.Look(ref iconBackgroundAlpha, "iconBackgroundAlpha", 0.6f);
             Scribe_Values.Look(ref iconOutline, "iconOutline", true);
             Scribe_Values.Look(ref iconOutlineColor, "iconOutlineColor", 0);
+            Scribe_Values.Look(ref keepFledRaiderEffects, "keepFledRaiderEffects", true);
             if (raidEnabled == null)
             {
                 raidEnabled = new Dictionary<string, bool>();

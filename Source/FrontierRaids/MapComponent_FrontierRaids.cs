@@ -1,4 +1,5 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
+using System.Linq;
 using Verse;
 
 namespace FrontierRaids
@@ -11,6 +12,21 @@ namespace FrontierRaids
         public MapComponent_FrontierRaids(Map map) : base(map)
         {
         }
+
+        public IEnumerable<FrontierRaidPawnTask> Tasks => tasks; // 습격 17: 공성 로드 찾기용
+
+        // 습격 16: 습격이 지정한 귀족(아이콘 표시 대상). 폰 참조 대신 ID로 저장해 세이브 경고를 피합니다.
+        private List<int> nobleIds = new List<int>();
+
+        public void MarkNoble(Pawn pawn)
+        {
+            if (pawn != null && !nobleIds.Contains(pawn.thingIDNumber))
+            {
+                nobleIds.Add(pawn.thingIDNumber);
+            }
+        }
+
+        public bool IsMarkedNoble(Pawn pawn) => pawn != null && nobleIds.Contains(pawn.thingIDNumber);
 
         public void AddTask(FrontierRaidPawnTask task)
         {
@@ -58,6 +74,15 @@ namespace FrontierRaids
                 brokenHediffs += Patch_Pawn_HealthTracker_AddHediff.RemoveBrokenMissingParts(pawn);
             }
 
+            // "도망간 습격자의 특수 효과 유지"가 꺼져 있으면, 이미 월드에 있는 폰의 모드 효과도 정리합니다(Patch_WorldPawns_AddPawn 참고).
+            if (FrontierRaidsMod.Settings != null && !FrontierRaidsMod.Settings.keepFledRaiderEffects)
+            {
+                foreach (Pawn pawn in Find.WorldPawns.AllPawnsAlive.ToList())
+                {
+                    GameComponent_RaidEffects.CleanIfNeeded(pawn);
+                }
+            }
+
             if (brokenHediffs > 0)
             {
                 Log.Message("[FrontierRaids] Removed " + brokenHediffs + " broken missing-part hediff(s).");
@@ -101,11 +126,17 @@ namespace FrontierRaids
         public override void ExposeData()
         {
             Scribe_Collections.Look(ref tasks, "tasks", LookMode.Deep);
+            Scribe_Collections.Look(ref nobleIds, "nobleIds", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (tasks == null)
                 {
                     tasks = new List<FrontierRaidPawnTask>();
+                }
+
+                if (nobleIds == null)
+                {
+                    nobleIds = new List<int>();
                 }
 
                 tasks.RemoveAll(t => t == null);

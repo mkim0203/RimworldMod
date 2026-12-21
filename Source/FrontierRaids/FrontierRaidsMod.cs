@@ -39,9 +39,22 @@ namespace FrontierRaids
             listing.Label("FrontierRaids_SettingsDesc2".Translate());
             listing.GapLine();
             DoIconSettings(listing);
+            // 2026-12-21 사용자 결정: 도망간 습격자의 특수 효과 유지(기본 켬).
+            listing.CheckboxLabeled("FrontierRaids_KeepFledRaiderEffects".Translate(), ref Settings.keepFledRaiderEffects,
+                "FrontierRaids_KeepFledRaiderEffectsDesc".Translate());
             listing.GapLine();
+            float headerHeight = listing.CurHeight;
+            listing.End();
 
-            foreach (IncidentDef def in FrontierRaidUtility.AllRaidDefs())
+            // 2026-12-21 사용자 요청: 습격이 많아 목록이 잘리므로, 위 설명·아이콘 설정은 고정하고 습격 목록만 스크롤합니다.
+            List<IncidentDef> raids = FrontierRaidUtility.AllRaidDefs().ToList();
+            Rect outRect = new Rect(inRect.x, inRect.y + headerHeight, inRect.width, inRect.height - headerHeight);
+            Rect viewRect = new Rect(0f, 0f, outRect.width - 16f, raids.Count * (RaidRowHeight + 4f) + 4f);
+            Widgets.BeginScrollView(outRect, ref raidScrollPosition, viewRect);
+            listing = new Listing_Standard();
+            listing.Begin(viewRect);
+
+            foreach (IncidentDef def in raids)
             {
                 FrontierRaidExtension ext = def.GetModExtension<FrontierRaidExtension>();
                 bool modsActive = FrontierRaidUtility.RequiredModsActive(def);
@@ -51,7 +64,7 @@ namespace FrontierRaids
                     label += "FrontierRaids_DlcRequired".Translate(FrontierRaidUtility.MissingModsLabel(def));
                 }
 
-                Rect row = listing.GetRect(30f);
+                Rect row = listing.GetRect(RaidRowHeight);
                 Rect checkRect = new Rect(row.x, row.y, row.width * 0.62f, row.height);
                 Rect iconArea = new Rect(checkRect.xMax + 8f, row.y, row.width * 0.1f, row.height);
                 Rect buttonRect = new Rect(row.xMax - row.width * 0.25f, row.y, row.width * 0.25f, row.height);
@@ -88,7 +101,11 @@ namespace FrontierRaids
             }
 
             listing.End();
+            Widgets.EndScrollView();
         }
+
+        private const float RaidRowHeight = 30f;
+        private static Vector2 raidScrollPosition;
 
         // 2026-12-21 사용자 결정: 습격 폰 아이콘의 위치, 배경색, 배경 투명도(모든 습격 공통).
         private static void DoIconSettings(Listing_Standard listing)

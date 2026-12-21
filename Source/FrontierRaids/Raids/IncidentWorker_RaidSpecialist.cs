@@ -21,7 +21,8 @@ namespace FrontierRaids
         {
             // 2026-12-21 사용자 결정(습격 2, 3): 숨은 세력 대신 기존 적대 세력 중 하나를 랜덤으로 골라 보냄(서로 적대인 세력끼리면 싸움).
             //   이념은 고른 세력의 것을 따르고 그 이념은 건드리지 않음 [해석]. 맞는 세력이 없으면 기존 숨은 세력으로 대체.
-            Faction hostile = UseRandomHostileFaction ? FindRandomHostileFaction(parms) : null;
+            // 2026-12-21 엔딩 습격: 엔딩 동시 습격이 세력을 지정했으면 그 세력으로.
+            Faction hostile = FrontierRaidUtility.forcedFaction ?? (UseRandomHostileFaction ? FindRandomHostileFaction(parms) : null);
             if (hostile != null)
             {
                 parms.faction = hostile;
@@ -147,6 +148,11 @@ namespace FrontierRaids
                 if (!TryAssignRole(pawn, roleDef))
                 {
                     pawn.abilities.GainAbility(abilityDef);
+                    GameComponent_RaidEffects.Record(pawn, RaidEffectKind.Ability, abilityDef);
+                }
+                else
+                {
+                    GameComponent_RaidEffects.Record(pawn, RaidEffectKind.Role, roleDef);
                 }
 
                 FrontierRaidUtility.DyeApparelFavoriteColor(pawn);

@@ -186,4 +186,47 @@
     </modExtensions>
   </IncidentDef>
 
+  <IncidentDef ParentName="FrontierRaidBase">
+    <defName>FrontierRaid_RebelNoble</defName>
+    <label>rebel noble raid</label>
+    <description>A hostile noble of the rebel imperials arrives on foot from the map edge with a few guards. Once the noble is wounded or six hours have passed, the noble calls in an escort squad by shuttle. Bring the noble down first and the escort never comes. The noble has no psychic powers, but carries a psylink neuroformer.</description>
+    <workerClass>FrontierRaids.IncidentWorker_RaidRebelNoble</workerClass>
+    <modExtensions>
+      <li Class="FrontierRaids.FrontierRaidExtension">
+        <raidNumber>16</raidNumber>
+        <requiredPackageIds>
+          <li>Ludeon.RimWorld.Royalty</li>
+        </requiredPackageIds>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <IncidentDef ParentName="FrontierRaidBase">
+    <defName>FrontierRaid_TurretDefense</defName>
+    <label>turret defense raid</label>
+    <description>Two to five hostile builders drop in by pod at the map edge with materials and an unstable power cell. Like a siege, they set up a 15x15 defense with mini-turrets, hidden conduits and sandbags around each turret instead of mortars. Every three hours after they arrive they receive more supplies and expand it, twice in total. They never switch to an assault, even when attacked. After a day they retreat, taking their power cells with them. Kill them and the supplies stop. They also bring one advanced component.</description>
+    <workerClass>FrontierRaids.IncidentWorker_RaidTurretDefense</workerClass>
+    <modExtensions>
+      <li Class="FrontierRaids.FrontierRaidExtension">
+        <raidNumber>17</raidNumber>
+        <requiredPackageIds>
+          <li>Ludeon.RimWorld.Royalty</li>
+        </requiredPackageIds>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- 습격 18 (2026-12-21): 은 요구. 엔딩 습격 후보에는 넣지 않음(사용자 결정) -->
+  <IncidentDef ParentName="FrontierRaidBase">
+    <defName>FrontierRaid_Extortion</defName>
+    <label>silver extortion</label>
+    <description>A single envoy of a hostile faction walks in and demands silver (raid points x1.5, 300 to 2,000). Give it within a day by right-clicking the envoy with a colonist. If you refuse, or harm, capture or kill the envoy, a raiding party marches on your colony across the world map and arrives two days later.</description>
+    <workerClass>FrontierRaids.IncidentWorker_RaidExtortion</workerClass>
+    <modExtensions>
+      <li Class="FrontierRaids.FrontierRaidExtension">
+        <raidNumber>18</raidNumber>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
 </Defs>

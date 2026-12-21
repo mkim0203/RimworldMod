@@ -50,4 +50,123 @@
     </raidCommonalityFromPointsCurve>
   </FactionDef>
 
+  <!-- 습격 16 전용 숨은 적대 세력(Royalty 필요). 제국의 폰 종류와 칭호를 빌려 쓰지만 제국과는 무관하며 플레이어와 항상 적대입니다.
+       그래서 제국과 동맹이어도 습격이 발생합니다. 게임에 하나만 만들어 재사용합니다. -->
+  <FactionDef ParentName="FactionBase" MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>FrontierRaids_RebelEmpire</defName>
+    <label>rebel imperials</label>
+    <description>Imperial nobles who broke away from the Empire, along with their personal guards. They answer to no one and are hostile to everyone.</description>
+    <fixedName>Rebel Imperials</fixedName>
+    <pawnSingular>rebel imperial</pawnSingular>
+    <pawnsPlural>rebel imperials</pawnsPlural>
+    <requiredCountAtGameStart>0</requiredCountAtGameStart>
+    <maxConfigurableAtWorldCreation>0</maxConfigurableAtWorldCreation>
+    <settlementGenerationWeight>0</settlementGenerationWeight>
+    <displayInFactionSelection>false</displayInFactionSelection>
+    <hidden>true</hidden>
+    <humanlikeFaction>true</humanlikeFaction>
+    <permanentEnemy>true</permanentEnemy>
+    <techLevel>Ultra</techLevel>
+    <leaderTitle>rebel lord</leaderTitle>
+    <royalFavorLabel>honor</royalFavorLabel>
+    <royalFavorIconPath>UI/Icons/RoyalFavor</royalFavorIconPath>
+    <factionIconPath>World/WorldObjects/Expanding/Empire</factionIconPath>
+    <allowedCultures><li>Sophian</li></allowedCultures>
+    <backstoryFilters>
+      <li>
+        <categories>
+          <li>ImperialCommon</li>
+        </categories>
+      </li>
+    </backstoryFilters>
+    <apparelStuffFilter>
+      <stuffCategoriesToAllow>
+        <li>Metallic</li>
+        <li>Fabric</li>
+      </stuffCategoriesToAllow>
+      <disallowedThingDefs>
+        <li>DevilstrandCloth</li>
+      </disallowedThingDefs>
+    </apparelStuffFilter>
+    <allowedArrivalTemperatureRange>-40~45</allowedArrivalTemperatureRange>
+    <settlementTexturePath>World/WorldObjects/DefaultSettlement</settlementTexturePath>
+    <colorSpectrum>
+      <li>(0.55, 0.15, 0.15)</li>
+    </colorSpectrum>
+    <royalTitleTags>
+      <li>EmpireTitle</li>
+    </royalTitleTags>
+    <royalTitleInheritanceWorkerClass>RoyalTitleInheritanceWorker</royalTitleInheritanceWorkerClass>
+    <royalTitleInheritanceRelations>
+      <li>Child</li>
+      <li>Spouse</li>
+      <li>Sibling</li>
+      <li>Parent</li>
+    </royalTitleInheritanceRelations>
+    <raidCommonalityFromPointsCurve>
+      <points>
+        <li>(0, 0)</li>
+      </points>
+    </raidCommonalityFromPointsCurve>
+    <raidLootMaker>EmpireRaidLootMaker</raidLootMaker>
+    <maxPawnCostPerTotalPointsCurve>
+      <points>
+        <li>(500, 100)</li>
+        <li>(1000, 150)</li>
+        <li>(2000, 250)</li>
+        <li>(2001, 10000)</li>
+      </points>
+    </maxPawnCostPerTotalPointsCurve>
+    <pawnGroupMakers>
+      <li>
+        <kindDef>Combat</kindDef>
+        <options>
+          <Empire_Fighter_Trooper>5</Empire_Fighter_Trooper>
+          <Empire_Fighter_Janissary>3.5</Empire_Fighter_Janissary>
+          <Empire_Fighter_Cataphract>2</Empire_Fighter_Cataphract>
+          <Empire_Fighter_Champion>4</Empire_Fighter_Champion>
+        </options>
+      </li>
+    </pawnGroupMakers>
+    <disallowedRaidAgeRestrictions>
+      <li MayRequire="Ludeon.RimWorld.Biotech">Children</li>
+    </disallowedRaidAgeRestrictions>
+  </FactionDef>
+
+  <!-- 습격 18 전용 숨은 중립 세력(2026-12-21). 은을 요구하러 온 적대 세력 요구자를 잠시 이 세력으로 옮겨
+       정착민·포탑이 바로 공격하지 않게 합니다. 게임에 하나만 만들어 재사용하고, 습격 때마다 플레이어와 중립으로 되돌립니다. -->
+  <FactionDef ParentName="FactionBase">
+    <defName>FrontierRaids_ExtortionEnvoys</defName>
+    <label>extortion envoys</label>
+    <description>Envoys sent by hostile groups to demand tribute.</description>
+    <fixedName>Extortion Envoys</fixedName>
+    <pawnSingular>envoy</pawnSingular>
+    <pawnsPlural>envoys</pawnsPlural>
+    <requiredCountAtGameStart>0</requiredCountAtGameStart>
+    <maxConfigurableAtWorldCreation>0</maxConfigurableAtWorldCreation>
+    <settlementGenerationWeight>0</settlementGenerationWeight>
+    <displayInFactionSelection>false</displayInFactionSelection>
+    <hidden>true</hidden>
+    <humanlikeFaction>true</humanlikeFaction>
+    <permanentEnemy>false</permanentEnemy>
+    <mustStartOneEnemy>false</mustStartOneEnemy>
+    <canSiege>false</canSiege>
+    <canStageAttacks>false</canStageAttacks>
+    <techLevel>Industrial</techLevel>
+    <basicMemberKind>Villager</basicMemberKind>
+    <leaderTitle>leader</leaderTitle>
+    <generateNewLeaderFromMapMembersOnly>true</generateNewLeaderFromMapMembersOnly>
+    <factionIconPath>World/WorldObjects/Expanding/SettlementTemporary</factionIconPath>
+    <settlementTexturePath>World/WorldObjects/DefaultSettlement</settlementTexturePath>
+    <allowedArrivalTemperatureRange>-200~200</allowedArrivalTemperatureRange>
+    <colorSpectrum>
+      <li>(0.75, 0.6, 0.3)</li>
+    </colorSpectrum>
+    <raidCommonalityFromPointsCurve>
+      <points>
+        <li>(0, 0)</li>
+      </points>
+    </raidCommonalityFromPointsCurve>
+  </FactionDef>
+
 </Defs>

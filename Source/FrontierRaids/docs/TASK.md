@@ -25,3 +25,7 @@
 | 13 | [tasks/RAID13.md](tasks/RAID13.md) | [tasks/RAID13_CODE.md](tasks/RAID13_CODE.md) | 완료 | 생귀오파지 분노(임프 + 생귀오파지) |
 | 14 | [tasks/RAID14.md](tasks/RAID14.md) | [tasks/RAID14_CODE.md](tasks/RAID14_CODE.md) | 완료 | 속에서 우러나오는 분사(화염·산성 분사 유전자) |
 | 15 | [tasks/RAID15.md](tasks/RAID15.md) | [tasks/RAID15_CODE.md](tasks/RAID15_CODE.md) | 완료 | 메카니터 습격(메크링크 + 메카노이드 분대, 기지 가치 10만 이상) |
+| 16 | [tasks/RAID16.md](tasks/RAID16.md) | [tasks/RAID16_CODE.md](tasks/RAID16_CODE.md) | 완료 | 반란 귀족 습격(반란 제국군 귀족이 셔틀로 호위대 호출, Royalty) |
+| 17 | [tasks/RAID17.md](tasks/RAID17.md) | [tasks/RAID17_CODE.md](tasks/RAID17_CODE.md) | 완료 | 포탑 디펜스(공성 AI로 미니 포탑 방어선, 추가 자원 2회, Royalty) |
+| 18 | [tasks/RAID18.md](tasks/RAID18.md) | [tasks/RAID18_CODE.md](tasks/RAID18_CODE.md) | 진행 중 | 금품(은) 요구 습격(요구자 1명 방문, 1일 안에 안 주거나 공격하면 2일 뒤 습격대, 엔딩 습격 제외) |
+| Ending | [tasks/TASK_ENDING.md](tasks/TASK_ENDING.md) | [tasks/TASK_ENDING_CODE.md](tasks/TASK_ENDING_CODE.md) | 완료 | 엔딩 이벤트 동시 습격(코어·Royalty 엔딩, 모드 습격 3개를 한 세력으로) |

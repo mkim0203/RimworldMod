@@ -66,6 +66,8 @@ namespace FrontierRaids
                     regen.SetHpCapacity(hpCapacity);
                 }
 
+                GameComponent_RaidEffects.Record(pawn, RaidEffectKind.Hediff, regenDef);
+
                 FrontierRaidUtility.DyeApparelFavoriteColor(pawn);
             }
         }

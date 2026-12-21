@@ -40,4 +40,10 @@
   <FrontierRaid_Mechanitor.label>메카니터 습격</FrontierRaid_Mechanitor.label>
   <FrontierRaid_Mechanitor.description>메크링크를 이식한 적대 메카니터(최대 5명)가 대역폭 6만큼의 메카노이드 분대를 하나씩 이끌고 맵 가장자리에서 걸어 들어옵니다. 남은 습격 포인트는 일반 습격자로 채웁니다. 기지 가치가 100,000 이상일 때부터 발생합니다.</FrontierRaid_Mechanitor.description>
 
+  <FrontierRaid_RebelNoble.label>반란 귀족 습격</FrontierRaid_RebelNoble.label>
+  <FrontierRaid_RebelNoble.description>반란 제국군의 적대 귀족이 소수의 호위와 함께 맵 가장자리에서 걸어 들어옵니다. 귀족이 다치거나 6시간이 지나면 셔틀로 호위대를 부릅니다. 그 전에 귀족을 쓰러뜨리면 호위대는 오지 않습니다. 귀족은 초능력을 쓰지 않지만 사이링크 뉴로포머를 하나 지니고 있습니다.</FrontierRaid_RebelNoble.description>
+  <FrontierRaid_TurretDefense.label>포탑 디펜스 습격</FrontierRaid_TurretDefense.label>
+  <FrontierRaid_TurretDefense.description>건설할 줄 아는 적대 습격자 2~5명이 자재와 불안정한 동력 전지를 가지고 맵 가장자리에 드롭 포드로 내려옵니다. 공성처럼 박격포 대신 미니 포탑, 매립 전선, 포탑 둘레 모래주머니로 15×15 방어선을 짓습니다. 도착 후 3시간마다 추가 자원을 받아 방어선을 넓힙니다(총 2회). 공격받아도 돌격하지 않습니다. 1일이 지나면 동력 전지를 들고 퇴각합니다. 모두 죽이면 추가 자원은 오지 않습니다. 고급 부품 1개를 함께 가져옵니다.</FrontierRaid_TurretDefense.description>
+  <FrontierRaid_Extortion.label>금품 요구</FrontierRaid_Extortion.label>
+  <FrontierRaid_Extortion.description>적대 세력의 사절 1명이 걸어 들어와 은을 요구합니다(습격 포인트 ×1.5, 300~2,000). 1일 안에 정착민을 선택하고 사절을 우클릭해 은을 주면 떠납니다. 주지 않거나 사절을 공격·체포·살해하면 습격대가 세계 지도를 따라 이동해 2일 뒤 도착합니다.</FrontierRaid_Extortion.description>
 </LanguageData>

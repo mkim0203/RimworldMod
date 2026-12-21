@@ -8,4 +8,18 @@
 
   <FrontierRaids_SpecialistBand.label>전문가 습격대</FrontierRaids_SpecialistBand.label>
 
+  <FrontierRaids_RebelEmpire.label>반란 제국군</FrontierRaids_RebelEmpire.label>
+  <FrontierRaids_RebelEmpire.description>제국에서 떨어져 나온 귀족과 그 친위대입니다. 누구에게도 복종하지 않고 모두에게 적대적입니다.</FrontierRaids_RebelEmpire.description>
+  <FrontierRaids_RebelEmpire.fixedName>반란 제국군</FrontierRaids_RebelEmpire.fixedName>
+  <FrontierRaids_RebelEmpire.pawnSingular>반란 제국인</FrontierRaids_RebelEmpire.pawnSingular>
+  <FrontierRaids_RebelEmpire.pawnsPlural>반란 제국인들</FrontierRaids_RebelEmpire.pawnsPlural>
+  <FrontierRaids_RebelEmpire.leaderTitle>반란 군주</FrontierRaids_RebelEmpire.leaderTitle>
+  <FrontierRaids_RebelEmpire.royalFavorLabel>명예</FrontierRaids_RebelEmpire.royalFavorLabel>
+
+  <FrontierRaids_ExtortionEnvoys.label>금품 요구 사절</FrontierRaids_ExtortionEnvoys.label>
+  <FrontierRaids_ExtortionEnvoys.description>적대 세력이 공물을 요구하러 보낸 사절입니다.</FrontierRaids_ExtortionEnvoys.description>
+  <FrontierRaids_ExtortionEnvoys.fixedName>금품 요구 사절</FrontierRaids_ExtortionEnvoys.fixedName>
+  <FrontierRaids_ExtortionEnvoys.pawnSingular>사절</FrontierRaids_ExtortionEnvoys.pawnSingular>
+  <FrontierRaids_ExtortionEnvoys.pawnsPlural>사절들</FrontierRaids_ExtortionEnvoys.pawnsPlural>
+  <FrontierRaids_ExtortionEnvoys.leaderTitle>우두머리</FrontierRaids_ExtortionEnvoys.leaderTitle>
 </LanguageData>

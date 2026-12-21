@@ -61,6 +61,17 @@ namespace FrontierRaids
                 return;
             }
 
+            if (limitToSingleHumanlike && __result != null && parms != null)
+            {
+                // 2026-12-21 사용자 결정(속도): 편성 전체를 만들지 않고, 게임과 같은 방법으로 고른 편성에서 첫 인간형 1명만 만듭니다.
+                Pawn single = GenerateFirstHumanlike(parms);
+                if (single != null)
+                {
+                    __result = new List<Pawn> { single };
+                    return;
+                }
+            }
+
             if (limitToSingleHumanlike && __result != null)
             {
                 // 2026-12-21 저장 경고 수정: 게임은 편성 하나의 폰을 한꺼번에 만든 뒤 하나씩 내주므로, Take(1)만 하면
@@ -80,6 +91,69 @@ namespace FrontierRaids
         public static float swapFraction;
         public static int swapMax;
         public static System.Func<Pawn, Faction, Pawn> swapFactory;
+
+        // ---- 적은 인원만 쓰는 습격(7, 8, 17)용 빠른 생성 (2026-12-21 사용자 결정) ----
+        // 포인트가 크면(예: 7000) 편성 전체 폰을 다 만든 뒤 몇 명만 남기느라 오래 걸렸습니다.
+        // 게임과 같은 함수(ChoosePawnGenOptionsByPoints)로 편성 구성만 고르고(폰은 만들지 않음, 빠름), 필요한 폰만 만듭니다.
+        // 그래서 어떤 종류가 뽑히는지(구성)는 전체 생성 때와 같습니다.
+        public static List<PawnGenOptionWithXenotype> ChooseOptions(PawnGroupMakerParms parms)
+        {
+            if (parms?.faction == null || !PawnGroupMakerUtility.TryGetRandomPawnGroupMaker(parms, out PawnGroupMaker maker, false)
+                || maker?.options == null)
+            {
+                return null;
+            }
+
+            return PawnGroupMakerUtility.ChoosePawnGenOptionsByPoints(parms.points, maker.options, parms).ToList();
+        }
+
+        // 게임의 일반 편성 생성(PawnGroupKindWorker_Normal)과 같은 주요 조건으로 폰 1명을 만듭니다.
+        public static Pawn GenerateFromOption(PawnGenOptionWithXenotype option, PawnGroupMakerParms parms)
+        {
+            PawnKindDef kind = option.Option.kind;
+            PawnGenerationRequest request = new PawnGenerationRequest(kind, parms.faction, PawnGenerationContext.NonPlayer, parms.tile,
+                mustBeCapableOfViolence: kind.isFighter, inhabitant: parms.inhabitants, fixedIdeo: parms.ideo, forcedXenotype: option.Xenotype);
+            if (parms.raidAgeRestriction != null && parms.raidAgeRestriction.Worker.ShouldApplyToKind(kind))
+            {
+                request.BiologicalAgeRange = parms.raidAgeRestriction.ageRange;
+                request.AllowedDevelopmentalStages = parms.raidAgeRestriction.developmentStage;
+            }
+
+            if (kind.pawnGroupDevelopmentStage.HasValue)
+            {
+                request.AllowedDevelopmentalStages = kind.pawnGroupDevelopmentStage.Value;
+            }
+
+            try
+            {
+                return PawnGenerator.GeneratePawn(request);
+            }
+            catch (System.Exception e)
+            {
+                Log.Warning("[FrontierRaids] Failed to generate raider " + kind.defName + ": " + e.Message);
+                return null;
+            }
+        }
+
+        private static Pawn GenerateFirstHumanlike(PawnGroupMakerParms parms)
+        {
+            List<PawnGenOptionWithXenotype> options = ChooseOptions(parms);
+            if (options == null)
+            {
+                return null;
+            }
+
+            foreach (PawnGenOptionWithXenotype option in options.Where(o => o.Option?.kind?.RaceProps?.Humanlike == true))
+            {
+                Pawn pawn = GenerateFromOption(option, parms);
+                if (pawn != null)
+                {
+                    return pawn;
+                }
+            }
+
+            return null;
+        }
 
         private static List<Pawn> KeepSingleHumanlike(List<Pawn> pawns)
         {
@@ -109,10 +183,46 @@ namespace FrontierRaids
             }
 
             unused.relations?.ClearAllRelations();
-            if (!unused.Destroyed)
+            if (unused.Discarded)
             {
-                Find.WorldPawns.PassToWorld(unused, RimWorld.Planet.PawnDiscardDecideMode.Discard);
+                return;
             }
+
+            // 생성 중 생긴 이야기(tale)·전투 기록(battle log) 등 모든 참조를 조용히 지우며 버립니다
+            // (2026-12-21 습격 17 경고 로그 수정). PassToWorld(Discard)가 쓰는 비공개 DiscardPawn을 '조용히' 옵션으로 직접 부릅니다.
+            try
+            {
+                if (Find.WorldPawns.Contains(unused))
+                {
+                    Find.WorldPawns.RemovePawn(unused);
+                }
+
+                DiscardPawnSilently(Find.WorldPawns, unused, true);
+            }
+            catch (System.Exception e)
+            {
+                Log.Warning("[FrontierRaids] Silent discard failed, falling back: " + e.Message);
+                Find.TaleManager?.Notify_PawnDiscarded(unused, true);
+                Find.BattleLog?.Notify_PawnDiscarded(unused, true);
+                if (!unused.Discarded)
+                {
+                    Find.WorldPawns.PassToWorld(unused, RimWorld.Planet.PawnDiscardDecideMode.Discard);
+                }
+            }
+        }
+
+        // 처음 쓸 때 만듭니다(찾지 못해도 패치 클래스 전체가 망가지지 않도록 try 안에서 호출).
+        private static System.Action<RimWorld.Planet.WorldPawns, Pawn, bool> discardPawn;
+
+        private static void DiscardPawnSilently(RimWorld.Planet.WorldPawns worldPawns, Pawn pawn, bool silently)
+        {
+            if (discardPawn == null)
+            {
+                discardPawn = AccessTools.MethodDelegate<System.Action<RimWorld.Planet.WorldPawns, Pawn, bool>>(
+                    AccessTools.Method(typeof(RimWorld.Planet.WorldPawns), "DiscardPawn", new[] { typeof(Pawn), typeof(bool) }));
+            }
+
+            discardPawn(worldPawns, pawn, silently);
         }
 
         public static void SetSwap(float fraction, int max, System.Func<Pawn, Faction, Pawn> factory)

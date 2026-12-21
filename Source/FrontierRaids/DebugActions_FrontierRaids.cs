@@ -36,5 +36,37 @@ namespace FrontierRaids
 
             return raids;
         }
+
+        // 엔딩 습격 테스트: 엔딩을 진행하지 않고 바로 동시 습격(3개)을 현재 맵에 발생.
+        [DebugAction("Frontier Raids", "Ending raid: fire now", allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void EndingRaidFireNow()
+        {
+            GameComponent_EndingRaid.FireEndingRaids(Find.CurrentMap);
+        }
+
+        // 엔딩 습격 테스트: 엔딩이 지금 시작된 것처럼 일정 등록(1일 뒤 경고, 7일 뒤 습격).
+        [DebugAction("Frontier Raids", "Ending raid: schedule as if ending started", allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void EndingRaidSchedule()
+        {
+            GameComponent_EndingRaid.Notify_EndingStarted("Debug_" + Find.TickManager.TicksGame, Find.CurrentMap);
+        }
+
+        // 세계 지도 연출 테스트: 습격 없이 '대규모 습격대' 표시 3개만 만들어 1, 2, 3시간 뒤 현재 맵에 도착시킴.
+        [DebugAction("Frontier Raids", "Ending raid: world markers only (1h/2h/3h)", allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void EndingRaidMarkersTest()
+        {
+            RimWorld.Planet.PlanetTile home = Find.CurrentMap.Tile;
+            if (!WorldObject_EndingRaidMarker.TryFindStartTile(home, out RimWorld.Planet.PlanetTile start))
+            {
+                Messages.Message("No start tile found", RimWorld.MessageTypeDefOf.RejectInput, false);
+                return;
+            }
+
+            int now = Find.TickManager.TicksGame;
+            for (int i = 1; i <= 3; i++)
+            {
+                WorldObject_EndingRaidMarker.Spawn("DebugMarker_" + now, start, home, now + GenDate.TicksPerHour * i);
+            }
+        }
     }
 }

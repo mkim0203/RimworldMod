@@ -203,6 +203,7 @@ namespace FrontierRaids
                 if (brain != null)
                 {
                     pawn.health.AddHediff(mechlink, brain);
+                    GameComponent_RaidEffects.Record(pawn, RaidEffectKind.Hediff, mechlink);
                 }
             }
 

@@ -53,6 +53,7 @@ namespace FrontierRaids
                 if (!pawn.genes.HasActiveGene(fire))
                 {
                     pawn.genes.AddGene(fire, true);
+                    GameComponent_RaidEffects.Record(pawn, RaidEffectKind.Gene, fire);
                 }
 
                 FrontierRaidUtility.DyeApparelAndHair(pawn, red);
@@ -63,6 +64,7 @@ namespace FrontierRaids
                 if (!pawn.genes.HasActiveGene(acid))
                 {
                     pawn.genes.AddGene(acid, true);
+                    GameComponent_RaidEffects.Record(pawn, RaidEffectKind.Gene, acid);
                 }
 
                 FrontierRaidUtility.DyeApparelAndHair(pawn, green);

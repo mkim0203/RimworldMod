@@ -64,7 +64,10 @@ namespace FrontierRaids
             {
                 target = parms.target,
                 points = parms.points,
-                forced = true
+                forced = true,
+                // 엔딩 습격이 정한 진입 방식·위치(가장자리 걸어서 진입)를 그대로 넘김(2026-12-21).
+                raidArrivalMode = parms.raidArrivalMode,
+                spawnCenter = parms.spawnCenter
             };
             return IncidentDefOf.RaidEnemy.Worker.TryExecute(fallback);
         }

@@ -20,3 +20,4 @@ Def: `Build/FrontierRaids/1.7/Defs/IncidentDefs/FrontierRaids_Incidents.xml`
 
 - `SpecialistIconDrawer.cs` `TryDrawRegeneration`: 급속 재생 적대 폰에 `UI/Abilities/UnnaturalHealing` 아이콘(하늘색 `RegenerationIconColor`).
 - `IncidentWorker_RaidUnnaturalRegeneration.TryExecuteWorker`: 세력이 없으면 `FrontierRaidUtility.RandomHostileHumanlikeFaction`으로 적대 세력 랜덤 선택.
+- `Patches/Patch_WorldPawns_AddPawn.cs`: 비공개 `WorldPawns.AddPawn` prefix. 살아 있고 변이체가 아닌 폰이 월드로 갈 때 `RapidRegeneration` 제거(`RemoveRegeneration`). `MapComponent_FrontierRaids.FinalizeInit`에서 기존 월드 폰도 정리(2026-12-21).

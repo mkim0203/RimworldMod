@@ -31,7 +31,7 @@
 │  ├─ BabAndJam/  About/, 1.6/Assemblies/, 1.7/Assemblies/
 │  └─ FrontierRaids/
 │     ├─ About/About.xml
-│     ├─ 1.7/Assemblies/ (빌드 결과), 1.7/Defs/IncidentDefs/, 1.7/Defs/FactionDefs/ (Def 문구는 영문)
+│     ├─ 1.7/Assemblies/ (빌드 결과), 1.7/Defs/IncidentDefs/, 1.7/Defs/FactionDefs/, 1.7/Defs/WorldObjectDefs/ (Def 문구는 영문)
 │     └─ Languages/English/Keyed/, Languages/Korean (한국어)/Keyed/, DefInjected/ (2026-12-20 다국어, DEVELOPMENT_RULES 18~22)
 └─ Source/FrontierRaids/
    ├─ FrontierRaids.1.7.csproj
