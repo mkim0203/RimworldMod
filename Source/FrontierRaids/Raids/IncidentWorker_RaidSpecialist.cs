@@ -5,7 +5,7 @@ using Verse;
 
 namespace FrontierRaids
 {
-    // 습격 2, 3 공통: 숨은 전용 세력(전문가 습격대)이 습격해 오고, 습격 폰의 5%(최소 1명, 최대 10명)를
+    // 습격 2, 3 공통: 기존 적대 세력 중 하나(없으면 숨은 전용 세력)가 습격해 오고, 습격 폰의 5%(최소 1명, 최대 10명)를
     // 전문가로 만들고 옷을 선호색으로 염색한 뒤, 정해진 때에 전문가 능력을 사용하게 합니다. (Ideology 필요)
     // 2026-12-20 사용자 결정: 전문가 역할이 있는 이념을 가진 신규 1회성 세력으로 습격.
     //   → 세이브 안전을 위해 숨은 고정 세력 하나를 재사용하고, 습격마다 세력 이름을 새로 지어 1회성처럼 보이게 합니다.
@@ -19,11 +19,21 @@ namespace FrontierRaids
 
         protected override bool TryExecuteWorker(IncidentParms parms)
         {
-            Faction band = GetOrCreateSpecialistFaction();
-            if (band != null)
+            // 2026-12-21 사용자 결정(습격 2, 3): 숨은 세력 대신 기존 적대 세력 중 하나를 랜덤으로 골라 보냄(서로 적대인 세력끼리면 싸움).
+            //   이념은 고른 세력의 것을 따르고 그 이념은 건드리지 않음 [해석]. 맞는 세력이 없으면 기존 숨은 세력으로 대체.
+            Faction hostile = UseRandomHostileFaction ? FindRandomHostileFaction(parms) : null;
+            if (hostile != null)
             {
-                RenameForThisRaid(band);
-                parms.faction = band;
+                parms.faction = hostile;
+            }
+            else
+            {
+                Faction band = GetOrCreateSpecialistFaction();
+                if (band != null)
+                {
+                    RenameForThisRaid(band);
+                    parms.faction = band;
+                }
             }
 
             // 2026-12-20 사용자 요청: 전문가가 나올 수 없는 편성(습격 2는 근접 전용, 습격 3은 원거리 전용)은 뽑지 않음.
@@ -39,6 +49,16 @@ namespace FrontierRaids
         }
 
         protected abstract bool GroupFits(PawnGroupMaker group);
+
+        // true면 기존 적대 세력 중 랜덤으로 습격, false면 숨은 전문가 세력(2026-12-21부터 습격 2, 3 모두 true).
+        protected virtual bool UseRandomHostileFaction => true;
+
+        // 플레이어와 적대인 인간형 세력 중, 이 습격에 맞는 전투 편성이 있고 현재 포인트로 최소 편성을 채울 수 있는 세력.
+        private Faction FindRandomHostileFaction(IncidentParms parms)
+        {
+            FactionDef bandDef = DefDatabase<FactionDef>.GetNamedSilentFail(SpecialistFactionDefName);
+            return FrontierRaidUtility.RandomHostileHumanlikeFaction(this, parms, GroupFits, bandDef);
+        }
 
         private static Faction GetOrCreateSpecialistFaction()
         {

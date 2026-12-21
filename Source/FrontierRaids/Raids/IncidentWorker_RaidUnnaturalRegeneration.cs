@@ -19,6 +19,18 @@ namespace FrontierRaids
         private static readonly AccessTools.FieldRef<SimpleCurve> RegenCurve =
             AccessTools.StaticFieldRefAccess<SimpleCurve>(AccessTools.Field(typeof(UnnaturalCorpseTracker), "CombatPointsPerHpRegenCurve"));
 
+        // 2026-12-21 사용자 결정: 게임 기본 세력 선택(가중치)은 같은 세력만 자주 나와서, 적대 인간형 세력 중 균등 랜덤으로 고릅니다.
+        // 맞는 세력이 없으면 게임 기본 선택에 맡깁니다.
+        protected override bool TryExecuteWorker(IncidentParms parms)
+        {
+            if (parms.faction == null)
+            {
+                parms.faction = FrontierRaidUtility.RandomHostileHumanlikeFaction(this, parms);
+            }
+
+            return base.TryExecuteWorker(parms);
+        }
+
         public override bool FactionCanBeGroupSource(Faction f, IncidentParms parms, bool desperate)
         {
             return base.FactionCanBeGroupSource(f, parms, desperate) && f.def.humanlikeFaction;

@@ -67,3 +67,7 @@ Def: `Build/FrontierRaids/1.7/Defs/IncidentDefs/FrontierRaids_Incidents.xml` (�
 | `Build/FrontierRaids/Languages/Korean (한국어)/DefInjected/IncidentDef/`, `FactionDef/` | 습격·세력 Def의 한글 label/description 등 (Def XML 자체는 영문) |
 
 편지 추가 문구는 `IncidentWorker_FrontierRaid.GetLetterText`가 키를 찾고, 키가 없으면 XML `letterExtraText`를 씁니다.
+
+## 적대 세력 랜덤 선택 (2026-12-21)
+
+- `FrontierRaidUtility.RandomHostileHumanlikeFaction(worker, parms, groupFilter, exclude)`: 플레이어 적대 인간형 세력 중 균등 랜덤(습격 가능, Combat 편성 조건, 최소 편성 포인트 충족). 습격 2, 3, 12에서 사용.

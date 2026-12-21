@@ -33,6 +33,32 @@ namespace FrontierRaids
                 .Select(id => id.Substring(id.LastIndexOf('.') + 1)));
         }
 
+        // 플레이어와 적대인 인간형 세력 중 랜덤 1개(가중치 없이 균등). 습격 가능(FactionCanBeGroupSource)하고,
+        // 조건에 맞는 전투(Combat) 편성이 있으며, 현재 포인트로 최소 편성을 채울 수 있는 세력만. 없으면 null.
+        // 최소 포인트는 parms 없이 구합니다(낮은 포인트에서 float.MaxValue가 나오는 문제, 9번 수정 참고).
+        public static Faction RandomHostileHumanlikeFaction(IncidentWorker_PawnsArrive worker, IncidentParms parms,
+            System.Func<PawnGroupMaker, bool> groupFilter = null, FactionDef exclude = null)
+        {
+            return Find.FactionManager.AllFactions
+                .Where(f => f.def != exclude && f.def.humanlikeFaction && f.HostileTo(Faction.OfPlayer)
+                    && worker.FactionCanBeGroupSource(f, parms, false)
+                    && f.def.pawnGroupMakers != null
+                    && f.def.pawnGroupMakers.Any(m => m.kindDef == PawnGroupKindDefOf.Combat && (groupFilter == null || groupFilter(m)))
+                    && HasEnoughPoints(f, parms.points))
+                .RandomElementWithFallback();
+        }
+
+        private static bool HasEnoughPoints(Faction faction, float points)
+        {
+            if (points <= 0f)
+            {
+                return true;
+            }
+
+            float min = faction.def.MinPointsToGeneratePawnGroup(PawnGroupKindDefOf.Combat, null);
+            return !float.IsNaN(min) && !float.IsInfinity(min) && min <= points;
+        }
+
         public static bool CanFireManually(IncidentDef def)
         {
             return Current.ProgramState == ProgramState.Playing && Find.CurrentMap != null && FrontierRaidsMod.Settings.IsEnabled(def);

@@ -28,3 +28,8 @@ Def: `Build/FrontierRaids/1.7/Defs/IncidentDefs/FrontierRaids_Incidents.xml`
 
 ### 필요한 RimWorld 클래스·Def (작성 당시 [추측], 1.7에서 확인 필요)
 **습격 2·3**: `Precept_Role` (`IdeoRole_ShootingSpecialist`, `IdeoRole_MeleeSpecialist`), `Precept_Role.Assign`, `pawn.Ideo`, `AbilityDef "MarksmanCommand"`(사수 감독), `AbilityDef "BerserkTrance"`(광폭화), `pawn.abilities`, `Ability.QueueCastingJob` / `Ability.Activate`.
+
+## 추가 (2026-12-21)
+
+- `IncidentWorker_RaidSpecialist.FindRandomHostileFaction`, `HasEnoughPoints`, `UseRandomHostileFaction`: 기존 적대 세력 랜덤 선택(없으면 `GetOrCreateSpecialistFaction`).
+- `SpecialistIconDrawer.TryDrawSpecialist`: 적대 폰의 전문가 역할/능력 아이콘.

@@ -15,3 +15,8 @@ Def: `Build/FrontierRaids/1.7/Defs/IncidentDefs/FrontierRaids_Incidents.xml`
 | # | 이름 | 상태 | 필요 DLC (2026-12-20 검토, 위키 기준) | 핵심 동작 |
 |---|---|---|---|---|
 | 12 | 부자연적 재생 | 완료 (2026-12-20) | Anomaly (`RapidRegeneration` 헤디프 [해석]) | 5%, 최대 10명. 급속 재생, 한계량은 원래 게임 규칙(습격 포인트), 재생량이 남으면 죽지 않음. 선호색 염색 |
+
+## 추가 (2026-12-21)
+
+- `SpecialistIconDrawer.cs` `TryDrawRegeneration`: 급속 재생 적대 폰에 `UI/Abilities/UnnaturalHealing` 아이콘(하늘색 `RegenerationIconColor`).
+- `IncidentWorker_RaidUnnaturalRegeneration.TryExecuteWorker`: 세력이 없으면 `FrontierRaidUtility.RandomHostileHumanlikeFaction`으로 적대 세력 랜덤 선택.
