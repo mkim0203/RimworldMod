@@ -1,21 +1,20 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8"?>
 <Defs>
-
   <IncidentDef Name="FrontierRaidBase" Abstract="True">
     <targetTags>
       <li>Map_PlayerHome</li>
     </targetTags>
-    <baseChance>7.4</baseChance> <!-- 기본 적대 습격(RaidEnemy)과 같은 값. 코드에서 켜진 모드 습격 수로 나눠 전체 합이 이 값이 됨 -->
+    <baseChance>7.4</baseChance>
+    <!-- 기본 적대 습격(RaidEnemy)과 같은 값. 코드에서 켜진 모드 습격 수로 나눠 전체 합이 이 값이 됨 -->
     <ignoreRecentSelectionWeighting>true</ignoreRecentSelectionWeighting>
     <category>ThreatBig</category>
     <pointsScaleable>true</pointsScaleable>
     <tale>Raid</tale>
   </IncidentDef>
-
   <IncidentDef ParentName="FrontierRaidBase">
     <defName>FrontierRaid_UniqueWeapon</defName>
-    <label>특제 무기 습격</label>
-    <description>원거리 무기를 든 습격자 일부가 특제 무기를 들고 등장합니다. 이들은 산성화 장치를 이식하고 있어 죽으면 장비가 녹아 없어집니다.</description>
+    <label>unique weapon raid</label>
+    <description>Some raiders carrying ranged weapons arrive with unique weapons. They have death acidifiers implanted, so their gear melts away when they die.</description>
     <workerClass>FrontierRaids.IncidentWorker_RaidUniqueWeapon</workerClass>
     <modExtensions>
       <li Class="FrontierRaids.FrontierRaidExtension">
@@ -23,15 +22,13 @@
         <requiredPackageIds>
           <li>Ludeon.RimWorld.Odyssey</li>
         </requiredPackageIds>
-        <letterExtraText>일부 습격자가 특제 무기를 들고 있습니다. 선호하는 색으로 옷을 물들인 자들입니다. 산성화 장치 때문에 죽으면 장비가 녹아 없어집니다.</letterExtraText>
       </li>
     </modExtensions>
   </IncidentDef>
-
   <IncidentDef ParentName="FrontierRaidBase">
     <defName>FrontierRaid_ShootingSpecialist</defName>
-    <label>사격 전문가 습격</label>
-    <description>습격자 일부(5%, 최대 10명)가 사격 전문가로 등장해 5초 뒤 사수 감독으로 주변 아군의 사격을 강화합니다.</description>
+    <label>shooting specialist raid</label>
+    <description>Some raiders (5%, up to 10) arrive as shooting specialists and use marksman command after 5 seconds to sharpen the aim of nearby allies.</description>
     <workerClass>FrontierRaids.IncidentWorker_RaidShootingSpecialist</workerClass>
     <modExtensions>
       <li Class="FrontierRaids.FrontierRaidExtension">
@@ -39,15 +36,13 @@
         <requiredPackageIds>
           <li>Ludeon.RimWorld.Ideology</li>
         </requiredPackageIds>
-        <letterExtraText>선호하는 색으로 옷을 물들인 사격 전문가들이 섞여 있습니다. 곧 사수 감독으로 동료들의 사격을 강화할 것입니다.</letterExtraText>
       </li>
     </modExtensions>
   </IncidentDef>
-
   <IncidentDef ParentName="FrontierRaidBase">
     <defName>FrontierRaid_MeleeSpecialist</defName>
-    <label>근접 전문가 습격</label>
-    <description>습격자 일부(5%, 최대 10명)가 근접 전문가로 등장해 전투가 시작되면 광폭화합니다.</description>
+    <label>melee specialist raid</label>
+    <description>Some raiders (5%, up to 10) arrive as melee specialists and fall into a berserk trance when combat begins.</description>
     <workerClass>FrontierRaids.IncidentWorker_RaidMeleeSpecialist</workerClass>
     <modExtensions>
       <li Class="FrontierRaids.FrontierRaidExtension">
@@ -55,15 +50,13 @@
         <requiredPackageIds>
           <li>Ludeon.RimWorld.Ideology</li>
         </requiredPackageIds>
-        <letterExtraText>선호하는 색으로 옷을 물들인 근접 전문가들이 섞여 있습니다. 전투가 시작되면 광폭화할 것입니다.</letterExtraText>
       </li>
     </modExtensions>
   </IncidentDef>
-
   <IncidentDef ParentName="FrontierRaidBase">
     <defName>FrontierRaid_DeadlifeDust</defName>
-    <label>모조먼지 습격</label>
-    <description>습격자 일부(5%, 최대 10명)가 모조먼지 방출 능력을 가진 크립조이너로 등장합니다. 주변에 시체가 3구 이상 있으면 모조먼지를 뿌려 시체를 망자로 일으킵니다.</description>
+    <label>deadlife dust raid</label>
+    <description>Some raiders (5%, up to 10) arrive as creepjoiners that can release deadlife dust. When 3 or more corpses are nearby, they release the dust and raise the dead as shamblers.</description>
     <workerClass>FrontierRaids.IncidentWorker_RaidDeadlifeDust</workerClass>
     <modExtensions>
       <li Class="FrontierRaids.FrontierRaidExtension">
@@ -71,15 +64,13 @@
         <requiredPackageIds>
           <li>Ludeon.RimWorld.Anomaly</li>
         </requiredPackageIds>
-        <letterExtraText>습격자 무리에 크립조이너가 섞여 있습니다. 그들의 몸에는 오염된 아카이트가 있습니다. 주변에 시체가 쌓이면 모조먼지를 뿌려 시체를 망자로 일으킬 것입니다.</letterExtraText>
       </li>
     </modExtensions>
   </IncidentDef>
-
   <IncidentDef ParentName="FrontierRaidBase">
     <defName>FrontierRaid_TurretPack</defName>
-    <label>포탑 배낭 습격</label>
-    <description>습격자 일부(5%, 최대 20명)가 포탑 배낭을 메고 등장합니다. 공격을 받으면 근처에 포탑을 설치합니다.</description>
+    <label>turret pack raid</label>
+    <description>Some raiders (5%, up to 20) arrive wearing turret packs. When attacked, they deploy a turret nearby.</description>
     <workerClass>FrontierRaids.IncidentWorker_RaidTurretPack</workerClass>
     <modExtensions>
       <li Class="FrontierRaids.FrontierRaidExtension">
@@ -87,28 +78,24 @@
         <requiredPackageIds>
           <li>Ludeon.RimWorld.Anomaly</li>
         </requiredPackageIds>
-        <letterExtraText>습격자 일부가 포탑 배낭을 메고 있습니다. 공격을 받으면 근처에 포탑을 설치할 것입니다.</letterExtraText>
       </li>
     </modExtensions>
   </IncidentDef>
-
   <IncidentDef ParentName="FrontierRaidBase">
     <defName>FrontierRaid_PsychicAnimalPulser</defName>
-    <label>정신 파동기 습격</label>
-    <description>습격자 단 1명이 등장 직후 정신 파동기를 사용하고, 식인동물 무리도 함께 나타납니다.</description>
+    <label>psychic animal pulser raid</label>
+    <description>A single raider uses a psychic animal pulser right after arriving, and a manhunter pack appears as well.</description>
     <workerClass>FrontierRaids.IncidentWorker_RaidPsychicAnimalPulser</workerClass>
     <modExtensions>
       <li Class="FrontierRaids.FrontierRaidExtension">
         <raidNumber>7</raidNumber>
-        <letterExtraText>습격자가 정신 파동기를 가지고 있습니다. 주변 동물들이 미쳐 날뛸 것입니다. 식인동물 무리도 함께 다가오고 있습니다.</letterExtraText>
       </li>
     </modExtensions>
   </IncidentDef>
-
   <IncidentDef ParentName="FrontierRaidBase">
     <defName>FrontierRaid_BiomutationPulser</defName>
-    <label>생체변이 파동기 습격</label>
-    <description>습격자 단 1명이 등장 직후 생체변이 파동기를 사용합니다. 주변 동물들이 살덩이 괴물로 변합니다.</description>
+    <label>biomutation pulser raid</label>
+    <description>A single raider uses a biomutation pulser right after arriving. Nearby animals turn into fleshbeasts.</description>
     <workerClass>FrontierRaids.IncidentWorker_RaidBiomutationPulser</workerClass>
     <modExtensions>
       <li Class="FrontierRaids.FrontierRaidExtension">
@@ -116,28 +103,24 @@
         <requiredPackageIds>
           <li>Ludeon.RimWorld.Anomaly</li>
         </requiredPackageIds>
-        <letterExtraText>습격자가 생체변이 파동기를 가지고 있습니다. 주변 동물들이 살덩이 괴물로 변할 것입니다.</letterExtraText>
       </li>
     </modExtensions>
   </IncidentDef>
-
   <IncidentDef ParentName="FrontierRaidBase">
     <defName>FrontierRaid_MixedFactions</defName>
-    <label>혼합 세력 습격</label>
-    <description>여러 세력의 습격자가 한 무리로 섞여 습격합니다. 메카노이드, 다른 종족, Anomaly 괴물이 함께 올 수 있습니다(곤충 제외).</description>
+    <label>mixed faction raid</label>
+    <description>Raiders from many factions attack together as one band. Mechanoids, other races and Anomaly entities may come together (no insects).</description>
     <workerClass>FrontierRaids.IncidentWorker_RaidMixedFactions</workerClass>
     <modExtensions>
       <li Class="FrontierRaids.FrontierRaidExtension">
         <raidNumber>9</raidNumber>
-        <letterExtraText>여러 세력에서 모인 정체불명의 무리입니다. 서로 다른 종족과 기계, 괴물이 함께 움직입니다.</letterExtraText>
       </li>
     </modExtensions>
   </IncidentDef>
-
   <IncidentDef ParentName="FrontierRaidBase">
     <defName>FrontierRaid_TwoFactions</defName>
-    <label>2세력 교전 습격</label>
-    <description>서로 적대인 두 세력이 각각 절반 규모로 동시에 습격합니다. 두 세력이 마주치면 서로 싸웁니다.</description>
+    <label>two-faction clash raid</label>
+    <description>Two factions hostile to each other raid at the same time, each at half strength. When they meet, they fight each other.</description>
     <workerClass>FrontierRaids.IncidentWorker_RaidTwoFactions</workerClass>
     <modExtensions>
       <li Class="FrontierRaids.FrontierRaidExtension">
@@ -145,11 +128,10 @@
       </li>
     </modExtensions>
   </IncidentDef>
-
   <IncidentDef ParentName="FrontierRaidBase">
     <defName>FrontierRaid_UnnaturalRegeneration</defName>
-    <label>부자연적 재생 습격</label>
-    <description>습격자 일부(5%, 최대 10명)가 급속 재생 능력을 가지고 등장합니다. 저장된 재생력이 바닥날 때까지 상처를 빠르게 회복하고 쓰러지지 않습니다.</description>
+    <label>unnatural regeneration raid</label>
+    <description>Some raiders (5%, up to 10) arrive with rapid regeneration. Until their stored regeneration runs out, they heal wounds quickly and cannot be killed.</description>
     <workerClass>FrontierRaids.IncidentWorker_RaidUnnaturalRegeneration</workerClass>
     <modExtensions>
       <li Class="FrontierRaids.FrontierRaidExtension">
@@ -157,15 +139,13 @@
         <requiredPackageIds>
           <li>Ludeon.RimWorld.Anomaly</li>
         </requiredPackageIds>
-        <letterExtraText>선호하는 색으로 옷과 머리를 물들인 습격자들은 부자연스러운 재생력을 지니고 있습니다. 재생력이 바닥날 때까지 상처가 빠르게 아물고 죽지 않습니다.</letterExtraText>
       </li>
     </modExtensions>
   </IncidentDef>
-
   <IncidentDef ParentName="FrontierRaidBase">
     <defName>FrontierRaid_SanguophageFury</defName>
-    <label>생귀오파지 분노</label>
-    <description>습격자 일부(5%, 최대 20명)가 생귀오파지 유전자를 지닌 임프로 등장합니다.</description>
+    <label>sanguophage fury</label>
+    <description>Some raiders (5%, up to 20) arrive as impids carrying sanguophage genes.</description>
     <workerClass>FrontierRaids.IncidentWorker_RaidSanguophageFury</workerClass>
     <modExtensions>
       <li Class="FrontierRaids.FrontierRaidExtension">
@@ -173,15 +153,13 @@
         <requiredPackageIds>
           <li>Ludeon.RimWorld.Biotech</li>
         </requiredPackageIds>
-        <letterExtraText>습격자 무리에 생귀오파지의 피를 이은 임프들이 섞여 있습니다. 선호하는 색으로 옷과 머리를 물들인 자들입니다.</letterExtraText>
       </li>
     </modExtensions>
   </IncidentDef>
-
   <IncidentDef ParentName="FrontierRaidBase">
     <defName>FrontierRaid_InnerSpew</defName>
-    <label>속에서 우러나오는 분사</label>
-    <description>습격자 일부(10%, 최대 30명)가 화염 분사 또는 산성 분사 유전자를 가지고 등장합니다. 화염 분사는 붉은색, 산성 분사는 녹색으로 옷과 머리를 물들였습니다.</description>
+    <label>spew from within</label>
+    <description>Some raiders (10%, up to 30) arrive with a fire spew or acid spray gene. Fire spewers have dyed their clothes and hair red, acid sprayers green.</description>
     <workerClass>FrontierRaids.IncidentWorker_RaidInnerSpew</workerClass>
     <modExtensions>
       <li Class="FrontierRaids.FrontierRaidExtension">
@@ -189,9 +167,7 @@
         <requiredPackageIds>
           <li>Ludeon.RimWorld.Biotech</li>
         </requiredPackageIds>
-        <letterExtraText>붉게 물들인 습격자는 화염을, 녹색으로 물들인 습격자는 산을 뿜어냅니다.</letterExtraText>
       </li>
     </modExtensions>
   </IncidentDef>
-
 </Defs>

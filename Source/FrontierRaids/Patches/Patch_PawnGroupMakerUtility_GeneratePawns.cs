@@ -136,6 +136,21 @@ namespace FrontierRaids
             return pawns;
         }
 
+        // 혼합 습격에서 한 세력에 줄 수 있는 최소 포인트 상한(이보다 비싼 세력은 비정상으로 보고 건너뜀).
+        private const float MaxSourcePoints = 100000f;
+
+        // 세력 편성의 최소 포인트. parms 없이 구해 실제 포인트와 상관없는 값을 얻습니다. 비정상 값이면 -1.
+        public static float MinPointsFor(MixedRaidSource source)
+        {
+            float minPoints = source.faction.def.MinPointsToGeneratePawnGroup(source.groupKind, null);
+            if (float.IsNaN(minPoints) || float.IsInfinity(minPoints) || minPoints > MaxSourcePoints)
+            {
+                return -1f;
+            }
+
+            return minPoints;
+        }
+
         private static List<Pawn> GenerateMixed(PawnGroupMakerParms parms, List<MixedRaidSource> sources)
         {
             List<Pawn> result = new List<Pawn>();
@@ -152,7 +167,18 @@ namespace FrontierRaids
                     dontUseSingleUseRocketLaunchers = parms.dontUseSingleUseRocketLaunchers,
                     raidAgeRestriction = parms.raidAgeRestriction
                 };
-                sourceParms.points = UnityEngine.Mathf.Max(share, source.faction.def.MinPointsToGeneratePawnGroup(source.groupKind, sourceParms));
+                // 2026-12-21 게임 테스트: 낮은 포인트에서 게임이 멈춤(IL 확인).
+                // MinPointsToGeneratePawnGroup에 parms를 넘기면 parms.points(=share)로 정한 "폰 1명 최대 비용" 안에서만 최솟값을 찾고,
+                // 포인트가 너무 낮아 고를 폰이 없으면 float.MaxValue를 돌려줌. 그 값을 포인트로 쓰면 포인트가 줄지 않아 폰 생성이 끝나지 않음.
+                // → parms 없이(게임이 100000 포인트 기준으로 계산) 최소 포인트를 구하고, 비정상 값이면 그 세력은 건너뜁니다.
+                float minPoints = MinPointsFor(source);
+                if (minPoints < 0f)
+                {
+                    Log.Warning("[FrontierRaids] Mixed raid: skipped " + source.faction.Name + " (minimum points " + minPoints + ").");
+                    continue;
+                }
+
+                sourceParms.points = UnityEngine.Mathf.Max(share, minPoints);
 
                 try
                 {

@@ -20,4 +20,6 @@
   - 2026-12-20 사용자 결정: 참여 가능한 세력이 1개 이하면 게임 기본 습격으로 대신함(10번과 같은 방식, 전체 포인트 [해석]).
   - 검토 필요(제안, 미결정): 문제 생기는 세력을 설정에서 뺄 수 있게 하기. 참고: 동맹과 같은 모습의 적이 나와 헷갈릴 수 있고, 제국처럼 강한 세력은 체감 난이도가 올라갈 수 있음.
 - 오류 수정 (2026-12-20 게임 테스트): 인간형 폰을 비인간형 혼합 세력으로 옮길 때 `Faction.Notify_PawnJoined`가 "Humanlike pawn ... was added to non-humanlike faction" 오류 로그를 남김(로그만, 동작 영향 없음). → `SetFactionQuiet`가 옮기는 순간에만 `def.humanlikeFaction`을 켰다가 되돌림. 세력 정의·저장 데이터 변경 없음, 기존 저장의 숨은 세력도 그대로 사용.
+- 오류 수정 (2026-12-21 게임 테스트, 이념 DLC 끔·영문·개발자 모드 시작에서 설정 창으로 발생): 습격 포인트가 낮으면 게임이 멈춤. 원인(IL 확인, 실제 게임 재현은 아직): 포인트를 세력 수로 나눈 몫이 너무 작으면 `FactionDef.MinPointsToGeneratePawnGroup(kind, parms)`가 고를 폰이 없어 `float.MaxValue`를 돌려주고, 그 값을 세력 포인트로 써서 폰 생성 반복이 끝나지 않음. → `GenerateMixed`가 parms 없이 최소 포인트를 구하고, 비정상 값(무한·10만 초과)이면 그 세력을 건너뛰고 경고 로그를 남김.
+- 2026-12-21 사용자 결정: 나눈 포인트가 세력의 최소 편성 포인트보다 작으면 그 세력은 뺌(빼면 몫이 커지므로 더 뺄 세력이 없을 때까지 반복). 남은 세력이 1개 이하면 기존 규칙과 같이 전체 포인트로 게임 기본 습격(RaidEnemy)을 보냄. 코드: `IncidentWorker_RaidMixedFactions.RemoveUnaffordableSources`, `FireVanillaRaid`, `Patch_PawnGroupMakerUtility_GeneratePawns.MinPointsFor`.
 - 남은 일: 게임 안 테스트(숨은 세력 생성, 메카·괴물이 다른 세력 소속으로 정상 동작하는지, 이념 DLC에서 세력 생성 오류 여부). 세력 제외 설정은 미결정.

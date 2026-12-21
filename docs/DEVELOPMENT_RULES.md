@@ -20,3 +20,11 @@
 15. 코드 파일·클래스·주요 메서드를 추가하거나 옮기거나 이름을 바꾸면 해당 `RAIDnn_CODE.md`(또는 `COMMON_CODE.md`)를 같은 작업에서 고친다.
 16. `docs/CONTEXT.md`에는 모드 전체 구조, 폴더 구조, 빌드 방법, 기록 규칙 요약만 적는다. 기능별 메모와 조사 내용은 넣지 않는다.
 17. `Source/{모드 이름}/README.md`는 사용자가 직접 쓴다. 작업자는 수정하지 않는다.
+
+## 다국어 규칙 (2026-12-20 추가)
+
+18. 게임 화면에 보이는 문구(설정 창, 메시지, 편지, 툴팁, 개발자 메뉴 표시 등)는 코드에 직접 쓰지 않는다. 번역 키를 만들고 `"키".Translate()`로 쓴다. 로그(`Log.*`)와 주석은 대상이 아니다.
+19. 번역 키는 `{모드 이름}_` 접두사로 시작한다(예: `FrontierRaids_FireNow`). 키는 `Build/{모드 이름}/Languages/English/Keyed/`와 `Build/{모드 이름}/Languages/Korean (한국어)/Keyed/` 두 파일에 같은 작업에서 함께 추가한다. 한쪽만 추가하지 않는다.
+20. Def XML(`label`, `description` 등)은 영문으로 쓰고, 한글은 `Languages/Korean (한국어)/DefInjected/{Def 종류}/` 파일에 `{defName}.{필드}` 형식으로 추가한다. 새 Def를 만들거나 문구를 바꾸면 두 언어를 함께 고친다.
+21. Frontier Raids의 습격별 편지 추가 문구는 키 `FrontierRaids_LetterExtra_{IncidentDef defName}`으로 Keyed에 둔다.
+22. 문구를 추가·수정한 뒤에는 XML이 깨지지 않았는지 확인하고, 빌드로 Mods 폴더에 `Languages`가 복사됐는지 확인한다.

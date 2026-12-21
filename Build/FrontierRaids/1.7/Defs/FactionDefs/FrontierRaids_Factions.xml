@@ -5,10 +5,10 @@
        폰은 다른 세력의 편성으로 만든 뒤 이 세력으로 옮기므로, 아래 편성은 습격 전략·포인트 계산용 자리표시입니다. -->
   <FactionDef ParentName="FactionBase">
     <defName>FrontierRaids_MixedHorde</defName>
-    <label>혼합 습격대</label>
-    <fixedName>혼합 습격대</fixedName>
-    <pawnSingular>습격자</pawnSingular>
-    <pawnsPlural>습격자들</pawnsPlural>
+    <label>mixed horde</label>
+    <fixedName>Mixed Horde</fixedName>
+    <pawnSingular>raider</pawnSingular>
+    <pawnsPlural>raiders</pawnsPlural>
     <requiredCountAtGameStart>0</requiredCountAtGameStart>
     <maxConfigurableAtWorldCreation>0</maxConfigurableAtWorldCreation>
     <humanlikeFaction>false</humanlikeFaction>
@@ -37,7 +37,7 @@
        게임에 하나만 만들어 재사용하고, 습격 때마다 세력 이름을 새로 지어 1회성 세력처럼 보이게 합니다. -->
   <FactionDef ParentName="PirateBandBase">
     <defName>FrontierRaids_SpecialistBand</defName>
-    <label>전문가 습격대</label>
+    <label>specialist band</label>
     <hidden>true</hidden>
     <requiredCountAtGameStart>0</requiredCountAtGameStart>
     <maxConfigurableAtWorldCreation>0</maxConfigurableAtWorldCreation>

@@ -1,4 +1,4 @@
-using System.Linq;
+﻿using System.Linq;
 using System.Reflection;
 using HarmonyLib;
 using RimWorld;
@@ -34,8 +34,8 @@ namespace FrontierRaids
         {
             Listing_Standard listing = new Listing_Standard();
             listing.Begin(inRect);
-            listing.Label("습격별 발생 여부를 정합니다. 필요한 DLC가 없는 습격은 꺼진 상태로 고정됩니다.");
-            listing.Label("'지금 발생' 버튼은 게임 중 현재 맵에 습격을 바로 발생시킵니다. 꺼진 습격은 버튼도 비활성화됩니다.");
+            listing.Label("FrontierRaids_SettingsDesc1".Translate());
+            listing.Label("FrontierRaids_SettingsDesc2".Translate());
             listing.GapLine();
 
             foreach (IncidentDef def in FrontierRaidUtility.AllRaidDefs())
@@ -45,7 +45,7 @@ namespace FrontierRaids
                 string label = ext.raidNumber + ". " + def.LabelCap;
                 if (!modsActive)
                 {
-                    label += " (DLC 필요: " + FrontierRaidUtility.MissingModsLabel(def) + ")";
+                    label += "FrontierRaids_DlcRequired".Translate(FrontierRaidUtility.MissingModsLabel(def));
                 }
 
                 Rect row = listing.GetRect(30f);
@@ -74,7 +74,7 @@ namespace FrontierRaids
                     GUI.color = DisabledColor;
                 }
 
-                bool clicked = Widgets.ButtonText(buttonRect, "지금 발생", true, canFire, canFire ? Color.white : Color.gray, canFire);
+                bool clicked = Widgets.ButtonText(buttonRect, "FrontierRaids_FireNow".Translate(), true, canFire, canFire ? Color.white : Color.gray, canFire);
                 GUI.color = Color.white;
                 if (clicked && canFire)
                 {
@@ -114,7 +114,7 @@ namespace FrontierRaids
                 GUI.color = active ? Color.white : DisabledColor;
                 GUI.DrawTexture(iconRect, icon);
                 GUI.color = Color.white;
-                TooltipHandler.TipRegion(iconRect, expansion.LabelCap + (active ? "" : " (꺼짐)"));
+                TooltipHandler.TipRegion(iconRect, expansion.LabelCap + (active ? "" : "FrontierRaids_Off".Translate().ToString()));
                 x += DlcIconSize + 4f;
             }
         }

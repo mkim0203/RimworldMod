@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- 설정 창 -->
+  <FrontierRaids_SettingsDesc1>습격별 발생 여부를 정합니다. 필요한 DLC가 없는 습격은 꺼진 상태로 고정됩니다.</FrontierRaids_SettingsDesc1>
+  <FrontierRaids_SettingsDesc2>'지금 발생' 버튼은 게임 중 현재 맵에 습격을 바로 발생시킵니다. 꺼진 습격은 버튼도 비활성화됩니다.</FrontierRaids_SettingsDesc2>
+  <FrontierRaids_DlcRequired> (DLC 필요: {0})</FrontierRaids_DlcRequired>
+  <FrontierRaids_FireNow>지금 발생</FrontierRaids_FireNow>
+  <FrontierRaids_Off> (꺼짐)</FrontierRaids_Off>
+
+  <!-- 메시지 -->
+  <FrontierRaids_RaidFired>습격 발생: {0}</FrontierRaids_RaidFired>
+  <FrontierRaids_RaidFailed>습격 발생 실패: {0}. 조건을 확인하세요.</FrontierRaids_RaidFailed>
+
+  <!-- 습격별 편지 추가 문구 (키: FrontierRaids_LetterExtra_ + IncidentDef defName) -->
+  <FrontierRaids_LetterExtra_FrontierRaid_UniqueWeapon>일부 습격자가 특제 무기를 들고 있습니다. 선호하는 색으로 옷을 물들인 자들입니다. 산성화 장치 때문에 죽으면 장비가 녹아 없어집니다.</FrontierRaids_LetterExtra_FrontierRaid_UniqueWeapon>
+  <FrontierRaids_LetterExtra_FrontierRaid_ShootingSpecialist>선호하는 색으로 옷을 물들인 사격 전문가들이 섞여 있습니다. 곧 사수 감독으로 동료들의 사격을 강화할 것입니다.</FrontierRaids_LetterExtra_FrontierRaid_ShootingSpecialist>
+  <FrontierRaids_LetterExtra_FrontierRaid_MeleeSpecialist>선호하는 색으로 옷을 물들인 근접 전문가들이 섞여 있습니다. 전투가 시작되면 광폭화할 것입니다.</FrontierRaids_LetterExtra_FrontierRaid_MeleeSpecialist>
+  <FrontierRaids_LetterExtra_FrontierRaid_DeadlifeDust>습격자 무리에 크립조이너가 섞여 있습니다. 그들의 몸에는 오염된 아카이트가 있습니다. 주변에 시체가 쌓이면 모조먼지를 뿌려 시체를 망자로 일으킬 것입니다.</FrontierRaids_LetterExtra_FrontierRaid_DeadlifeDust>
+  <FrontierRaids_LetterExtra_FrontierRaid_TurretPack>습격자 일부가 포탑 배낭을 메고 있습니다. 공격을 받으면 근처에 포탑을 설치할 것입니다.</FrontierRaids_LetterExtra_FrontierRaid_TurretPack>
+  <FrontierRaids_LetterExtra_FrontierRaid_PsychicAnimalPulser>습격자가 정신 파동기를 가지고 있습니다. 주변 동물들이 미쳐 날뛸 것입니다. 식인동물 무리도 함께 다가오고 있습니다.</FrontierRaids_LetterExtra_FrontierRaid_PsychicAnimalPulser>
+  <FrontierRaids_LetterExtra_FrontierRaid_BiomutationPulser>습격자가 생체변이 파동기를 가지고 있습니다. 주변 동물들이 살덩이 괴물로 변할 것입니다.</FrontierRaids_LetterExtra_FrontierRaid_BiomutationPulser>
+  <FrontierRaids_LetterExtra_FrontierRaid_MixedFactions>여러 세력에서 모인 정체불명의 무리입니다. 서로 다른 종족과 기계, 괴물이 함께 움직입니다.</FrontierRaids_LetterExtra_FrontierRaid_MixedFactions>
+  <FrontierRaids_LetterExtra_FrontierRaid_UnnaturalRegeneration>선호하는 색으로 옷과 머리를 물들인 습격자들은 부자연스러운 재생력을 지니고 있습니다. 재생력이 바닥날 때까지 상처가 빠르게 아물고 죽지 않습니다.</FrontierRaids_LetterExtra_FrontierRaid_UnnaturalRegeneration>
+  <FrontierRaids_LetterExtra_FrontierRaid_SanguophageFury>습격자 무리에 생귀오파지의 피를 이은 임프들이 섞여 있습니다. 선호하는 색으로 옷과 머리를 물들인 자들입니다.</FrontierRaids_LetterExtra_FrontierRaid_SanguophageFury>
+  <FrontierRaids_LetterExtra_FrontierRaid_InnerSpew>붉게 물들인 습격자는 화염을, 녹색으로 물들인 습격자는 산을 뿜어냅니다.</FrontierRaids_LetterExtra_FrontierRaid_InnerSpew>
+
+</LanguageData>

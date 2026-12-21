@@ -62,11 +62,11 @@ namespace FrontierRaids
 
             if (def.Worker.TryExecute(parms))
             {
-                Messages.Message(def.LabelCap + " 습격을 발생시켰습니다.", MessageTypeDefOf.NeutralEvent, false);
+                Messages.Message("FrontierRaids_RaidFired".Translate(def.LabelCap), MessageTypeDefOf.NeutralEvent, false);
             }
             else
             {
-                Messages.Message(def.LabelCap + " 습격을 발생시키지 못했습니다. 조건을 확인하세요.", MessageTypeDefOf.RejectInput, false);
+                Messages.Message("FrontierRaids_RaidFailed".Translate(def.LabelCap), MessageTypeDefOf.RejectInput, false);
             }
         }
 

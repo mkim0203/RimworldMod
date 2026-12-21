@@ -21,17 +21,20 @@ namespace FrontierRaids
             List<MixedRaidSource> candidates = FindSources(mixedDef);
             if (mixedDef == null || candidates.Count <= 1)
             {
-                IncidentParms fallback = new IncidentParms
-                {
-                    target = parms.target,
-                    points = parms.points,
-                    forced = true
-                };
-                return IncidentDefOf.RaidEnemy.Worker.TryExecute(fallback);
+                return FireVanillaRaid(parms);
             }
 
             int count = Rand.RangeInclusive(2, candidates.Count);
             List<MixedRaidSource> chosen = candidates.InRandomOrder().Take(count).ToList();
+
+            // 2026-12-21 사용자 결정: 나눈 포인트가 최소 편성 포인트보다 작은 세력은 뺍니다.
+            // 빼면 나머지 몫이 커지므로 더 뺄 세력이 없을 때까지 반복. 남은 세력이 1개 이하면 전체 포인트로 게임 기본 습격.
+            RemoveUnaffordableSources(chosen, parms.points);
+            if (chosen.Count <= 1)
+            {
+                return FireVanillaRaid(parms);
+            }
+
             Faction mixed = GetOrCreateMixedFaction(mixedDef);
             parms.faction = mixed;
 
@@ -52,6 +55,31 @@ namespace FrontierRaids
             {
                 Patch_PawnGroupMakerUtility_GeneratePawns.mixedSources = null;
                 Patch_PawnGroupMakerUtility_GeneratePawns.mixedFaction = null;
+            }
+        }
+
+        private static bool FireVanillaRaid(IncidentParms parms)
+        {
+            IncidentParms fallback = new IncidentParms
+            {
+                target = parms.target,
+                points = parms.points,
+                forced = true
+            };
+            return IncidentDefOf.RaidEnemy.Worker.TryExecute(fallback);
+        }
+
+        private static void RemoveUnaffordableSources(List<MixedRaidSource> chosen, float totalPoints)
+        {
+            bool removed = true;
+            while (removed && chosen.Count > 1)
+            {
+                float share = totalPoints / chosen.Count;
+                removed = chosen.RemoveAll(s =>
+                {
+                    float min = Patch_PawnGroupMakerUtility_GeneratePawns.MinPointsFor(s);
+                    return min < 0f || min > share;
+                }) > 0;
             }
         }
 

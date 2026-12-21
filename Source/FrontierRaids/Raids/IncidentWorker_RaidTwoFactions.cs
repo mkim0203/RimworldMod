@@ -16,7 +16,11 @@ namespace FrontierRaids
             IncidentWorker_RaidEnemy raidWorker = (IncidentWorker_RaidEnemy)raidDef.Worker;
             float points = parms.points > 0f ? parms.points : StorytellerUtility.DefaultThreatPointsNow(parms.target);
 
-            if (!TryFindHostilePair(parms, raidWorker, out Faction first, out Faction second))
+            // 2026-12-21 게임 테스트: 포인트가 낮으면 절반 포인트로는 습격 전략·편성을 못 찾아 오류(No raid strategy found,
+            // Entities has no usable PawnGroupMakers). 후보 세력을 "절반 포인트로 습격 가능"한 세력으로만 고르고,
+            // 쌍이 없으면 9번과 같은 규칙으로 전체 포인트의 게임 기본 습격을 보냅니다.
+            IncidentParms halfParms = MakeRaidParms(parms, points / 2f, null);
+            if (!TryFindHostilePair(halfParms, raidWorker, out Faction first, out Faction second))
             {
                 IncidentParms fallback = MakeRaidParms(parms, points, null);
                 return raidWorker.TryExecute(fallback);
@@ -35,7 +39,8 @@ namespace FrontierRaids
         private static bool TryFindHostilePair(IncidentParms parms, IncidentWorker_RaidEnemy raidWorker, out Faction first, out Faction second)
         {
             List<Faction> candidates = Find.FactionManager.AllFactions
-                .Where(f => f.HostileTo(Faction.OfPlayer) && raidWorker.FactionCanBeGroupSource(f, parms, false))
+                .Where(f => f.HostileTo(Faction.OfPlayer) && CanRaidWithPoints(f, parms.points)
+                    && raidWorker.FactionCanBeGroupSource(f, parms, false))
                 .ToList();
 
             List<(Faction, Faction)> pairs = new List<(Faction, Faction)>();
@@ -60,6 +65,19 @@ namespace FrontierRaids
             first = null;
             second = null;
             return false;
+        }
+
+        // 일반 전투(Combat) 편성이 있고, 그 최소 편성 포인트를 주어진 포인트로 채울 수 있는 세력인지.
+        // 최소 포인트는 parms 없이 구합니다(parms를 넘기면 낮은 포인트에서 float.MaxValue가 나올 수 있음, 9번 수정 참고).
+        private static bool CanRaidWithPoints(Faction faction, float points)
+        {
+            if (faction.def.pawnGroupMakers.NullOrEmpty() || !faction.def.pawnGroupMakers.Any(m => m.kindDef == PawnGroupKindDefOf.Combat))
+            {
+                return false;
+            }
+
+            float min = faction.def.MinPointsToGeneratePawnGroup(PawnGroupKindDefOf.Combat, null);
+            return !float.IsNaN(min) && !float.IsInfinity(min) && min <= points;
         }
 
         private static IncidentParms MakeRaidParms(IncidentParms source, float points, Faction faction)

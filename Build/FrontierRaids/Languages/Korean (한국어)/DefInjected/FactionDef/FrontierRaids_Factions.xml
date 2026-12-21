@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <FrontierRaids_MixedHorde.label>혼합 습격대</FrontierRaids_MixedHorde.label>
+  <FrontierRaids_MixedHorde.fixedName>혼합 습격대</FrontierRaids_MixedHorde.fixedName>
+  <FrontierRaids_MixedHorde.pawnSingular>습격자</FrontierRaids_MixedHorde.pawnSingular>
+  <FrontierRaids_MixedHorde.pawnsPlural>습격자들</FrontierRaids_MixedHorde.pawnsPlural>
+
+  <FrontierRaids_SpecialistBand.label>전문가 습격대</FrontierRaids_SpecialistBand.label>
+
+</LanguageData>

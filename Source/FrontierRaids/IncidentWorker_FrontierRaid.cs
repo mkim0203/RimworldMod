@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
 using Verse;
@@ -57,7 +57,9 @@ namespace FrontierRaids
         protected override string GetLetterText(IncidentParms parms, List<Pawn> pawns)
         {
             string text = base.GetLetterText(parms, pawns);
-            string extra = Extension?.letterExtraText;
+            // 편지 추가 문구는 번역 키 FrontierRaids_LetterExtra_<defName> (Languages/*/Keyed). 키가 없으면 XML의 letterExtraText.
+            string key = "FrontierRaids_LetterExtra_" + def.defName;
+            string extra = key.CanTranslate() ? key.Translate().ToString() : Extension?.letterExtraText;
             return extra.NullOrEmpty() ? text : text + "\n\n" + extra;
         }
     }

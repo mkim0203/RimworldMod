@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using LudeonTK;
 using RimWorld;
 using Verse;
@@ -21,7 +21,7 @@ namespace FrontierRaids
                 }
 
                 int number = def.GetModExtension<FrontierRaidExtension>().raidNumber;
-                string label = number + ". " + def.LabelCap + (FrontierRaidsMod.Settings.IsEnabled(def) ? "" : " (꺼짐)");
+                string label = number + ". " + def.LabelCap + (FrontierRaidsMod.Settings.IsEnabled(def) ? "" : "FrontierRaids_Off".Translate().ToString());
                 DebugActionNode raidNode = new DebugActionNode(label);
                 IncidentDef localDef = def;
                 foreach (float points in DebugActionsUtility.PointsOptions(true))

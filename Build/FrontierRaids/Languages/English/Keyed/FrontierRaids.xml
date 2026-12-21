@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Settings window -->
+  <FrontierRaids_SettingsDesc1>Choose whether each raid can occur. Raids whose required DLC is missing stay off.</FrontierRaids_SettingsDesc1>
+  <FrontierRaids_SettingsDesc2>The "Fire now" button triggers the raid on the current map during play. Disabled raids have the button disabled too.</FrontierRaids_SettingsDesc2>
+  <FrontierRaids_DlcRequired> (DLC required: {0})</FrontierRaids_DlcRequired>
+  <FrontierRaids_FireNow>Fire now</FrontierRaids_FireNow>
+  <FrontierRaids_Off> (off)</FrontierRaids_Off>
+
+  <!-- Messages -->
+  <FrontierRaids_RaidFired>{0} triggered.</FrontierRaids_RaidFired>
+  <FrontierRaids_RaidFailed>Could not trigger {0}. Check the conditions.</FrontierRaids_RaidFailed>
+
+  <!-- Extra letter text per raid (key: FrontierRaids_LetterExtra_ + IncidentDef defName) -->
+  <FrontierRaids_LetterExtra_FrontierRaid_UniqueWeapon>Some raiders carry unique weapons. They have dyed their clothes in their favorite color. Because of their death acidifiers, their gear will melt away when they die.</FrontierRaids_LetterExtra_FrontierRaid_UniqueWeapon>
+  <FrontierRaids_LetterExtra_FrontierRaid_ShootingSpecialist>Shooting specialists in clothes dyed their favorite color are among the raiders. They will soon use marksman command to sharpen their comrades' aim.</FrontierRaids_LetterExtra_FrontierRaid_ShootingSpecialist>
+  <FrontierRaids_LetterExtra_FrontierRaid_MeleeSpecialist>Melee specialists in clothes dyed their favorite color are among the raiders. They will fall into a berserk trance once combat begins.</FrontierRaids_LetterExtra_FrontierRaid_MeleeSpecialist>
+  <FrontierRaids_LetterExtra_FrontierRaid_DeadlifeDust>Creepjoiners are among the raiders, with corrupted archotech inside their bodies. When corpses pile up nearby, they will release deadlife dust and raise the dead as shamblers.</FrontierRaids_LetterExtra_FrontierRaid_DeadlifeDust>
+  <FrontierRaids_LetterExtra_FrontierRaid_TurretPack>Some raiders are wearing turret packs. When attacked, they will deploy a turret nearby.</FrontierRaids_LetterExtra_FrontierRaid_TurretPack>
+  <FrontierRaids_LetterExtra_FrontierRaid_PsychicAnimalPulser>The raider carries a psychic animal pulser. Nearby animals will go mad. A manhunter pack is approaching as well.</FrontierRaids_LetterExtra_FrontierRaid_PsychicAnimalPulser>
+  <FrontierRaids_LetterExtra_FrontierRaid_BiomutationPulser>The raider carries a biomutation pulser. Nearby animals will turn into fleshbeasts.</FrontierRaids_LetterExtra_FrontierRaid_BiomutationPulser>
+  <FrontierRaids_LetterExtra_FrontierRaid_MixedFactions>A mysterious band gathered from many factions. Different races, machines and monsters move together.</FrontierRaids_LetterExtra_FrontierRaid_MixedFactions>
+  <FrontierRaids_LetterExtra_FrontierRaid_UnnaturalRegeneration>The raiders with clothes and hair dyed their favorite color have unnatural regenerative power. Their wounds close quickly, and they cannot die until it runs out.</FrontierRaids_LetterExtra_FrontierRaid_UnnaturalRegeneration>
+  <FrontierRaids_LetterExtra_FrontierRaid_SanguophageFury>Impids carrying sanguophage blood are among the raiders. They are the ones with clothes and hair dyed their favorite color.</FrontierRaids_LetterExtra_FrontierRaid_SanguophageFury>
+  <FrontierRaids_LetterExtra_FrontierRaid_InnerSpew>Raiders dyed red spew fire. Raiders dyed green spray acid.</FrontierRaids_LetterExtra_FrontierRaid_InnerSpew>
+
+</LanguageData>

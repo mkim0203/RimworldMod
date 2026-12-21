@@ -57,3 +57,13 @@ Def: `Build/FrontierRaids/1.7/Defs/IncidentDefs/FrontierRaids_Incidents.xml` (�
 - DLC 확인: `ModsConfig.RoyaltyActive / IdeologyActive / BiotechActive / AnomalyActive` (Odyssey는 `ModsConfig.OdysseyActive` [추측]).
 - 염색: `pawn.story.favoriteColor` (1.6부터 `ColorDef`일 수 있음), `Apparel.SetColor` 또는 `CompColorable.SetColor`, `pawn.apparel.WornApparel`.
 - 지연 실행(5초 = 300틱, 3초 = 180틱): `MapComponent` 또는 `GameComponent`의 `Tick`, `Find.TickManager.TicksGame`, `GenTicks`.
+
+## 번역 (2026-12-20)
+
+| 파일 | 내용 |
+|---|---|
+| `Build/FrontierRaids/Languages/English/Keyed/FrontierRaids.xml` | 영문 키: 설정 창(`FrontierRaids_SettingsDesc1/2`, `FireNow`, `DlcRequired`, `Off`), 메시지(`RaidFired`, `RaidFailed`), 편지 추가 문구(`FrontierRaids_LetterExtra_{defName}`) |
+| `Build/FrontierRaids/Languages/Korean (한국어)/Keyed/FrontierRaids.xml` | 같은 키의 한글 |
+| `Build/FrontierRaids/Languages/Korean (한국어)/DefInjected/IncidentDef/`, `FactionDef/` | 습격·세력 Def의 한글 label/description 등 (Def XML 자체는 영문) |
+
+편지 추가 문구는 `IncidentWorker_FrontierRaid.GetLetterText`가 키를 찾고, 키가 없으면 XML `letterExtraText`를 씁니다.
