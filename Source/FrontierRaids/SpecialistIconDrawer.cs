@@ -9,6 +9,7 @@ namespace FrontierRaids
     // 습격 폰 몸 중앙에 아이콘을 그립니다.
     // - 습격 2, 3: 전문가 세력 폰 중 이념 역할이 있는 폰 → 역할 아이콘(기본 게임 Precept_Role.DrawIcon과 같은 precept.Icon, ideo.Color).
     // - 습격 4: 플레이어 적대 폰 중 '모조생명 먼지 방출'(ReleaseDeadlifeDust) 능력이 있는 폰 → 그 능력 아이콘(AbilityDef.uiIcon, 흰색).
+    [StaticConstructorOnStartup] // 텍스처 필드가 있어 메인 스레드에서 초기화되도록(게임 경고 대응)
     public static class SpecialistIconDrawer
     {
         private const string SpecialistFactionDefName = "FrontierRaids_SpecialistBand";
@@ -21,7 +22,7 @@ namespace FrontierRaids
 
         public static void TryDraw(Pawn pawn)
         {
-            if (pawn.Faction == null || pawn.Dead)
+            if (pawn.Faction == null || pawn.Dead || FrontierRaidsMod.Settings?.showIcons == false)
             {
                 return;
             }
@@ -48,6 +49,18 @@ namespace FrontierRaids
             if (ModsConfig.AnomalyActive && pawn.HostileTo(Faction.OfPlayer) && TryDrawRegeneration(pawn))
             {
                 return;
+            }
+
+            // 2026-12-21 사용자 결정(습격 15): 메크링크를 가진 적대 폰 → 메크링크 아이템 아이콘(흰색).
+            if (ModsConfig.BiotechActive && pawn.HostileTo(Faction.OfPlayer) && HediffDefOf.MechlinkImplant != null
+                && pawn.health?.hediffSet != null && pawn.health.hediffSet.HasHediff(HediffDefOf.MechlinkImplant))
+            {
+                Texture2D mechlinkIcon = DefDatabase<ThingDef>.GetNamedSilentFail("Mechlink")?.uiIcon;
+                if (mechlinkIcon != null && mechlinkIcon != BaseContent.BadTex)
+                {
+                    Draw(pawn, mechlinkIcon, Color.white);
+                    return;
+                }
             }
 
             if (ModsConfig.AnomalyActive && pawn.abilities != null && pawn.HostileTo(Faction.OfPlayer))
@@ -132,18 +145,97 @@ namespace FrontierRaids
             }
         }
 
+        // 2026-12-21 사용자 결정: 아이콘 위치(머리 위·중앙·아래)와 배경 원(색·투명도)을 모드 설정에서 정함(모든 습격 공통).
+        // 배경 원은 직접 만든 흰 원 텍스처를 설정 색으로 칠해 씁니다. 투명도 0이면 배경 없음.
+        private const float TopOffsetZ = 0.95f;
+        private const float BottomOffsetZ = -0.75f;
+        private const float BackgroundSize = 0.85f;
+        private const float OutlineWidth = 0.06f;
+        private static Texture2D backgroundTex;
+        private static bool backgroundResolved;
+
         private static void Draw(Pawn pawn, Texture2D icon, Color color)
         {
-            if (!Materials.TryGetValue((icon, color), out Material mat))
-            {
-                mat = MaterialPool.MatFrom(icon, ShaderDatabase.Transparent, color);
-                Materials[(icon, color)] = mat;
-            }
-
+            FrontierRaidsSettings settings = FrontierRaidsMod.Settings;
             Vector3 pos = pawn.DrawPos;
             pos.y = AltitudeLayer.MetaOverlays.AltitudeFor();
+            if (settings != null)
+            {
+                if (settings.iconPosition == IconPosition.Top)
+                {
+                    pos.z += TopOffsetZ;
+                }
+                else if (settings.iconPosition == IconPosition.Bottom)
+                {
+                    pos.z += BottomOffsetZ;
+                }
+
+                Color bgColor = settings.IconBackground;
+                if (bgColor.a > 0.001f)
+                {
+                    if (!backgroundResolved)
+                    {
+                        backgroundTex = MakeCircleTexture(64);
+                        backgroundResolved = true;
+                    }
+
+                    if (backgroundTex != null)
+                    {
+                        Matrix4x4 bg = Matrix4x4.TRS(pos, Quaternion.identity, new Vector3(BackgroundSize, 1f, BackgroundSize));
+                        Graphics.DrawMesh(MeshPool.plane10, bg, GetMaterial(backgroundTex, bgColor), 0);
+                    }
+                }
+            }
+
+            pos.y += 0.01f; // 배경 위에 그리기
+
+            // 2026-12-21 사용자 결정: 외곽선. 아이콘을 외곽선 색으로 16방향으로 조금씩 밀어 그린 뒤 원래 아이콘을 위에 그립니다.
+            if (settings != null && settings.iconOutline)
+            {
+                Material outline = GetMaterial(icon, settings.IconOutline);
+                for (int i = 0; i < 16; i++)
+                {
+                    float angle = i * Mathf.PI / 8f;
+                    Vector3 shifted = pos + new Vector3(Mathf.Cos(angle) * OutlineWidth, 0f, Mathf.Sin(angle) * OutlineWidth);
+                    Matrix4x4 m = Matrix4x4.TRS(shifted, Quaternion.identity, new Vector3(IconSize, 1f, IconSize));
+                    Graphics.DrawMesh(MeshPool.plane10, m, outline, 0);
+                }
+
+                pos.y += 0.01f;
+            }
             Matrix4x4 matrix = Matrix4x4.TRS(pos, Quaternion.identity, new Vector3(IconSize, 1f, IconSize));
-            Graphics.DrawMesh(MeshPool.plane10, matrix, mat, 0);
+            Graphics.DrawMesh(MeshPool.plane10, matrix, GetMaterial(icon, color), 0);
+        }
+
+        // 2026-12-21: 게임의 원 텍스처는 알파가 꽉 차 있어 투명도 100%에서 사각형으로 보였음 → 가장자리가 부드러운 흰 원을 직접 만듭니다.
+        private static Texture2D MakeCircleTexture(int size)
+        {
+            Texture2D tex = new Texture2D(size, size, TextureFormat.RGBA32, false);
+            tex.wrapMode = TextureWrapMode.Clamp;
+            float r = size / 2f;
+            for (int y = 0; y < size; y++)
+            {
+                for (int x = 0; x < size; x++)
+                {
+                    float d = Mathf.Sqrt((x + 0.5f - r) * (x + 0.5f - r) + (y + 0.5f - r) * (y + 0.5f - r)) / r;
+                    float a = Mathf.Clamp01((1f - d) / 0.08f); // 가장자리 8%만 부드럽게
+                    tex.SetPixel(x, y, new Color(1f, 1f, 1f, a));
+                }
+            }
+
+            tex.Apply();
+            return tex;
+        }
+
+        private static Material GetMaterial(Texture2D tex, Color color)
+        {
+            if (!Materials.TryGetValue((tex, color), out Material mat))
+            {
+                mat = MaterialPool.MatFrom(tex, ShaderDatabase.Transparent, color);
+                Materials[(tex, color)] = mat;
+            }
+
+            return mat;
         }
     }
 }

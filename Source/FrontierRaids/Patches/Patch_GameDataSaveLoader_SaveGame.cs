@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
 using RimWorld;
@@ -12,7 +12,7 @@ namespace FrontierRaids
     //   but is not deep-saved" 경고. otherPawn은 폰 관계(DirectPawnRelation)나 기억(Thought_Memory)이 가리키는 상대 폰인데,
     //   상대 폰이 이미 버려진(Discarded) 폰이라 저장되지 않음. 불러오면 게임이 관계를 지우면서 경고를 또 남김.
     // → 저장 직전에, 버려진 폰을 가리키는 관계·기억을 지웁니다(어느 습격·모드에서 생겼든 정리).
-    //   버려지지 않았는데 어디에도 속하지 않은 폰을 가리키는 경우는 지우지 않고 원인 확인용 로그만 남깁니다.
+    //   2026-12-21부터 어디에도 속하지 않아 저장되지 않는 폰을 가리키는 관계·기억도 지웁니다(요약 로그 1줄).
     [HarmonyPatch(typeof(GameDataSaveLoader), nameof(GameDataSaveLoader.SaveGame))]
     public static class Patch_GameDataSaveLoader_SaveGame
     {
@@ -23,7 +23,7 @@ namespace FrontierRaids
                 int removed = CleanReferencesToDiscardedPawns(true);
                 if (removed > 0)
                 {
-                    Log.Message("[FrontierRaids] Removed " + removed + " relation/memory reference(s) to discarded pawns before saving.");
+                    Log.Message("[FrontierRaids] Removed " + removed + " relation/memory reference(s) to discarded or unsaved pawns before saving.");
                 }
             }
             catch (System.Exception e)
@@ -47,18 +47,14 @@ namespace FrontierRaids
                     foreach (DirectPawnRelation relation in pawn.relations.DirectRelations.ToList())
                     {
                         Pawn other = relation.otherPawn;
-                        if (other == null || !other.Discarded)
+                        // 2026-12-21: 어디에도 속하지 않은(저장되지 않는) 폰도 지웁니다. 불러올 때 어차피 참조를 못 찾아
+                        // 게임이 경고와 함께 지우는 관계입니다(습격 7, 8에서 쓰지 않은 폰이 남던 문제, 원인은 수정함).
+                        if (other == null || !(other.Discarded || IsOrphan(other)))
                         {
-                            if (logDetails && other != null && IsOrphan(other))
-                            {
-                                Log.Warning("[FrontierRaids] " + Describe(pawn) + " has relation " + relation.def?.defName
-                                    + " with a pawn that will not be saved: " + Describe(other));
-                            }
-
                             continue;
                         }
 
-                        if (logDetails)
+                        if (logDetails && other.Discarded)
                         {
                             Log.Message("[FrontierRaids] Removing relation " + relation.def?.defName + " of " + Describe(pawn)
                                 + " to discarded pawn " + Describe(other));
@@ -76,9 +72,9 @@ namespace FrontierRaids
                 MemoryThoughtHandler memories = pawn.needs?.mood?.thoughts?.memories;
                 if (memories != null)
                 {
-                    foreach (Pawn other in memories.Memories.Select(m => m.otherPawn).Where(o => o != null && o.Discarded).Distinct().ToList())
+                    foreach (Pawn other in memories.Memories.Select(m => m.otherPawn).Where(o => o != null && (o.Discarded || IsOrphan(o))).Distinct().ToList())
                     {
-                        if (logDetails)
+                        if (logDetails && other.Discarded)
                         {
                             Log.Message("[FrontierRaids] Removing memories of " + Describe(pawn) + " about discarded pawn " + Describe(other));
                         }

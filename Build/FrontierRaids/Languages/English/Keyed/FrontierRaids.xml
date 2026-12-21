@@ -8,6 +8,24 @@
   <FrontierRaids_FireNow>Fire now</FrontierRaids_FireNow>
   <FrontierRaids_Off> (off)</FrontierRaids_Off>
 
+  <!-- Raider icon settings -->
+  <FrontierRaids_ShowIcons>Show raider icons</FrontierRaids_ShowIcons>
+  <FrontierRaids_IconPosition>Icon position</FrontierRaids_IconPosition>
+  <FrontierRaids_IconPosition_Top>Above head</FrontierRaids_IconPosition_Top>
+  <FrontierRaids_IconPosition_Center>Center</FrontierRaids_IconPosition_Center>
+  <FrontierRaids_IconPosition_Bottom>Below</FrontierRaids_IconPosition_Bottom>
+  <FrontierRaids_IconBackground>Icon background</FrontierRaids_IconBackground>
+  <FrontierRaids_IconBackgroundAlpha>Background opacity</FrontierRaids_IconBackgroundAlpha>
+  <FrontierRaids_IconOutline>Icon outline</FrontierRaids_IconOutline>
+  <FrontierRaids_IconOutlineColor>Outline color</FrontierRaids_IconOutlineColor>
+  <FrontierRaids_IconColor_Black>Black</FrontierRaids_IconColor_Black>
+  <FrontierRaids_IconColor_Gray>Gray</FrontierRaids_IconColor_Gray>
+  <FrontierRaids_IconColor_White>White</FrontierRaids_IconColor_White>
+  <FrontierRaids_IconColor_Red>Red</FrontierRaids_IconColor_Red>
+  <FrontierRaids_IconColor_Blue>Blue</FrontierRaids_IconColor_Blue>
+  <FrontierRaids_IconColor_Green>Green</FrontierRaids_IconColor_Green>
+  <FrontierRaids_IconColor_Yellow>Yellow</FrontierRaids_IconColor_Yellow>
+
   <!-- Messages -->
   <FrontierRaids_RaidFired>{0} triggered.</FrontierRaids_RaidFired>
   <FrontierRaids_RaidFailed>Could not trigger {0}. Check the conditions.</FrontierRaids_RaidFailed>
@@ -24,5 +42,10 @@
   <FrontierRaids_LetterExtra_FrontierRaid_UnnaturalRegeneration>The raiders with clothes and hair dyed their favorite color have unnatural regenerative power. Their wounds close quickly, and they cannot die until it runs out.</FrontierRaids_LetterExtra_FrontierRaid_UnnaturalRegeneration>
   <FrontierRaids_LetterExtra_FrontierRaid_SanguophageFury>Impids carrying sanguophage blood are among the raiders. They are the ones with clothes and hair dyed their favorite color.</FrontierRaids_LetterExtra_FrontierRaid_SanguophageFury>
   <FrontierRaids_LetterExtra_FrontierRaid_InnerSpew>Raiders dyed red spew fire. Raiders dyed green spray acid.</FrontierRaids_LetterExtra_FrontierRaid_InnerSpew>
+
+  <FrontierRaids_LetterExtra_FrontierRaid_Mechanitor>Mechanitors with mechlinks lead their mechanoids into battle. They have dyed their clothes in their favorite color. Because of their death acidifiers, their gear will melt away when they die.</FrontierRaids_LetterExtra_FrontierRaid_Mechanitor>
+
+  <!-- Raid 15 -->
+  <FrontierRaids_MechsBerserk>Mechanitor {0} died. {1} mechanoid(s) lost their link and went berserk.</FrontierRaids_MechsBerserk>
 
 </LanguageData>

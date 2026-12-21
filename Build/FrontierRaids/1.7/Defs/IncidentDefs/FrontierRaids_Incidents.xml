@@ -170,4 +170,20 @@
       </li>
     </modExtensions>
   </IncidentDef>
+  <IncidentDef ParentName="FrontierRaidBase">
+    <defName>FrontierRaid_Mechanitor</defName>
+    <label>mechanitor raid</label>
+    <description>Hostile mechanitors (up to 5) arrive on foot from the map edge, each leading a squad of mechanoids worth 6 bandwidth. Leftover raid points are filled with ordinary raiders. Can only occur once colony wealth reaches 100,000.</description>
+    <workerClass>FrontierRaids.IncidentWorker_RaidMechanitor</workerClass>
+    <modExtensions>
+      <li Class="FrontierRaids.FrontierRaidExtension">
+        <raidNumber>15</raidNumber>
+        <requiredPackageIds>
+          <li>Ludeon.RimWorld.Biotech</li>
+        </requiredPackageIds>
+        <minColonyWealth>100000</minColonyWealth>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
 </Defs>

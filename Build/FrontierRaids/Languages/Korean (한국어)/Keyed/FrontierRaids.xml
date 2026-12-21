@@ -8,6 +8,24 @@
   <FrontierRaids_FireNow>지금 발생</FrontierRaids_FireNow>
   <FrontierRaids_Off> (꺼짐)</FrontierRaids_Off>
 
+  <!-- 습격자 아이콘 설정 -->
+  <FrontierRaids_ShowIcons>습격자 아이콘 표시</FrontierRaids_ShowIcons>
+  <FrontierRaids_IconPosition>아이콘 위치</FrontierRaids_IconPosition>
+  <FrontierRaids_IconPosition_Top>머리 위</FrontierRaids_IconPosition_Top>
+  <FrontierRaids_IconPosition_Center>중앙</FrontierRaids_IconPosition_Center>
+  <FrontierRaids_IconPosition_Bottom>아래</FrontierRaids_IconPosition_Bottom>
+  <FrontierRaids_IconBackground>아이콘 배경색</FrontierRaids_IconBackground>
+  <FrontierRaids_IconBackgroundAlpha>배경 투명도</FrontierRaids_IconBackgroundAlpha>
+  <FrontierRaids_IconOutline>아이콘 외곽선</FrontierRaids_IconOutline>
+  <FrontierRaids_IconOutlineColor>외곽선 색</FrontierRaids_IconOutlineColor>
+  <FrontierRaids_IconColor_Black>검정</FrontierRaids_IconColor_Black>
+  <FrontierRaids_IconColor_Gray>회색</FrontierRaids_IconColor_Gray>
+  <FrontierRaids_IconColor_White>흰색</FrontierRaids_IconColor_White>
+  <FrontierRaids_IconColor_Red>빨강</FrontierRaids_IconColor_Red>
+  <FrontierRaids_IconColor_Blue>파랑</FrontierRaids_IconColor_Blue>
+  <FrontierRaids_IconColor_Green>초록</FrontierRaids_IconColor_Green>
+  <FrontierRaids_IconColor_Yellow>노랑</FrontierRaids_IconColor_Yellow>
+
   <!-- 메시지 -->
   <FrontierRaids_RaidFired>습격 발생: {0}</FrontierRaids_RaidFired>
   <FrontierRaids_RaidFailed>습격 발생 실패: {0}. 조건을 확인하세요.</FrontierRaids_RaidFailed>
@@ -24,5 +42,10 @@
   <FrontierRaids_LetterExtra_FrontierRaid_UnnaturalRegeneration>선호하는 색으로 옷과 머리를 물들인 습격자들은 부자연스러운 재생력을 지니고 있습니다. 재생력이 바닥날 때까지 상처가 빠르게 아물고 죽지 않습니다.</FrontierRaids_LetterExtra_FrontierRaid_UnnaturalRegeneration>
   <FrontierRaids_LetterExtra_FrontierRaid_SanguophageFury>습격자 무리에 생귀오파지의 피를 이은 임프들이 섞여 있습니다. 선호하는 색으로 옷과 머리를 물들인 자들입니다.</FrontierRaids_LetterExtra_FrontierRaid_SanguophageFury>
   <FrontierRaids_LetterExtra_FrontierRaid_InnerSpew>붉게 물들인 습격자는 화염을, 녹색으로 물들인 습격자는 산을 뿜어냅니다.</FrontierRaids_LetterExtra_FrontierRaid_InnerSpew>
+
+  <FrontierRaids_LetterExtra_FrontierRaid_Mechanitor>메크링크를 이식한 메카니터들이 메카노이드를 이끌고 옵니다. 선호하는 색으로 옷을 물들인 자들입니다. 산성화 장치 때문에 죽으면 장비가 녹아 없어집니다.</FrontierRaids_LetterExtra_FrontierRaid_Mechanitor>
+
+  <!-- 습격 15 -->
+  <FrontierRaids_MechsBerserk>메카니터 {0}이(가) 죽었습니다. 연결이 끊긴 메카노이드 {1}기가 폭주합니다.</FrontierRaids_MechsBerserk>
 
 </LanguageData>

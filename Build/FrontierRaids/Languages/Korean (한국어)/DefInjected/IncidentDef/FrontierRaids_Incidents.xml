@@ -37,4 +37,7 @@
   <FrontierRaid_InnerSpew.label>속에서 우러나오는 분사</FrontierRaid_InnerSpew.label>
   <FrontierRaid_InnerSpew.description>습격자 일부(10%, 최대 30명)가 화염 분사 또는 산성 분사 유전자를 가지고 등장합니다. 화염 분사는 붉은색, 산성 분사는 녹색으로 옷과 머리를 물들였습니다.</FrontierRaid_InnerSpew.description>
 
+  <FrontierRaid_Mechanitor.label>메카니터 습격</FrontierRaid_Mechanitor.label>
+  <FrontierRaid_Mechanitor.description>메크링크를 이식한 적대 메카니터(최대 5명)가 대역폭 6만큼의 메카노이드 분대를 하나씩 이끌고 맵 가장자리에서 걸어 들어옵니다. 남은 습격 포인트는 일반 습격자로 채웁니다. 기지 가치가 100,000 이상일 때부터 발생합니다.</FrontierRaid_Mechanitor.description>
+
 </LanguageData>

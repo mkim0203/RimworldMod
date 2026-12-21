@@ -23,6 +23,11 @@ namespace FrontierRaids
                 return false;
             }
 
+            if (!FrontierRaidUtility.ColonyWealthEnough(def, parms.target as Map))
+            {
+                return false;
+            }
+
             return base.CanFireNowSub(parms);
         }
 

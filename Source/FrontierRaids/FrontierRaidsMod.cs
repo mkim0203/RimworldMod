@@ -1,4 +1,5 @@
-﻿using System.Linq;
+﻿using System.Collections.Generic;
+using System.Linq;
 using System.Reflection;
 using HarmonyLib;
 using RimWorld;
@@ -36,6 +37,8 @@ namespace FrontierRaids
             listing.Begin(inRect);
             listing.Label("FrontierRaids_SettingsDesc1".Translate());
             listing.Label("FrontierRaids_SettingsDesc2".Translate());
+            listing.GapLine();
+            DoIconSettings(listing);
             listing.GapLine();
 
             foreach (IncidentDef def in FrontierRaidUtility.AllRaidDefs())
@@ -85,6 +88,75 @@ namespace FrontierRaids
             }
 
             listing.End();
+        }
+
+        // 2026-12-21 사용자 결정: 습격 폰 아이콘의 위치, 배경색, 배경 투명도(모든 습격 공통).
+        private static void DoIconSettings(Listing_Standard listing)
+        {
+            Rect row = listing.GetRect(30f);
+            float third = row.width / 3f;
+
+            Rect posRect = new Rect(row.x, row.y, third - 8f, row.height);
+            string posLabel = "FrontierRaids_IconPosition".Translate() + ": " + ("FrontierRaids_IconPosition_" + Settings.iconPosition).Translate();
+            if (Widgets.ButtonText(posRect, posLabel))
+            {
+                List<FloatMenuOption> options = new List<FloatMenuOption>();
+                foreach (IconPosition position in System.Enum.GetValues(typeof(IconPosition)))
+                {
+                    IconPosition chosen = position;
+                    options.Add(new FloatMenuOption(("FrontierRaids_IconPosition_" + chosen).Translate(), () => Settings.iconPosition = chosen));
+                }
+
+                Find.WindowStack.Add(new FloatMenu(options));
+            }
+
+            Rect colorRect = new Rect(row.x + third, row.y, third - 8f, row.height);
+            int colorIndex = Mathf.Clamp(Settings.iconBackgroundColor, 0, FrontierRaidsSettings.IconBackgroundColors.Length - 1);
+            string colorLabel = "FrontierRaids_IconBackground".Translate() + ": "
+                + ("FrontierRaids_IconColor_" + FrontierRaidsSettings.IconBackgroundColors[colorIndex].key).Translate();
+            if (Widgets.ButtonText(colorRect, colorLabel))
+            {
+                List<FloatMenuOption> options = new List<FloatMenuOption>();
+                for (int i = 0; i < FrontierRaidsSettings.IconBackgroundColors.Length; i++)
+                {
+                    int chosen = i;
+                    options.Add(new FloatMenuOption(("FrontierRaids_IconColor_" + FrontierRaidsSettings.IconBackgroundColors[i].key).Translate(),
+                        () => Settings.iconBackgroundColor = chosen));
+                }
+
+                Find.WindowStack.Add(new FloatMenu(options));
+            }
+
+            Rect alphaRect = new Rect(row.x + third * 2f, row.y, third, row.height);
+            string alphaLabel = "FrontierRaids_IconBackgroundAlpha".Translate() + ": " + Mathf.RoundToInt(Settings.iconBackgroundAlpha * 100f) + "%";
+            float alpha = Widgets.HorizontalSlider(alphaRect, Settings.iconBackgroundAlpha, 0f, 1f, true, alphaLabel);
+            Settings.iconBackgroundAlpha = Mathf.Round(alpha * 20f) / 20f; // 5% 단위
+
+            // 2026-12-21 사용자 결정: 아이콘 외곽선 켜기/끄기와 색.
+            Rect row2 = listing.GetRect(30f);
+            Rect outlineCheck = new Rect(row2.x, row2.y, third - 8f, row2.height);
+            Widgets.CheckboxLabeled(outlineCheck, "FrontierRaids_IconOutline".Translate(), ref Settings.iconOutline);
+
+            Rect outlineColorRect = new Rect(row2.x + third, row2.y, third - 8f, row2.height);
+            int outlineIndex = Mathf.Clamp(Settings.iconOutlineColor, 0, FrontierRaidsSettings.IconBackgroundColors.Length - 1);
+            string outlineLabel = "FrontierRaids_IconOutlineColor".Translate() + ": "
+                + ("FrontierRaids_IconColor_" + FrontierRaidsSettings.IconBackgroundColors[outlineIndex].key).Translate();
+            if (Widgets.ButtonText(outlineColorRect, outlineLabel, true, true, Settings.iconOutline))
+            {
+                List<FloatMenuOption> options = new List<FloatMenuOption>();
+                for (int i = 0; i < FrontierRaidsSettings.IconBackgroundColors.Length; i++)
+                {
+                    int chosen = i;
+                    options.Add(new FloatMenuOption(("FrontierRaids_IconColor_" + FrontierRaidsSettings.IconBackgroundColors[i].key).Translate(),
+                        () => Settings.iconOutlineColor = chosen));
+                }
+
+                Find.WindowStack.Add(new FloatMenu(options));
+            }
+
+            // 2026-12-21 사용자 결정: 습격 폰 아이콘 전체 켜기/끄기.
+            Rect showRect = new Rect(row2.x + third * 2f, row2.y, third, row2.height);
+            Widgets.CheckboxLabeled(showRect, "FrontierRaids_ShowIcons".Translate(), ref Settings.showIcons);
         }
 
         private static readonly Color DisabledColor = new Color(1f, 1f, 1f, 0.35f);

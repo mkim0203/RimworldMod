@@ -71,3 +71,17 @@ Def: `Build/FrontierRaids/1.7/Defs/IncidentDefs/FrontierRaids_Incidents.xml` (�
 ## 적대 세력 랜덤 선택 (2026-12-21)
 
 - `FrontierRaidUtility.RandomHostileHumanlikeFaction(worker, parms, groupFilter, exclude)`: 플레이어 적대 인간형 세력 중 균등 랜덤(습격 가능, Combat 편성 조건, 최소 편성 포인트 충족). 습격 2, 3, 12에서 사용.
+
+## 추가 (2026-12-21, 습격 15)
+
+- `FrontierRaidExtension.minColonyWealth` + `FrontierRaidUtility.ColonyWealthEnough`: `IncidentWorker_FrontierRaid.CanFireNowSub`에서 스토리텔러 발생에 기지 가치 조건(수동 발생은 제한 없음).
+- `FrontierRaidUtility.InstallDeathAcidifier`: 산성화 장치 이식(습격 1, 15).
+- `Patch_PawnGroupMakerUtility_GeneratePawns.replaceGenerator`: 습격 폰 결과 전체 바꿔치기(습격 15).
+- `Patch_PawnGroupMakerUtility_GeneratePawns.KeepSingleHumanlike` / `DiscardUnusedPawn`: 쓰지 않는 생성 폰을 관계·기억 정리 후 버림(습격 4, 7, 8, 13).
+
+## 아이콘 표시 설정 (2026-12-21)
+
+- `FrontierRaidsSettings`: `iconPosition`(`IconPosition` Top/Center/Bottom), `iconBackgroundColor`(`IconBackgroundColors` 번호), `iconBackgroundAlpha`, `IconBackground`.
+- `FrontierRaidsMod.DoIconSettings`: 설정 창 한 줄(위치 메뉴, 배경색 메뉴, 투명도 슬라이더). 번역 키 `FrontierRaids_Icon*`.
+- `SpecialistIconDrawer.Draw`: 모든 아이콘이 설정에 따라 위치·배경 원(`MakeCircleTexture`로 만든 원)을 그림.
+- 외곽선: `FrontierRaidsSettings.iconOutline`, `iconOutlineColor`, `IconOutline`; `SpecialistIconDrawer.Draw`(`OutlineWidth`); 설정 창 두 번째 줄.

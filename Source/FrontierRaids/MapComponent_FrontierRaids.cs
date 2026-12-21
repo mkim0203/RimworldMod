@@ -74,7 +74,8 @@ namespace FrontierRaids
             for (int i = tasks.Count - 1; i >= 0; i--)
             {
                 FrontierRaidPawnTask task = tasks[i];
-                if (task.pawn == null || task.pawn.Destroyed || task.TickTask(map))
+                // 죽은 폰도 Destroyed가 true(시체 안에 남음)라서, 죽은 뒤 할 일이 있는 작업은 RunAfterDeath로 계속 돌립니다.
+                if (task.pawn == null || (task.pawn.Destroyed && !(task.RunAfterDeath && task.pawn.Dead)) || task.TickTask(map))
                 {
                     task.Finish();
                     tasks.RemoveAt(i);
@@ -121,6 +122,9 @@ namespace FrontierRaids
 
         // true를 돌려주면 작업이 끝난 것으로 보고 목록에서 뺍니다.
         public abstract bool TickTask(Map map);
+
+        // true면 폰이 죽은 뒤에도 TickTask를 부릅니다(습격 15: 메카니터 사망 시 메카 폭주·메크링크 제거).
+        public virtual bool RunAfterDeath => false;
 
         public virtual void Finish()
         {

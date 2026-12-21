@@ -59,6 +59,25 @@ namespace FrontierRaids
             return !float.IsNaN(min) && !float.IsInfinity(min) && min <= points;
         }
 
+        // 산성화 장치(DeathAcidifier): 죽으면 장비가 녹아 없어짐. 습격 1, 15.
+        public static void InstallDeathAcidifier(Pawn pawn)
+        {
+            HediffDef acidifier = DefDatabase<HediffDef>.GetNamedSilentFail("DeathAcidifier");
+            if (acidifier == null || pawn?.health == null || pawn.health.hediffSet.HasHediff(acidifier))
+            {
+                return;
+            }
+
+            pawn.health.AddHediff(acidifier, pawn.RaceProps.body.corePart);
+        }
+
+        // 습격 발생에 필요한 최소 기지 가치(XML minColonyWealth). 0이면 제한 없음.
+        public static bool ColonyWealthEnough(IncidentDef def, Map map)
+        {
+            float min = def.GetModExtension<FrontierRaidExtension>()?.minColonyWealth ?? 0f;
+            return min <= 0f || map == null || map.wealthWatcher.WealthTotal >= min;
+        }
+
         public static bool CanFireManually(IncidentDef def)
         {
             return Current.ProgramState == ProgramState.Playing && Find.CurrentMap != null && FrontierRaidsMod.Settings.IsEnabled(def);

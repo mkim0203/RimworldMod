@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
 using UnityEngine;
@@ -119,13 +119,7 @@ namespace FrontierRaids
 
         private static void InstallDeathAcidifier(Pawn pawn)
         {
-            HediffDef acidifier = DefDatabase<HediffDef>.GetNamedSilentFail("DeathAcidifier");
-            if (acidifier == null || pawn.health.hediffSet.HasHediff(acidifier))
-            {
-                return;
-            }
-
-            pawn.health.AddHediff(acidifier, pawn.RaceProps.body.corePart);
+            FrontierRaidUtility.InstallDeathAcidifier(pawn);
         }
     }
 }

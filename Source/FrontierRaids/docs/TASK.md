@@ -24,3 +24,4 @@
 | 12 | [tasks/RAID12.md](tasks/RAID12.md) | [tasks/RAID12_CODE.md](tasks/RAID12_CODE.md) | 완료 | 부자연적 재생 습격(급속 재생 폰) |
 | 13 | [tasks/RAID13.md](tasks/RAID13.md) | [tasks/RAID13_CODE.md](tasks/RAID13_CODE.md) | 완료 | 생귀오파지 분노(임프 + 생귀오파지) |
 | 14 | [tasks/RAID14.md](tasks/RAID14.md) | [tasks/RAID14_CODE.md](tasks/RAID14_CODE.md) | 완료 | 속에서 우러나오는 분사(화염·산성 분사 유전자) |
+| 15 | [tasks/RAID15.md](tasks/RAID15.md) | [tasks/RAID15_CODE.md](tasks/RAID15_CODE.md) | 완료 | 메카니터 습격(메크링크 + 메카노이드 분대, 기지 가치 10만 이상) |

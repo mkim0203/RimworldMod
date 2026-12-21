@@ -21,8 +21,30 @@ namespace FrontierRaids
         public static Faction mixedFaction;
         public static List<MixedRaidSource> mixedSources;
 
+        // 이유 4 (습격 15): 결과 전체를 다른 생성 함수의 결과로 바꿉니다. 함수가 null을 돌려주면 원래 결과 그대로.
+        public static System.Func<PawnGroupMakerParms, List<Pawn>> replaceGenerator;
+
         public static void Postfix(PawnGroupMakerParms parms, ref IEnumerable<Pawn> __result)
         {
+            if (replaceGenerator != null && parms != null)
+            {
+                System.Func<PawnGroupMakerParms, List<Pawn>> generator = replaceGenerator;
+                replaceGenerator = null; // 안쪽 GeneratePawns 호출(남은 포인트의 일반 폰)에 다시 걸리지 않게 잠시 끕니다.
+                try
+                {
+                    List<Pawn> replaced = generator(parms);
+                    if (replaced != null)
+                    {
+                        __result = replaced;
+                        return;
+                    }
+                }
+                finally
+                {
+                    replaceGenerator = generator;
+                }
+            }
+
             if (mixedSources != null && parms != null && parms.faction != null && parms.faction == mixedFaction)
             {
                 List<MixedRaidSource> sources = mixedSources;
@@ -41,7 +63,10 @@ namespace FrontierRaids
 
             if (limitToSingleHumanlike && __result != null)
             {
-                __result = __result.Where(p => p.RaceProps.Humanlike).Take(1);
+                // 2026-12-21 저장 경고 수정: 게임은 편성 하나의 폰을 한꺼번에 만든 뒤 하나씩 내주므로, Take(1)만 하면
+                // 나머지 폰이 맵에도 월드에도 없이 남고, 이들과 관계가 생긴 정착민이 저장 시 "will not be saved" 경고를 냄.
+                // → 전부 만든 뒤 첫 인간형 1명만 쓰고 나머지는 관계·기억을 정리해 버립니다.
+                __result = KeepSingleHumanlike(__result.ToList());
             }
 
             if (swapFraction > 0f && swapFactory != null && __result != null && parms?.faction != null)
@@ -55,6 +80,40 @@ namespace FrontierRaids
         public static float swapFraction;
         public static int swapMax;
         public static System.Func<Pawn, Faction, Pawn> swapFactory;
+
+        private static List<Pawn> KeepSingleHumanlike(List<Pawn> pawns)
+        {
+            Pawn kept = pawns.FirstOrDefault(p => p != null && p.RaceProps.Humanlike);
+            List<Pawn> result = kept != null ? new List<Pawn> { kept } : new List<Pawn>();
+            foreach (Pawn pawn in pawns)
+            {
+                if (pawn != null && pawn != kept)
+                {
+                    DiscardUnusedPawn(pawn, result);
+                }
+            }
+
+            return result;
+        }
+
+        // 만들었지만 쓰지 않는 습격 폰을 버립니다. 남은 습격자의 기억과 양쪽 관계(정착민 등)를 먼저 지워,
+        // 저장되지 않는 폰을 가리키는 참조가 남지 않게 합니다.
+        public static void DiscardUnusedPawn(Pawn unused, IEnumerable<Pawn> remaining)
+        {
+            foreach (Pawn other in remaining)
+            {
+                if (other != null && other != unused)
+                {
+                    other.needs?.mood?.thoughts?.memories?.RemoveMemoriesWhereOtherPawnIs(unused);
+                }
+            }
+
+            unused.relations?.ClearAllRelations();
+            if (!unused.Destroyed)
+            {
+                Find.WorldPawns.PassToWorld(unused, RimWorld.Planet.PawnDiscardDecideMode.Discard);
+            }
+        }
 
         public static void SetSwap(float fraction, int max, System.Func<Pawn, Faction, Pawn> factory)
         {
@@ -111,21 +170,7 @@ namespace FrontierRaids
 
                     // 2026-12-20 저장 경고(otherPawn) 대응: 버리기 전에 남은 습격자(아직 맵·월드에 없어 게임의 정리 대상이 아님)의
                     // 관계·기억에서 원래 폰을 지웁니다.
-                    foreach (Pawn other in pawns)
-                    {
-                        if (other == replaced || other == null)
-                        {
-                            continue;
-                        }
-
-                        other.needs?.mood?.thoughts?.memories?.RemoveMemoriesWhereOtherPawnIs(replaced);
-                    }
-
-                    replaced.relations?.ClearAllRelations();
-                    if (!replaced.Destroyed)
-                    {
-                        Find.WorldPawns.PassToWorld(replaced, RimWorld.Planet.PawnDiscardDecideMode.Discard);
-                    }
+                    DiscardUnusedPawn(replaced, pawns);
                 }
             }
             finally
