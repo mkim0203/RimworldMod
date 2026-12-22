@@ -96,6 +96,9 @@ namespace FrontierRaids
                 return;
             }
 
+            // 2026-12-22 사용자 결정: 전문가용 이념 이름을 고정합니다(번역 키). 이전 버전에서 만든 이념도 다음 습격 때 이 이름으로 바뀝니다.
+            ideo.name = "FrontierRaids_SpecialistIdeoName".Translate();
+
             foreach (string defName in SpecialistRoleDefNames)
             {
                 PreceptDef roleDef = DefDatabase<PreceptDef>.GetNamedSilentFail(defName);
@@ -145,6 +148,7 @@ namespace FrontierRaids
 
             foreach (Pawn pawn in candidates.InRandomOrder().Take(count))
             {
+                FixRoleSkill(pawn, roleDef);
                 if (!TryAssignRole(pawn, roleDef))
                 {
                     pawn.abilities.GainAbility(abilityDef);
@@ -180,13 +184,70 @@ namespace FrontierRaids
                 pawn.ideo.SetIdeo(primary);
             }
 
+            // 2026-12-22 사용자 결정: 이념에 역할이 없으면 이 폰만 숨은 전문가 세력의 이념(모드가 만들고 역할을 넣어 둔 것)으로 바꿉니다.
+            //   습격 세력의 이념은 건드리지 않습니다. 역할 조건이 안 맞는 폰(어린이 등)은 바꾸지 않고 능력만 줍니다.
+            if (pawn.Ideo != null && pawn.Ideo.GetPrecept(roleDef) == null)
+            {
+                Ideo specialistIdeo = GetOrCreateSpecialistFaction()?.ideos?.PrimaryIdeo;
+                if (specialistIdeo?.GetPrecept(roleDef) is Precept_Role specialistRole && MeetsRequirementsExceptIdeo(pawn, specialistRole))
+                {
+                    Ideo original = pawn.Ideo;
+                    pawn.ideo.SetIdeo(specialistIdeo);
+                    GameComponent_RaidEffects.RecordIdeo(pawn, original);
+                }
+            }
+
             if (pawn.Ideo?.GetPrecept(roleDef) is Precept_Role role)
             {
-                role.Assign(pawn, false);
-                return true;
+                // 게임이 매 틱 역할 조건을 다시 검사해(Precept_RoleMulti.RecacheActivity) 못 채운 폰의 역할을 바로 회수합니다.
+                // 기술은 FixRoleSkill에서 맞춰 두었고, 그래도 조건이 안 맞으면(어린이 등) 능력만 줍니다.
+                if (role.RequirementsMet(pawn))
+                {
+                    role.Assign(pawn, false);
+                    return true;
+                }
             }
 
             return false;
+        }
+
+        // Precept_Role.RequirementsMet과 같은 검사에서 '같은 이념'(RoleRequirement_SameIdeo)만 뺍니다.
+        // 이념을 바꾸기 전에 RequirementsMet을 쓰면 이 조건 때문에 항상 실패합니다(2026-12-22 저장 파일로 확인).
+        private static bool MeetsRequirementsExceptIdeo(Pawn pawn, Precept_Role role)
+        {
+            if (!role.def.roleCanBeChild && !RoleRequirement_NotChild.Requirement.Met(pawn, role))
+            {
+                return false;
+            }
+
+            return role.def.roleRequirements == null
+                || role.def.roleRequirements.All(r => r is RoleRequirement_SameIdeo || r.Met(pawn, role));
+        }
+
+        // 2026-12-22 사용자 결정: 전문가로 뽑힌 폰(이념에 역할이 없어 능력만 받는 폰 포함)의 역할 기술(격투/사격)을 역할 조건 레벨(6)로 고정합니다(더 높아도 6).
+        private static void FixRoleSkill(Pawn pawn, PreceptDef roleDef)
+        {
+            if (pawn.skills == null || roleDef?.roleRequirements == null)
+            {
+                return;
+            }
+
+            foreach (SkillRequirement requirement in roleDef.roleRequirements.OfType<RoleRequirement_MinSkillAny>().SelectMany(r => r.skills))
+            {
+                SkillRecord skill = pawn.skills.GetSkill(requirement.skill);
+                if (skill.TotallyDisabled)
+                {
+                    continue;
+                }
+
+                // Level은 유전자 적성이 더해진 값이라, 실제 값(levelInt)을 0부터 올려 표시 레벨을 맞춥니다.
+                skill.levelInt = 0;
+                skill.xpSinceLastLevel = 0f;
+                while (skill.Level < requirement.minLevel && skill.levelInt < SkillRecord.MaxLevel)
+                {
+                    skill.levelInt++;
+                }
+            }
         }
     }
 

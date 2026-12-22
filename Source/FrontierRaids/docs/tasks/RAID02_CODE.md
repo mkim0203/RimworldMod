@@ -33,3 +33,7 @@ Def: `Build/FrontierRaids/1.7/Defs/IncidentDefs/FrontierRaids_Incidents.xml`
 
 - `IncidentWorker_RaidSpecialist.FindRandomHostileFaction`, `HasEnoughPoints`, `UseRandomHostileFaction`: 기존 적대 세력 랜덤 선택(없으면 `GetOrCreateSpecialistFaction`).
 - `SpecialistIconDrawer.TryDrawSpecialist`: 적대 폰의 전문가 역할/능력 아이콘.
+- (2026-12-22) `IncidentWorker_RaidSpecialist.FixRoleSkill`: 뽑힌 폰 전원의 역할 기술을 조건 레벨(6)로 고정(`ApplyRaidEffect`에서 호출). 게임 쪽은 `Ideo.IdeoTick` → `Precept_Role.Tick` → `Precept_RoleMulti.RecacheActivity` → `ValidatePawn`/`RequirementsMet`에서 조건 미달이면 `Unassign`.
+- (2026-12-22) `TryAssignRole`: 이념에 역할이 없으면 `GetOrCreateSpecialistFaction`의 이념으로 `Pawn_IdeoTracker.SetIdeo`. 원래 이념은 `GameComponent_RaidEffects.RecordIdeo`(`RaidEffectKind.Ideo`, `RaidEffectTracker.cs`)에 id로 기록.
+- (2026-12-22) `MeetsRequirementsExceptIdeo`: 이념을 바꾸기 전 역할 조건 검사(`RoleRequirement_SameIdeo` 제외).
+- (2026-12-22) 전문가용 이념 이름: `EnsureSpecialistRoles`에서 설정, 번역 키 `FrontierRaids_SpecialistIdeoName`(`Languages/*/Keyed/FrontierRaids.xml`).

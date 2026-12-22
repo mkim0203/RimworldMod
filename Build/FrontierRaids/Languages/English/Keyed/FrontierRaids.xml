@@ -27,6 +27,7 @@
   <FrontierRaids_IconColor_Yellow>Yellow</FrontierRaids_IconColor_Yellow>
 
   <!-- Messages -->
+  <FrontierRaids_SpecialistIdeoName>Way of the Specialist</FrontierRaids_SpecialistIdeoName>
   <FrontierRaids_RaidFired>{0} triggered.</FrontierRaids_RaidFired>
   <FrontierRaids_RaidFailed>Could not trigger {0}. Check the conditions.</FrontierRaids_RaidFailed>
 

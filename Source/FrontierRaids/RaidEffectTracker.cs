@@ -12,13 +12,17 @@ namespace FrontierRaids
     //   - 능력: 전문가 능력(2, 3, 역할이 없어 직접 준 경우), 생명의 먼지(4, 일반 습격자에게 준 경우)
     //   - 유전자: 생귀오파지 유전자(13), 불꽃·산성 분사 유전자(14)
     //   - 이념 역할: 전문가 역할(2, 3)
+    //   - 이념: 전문가용 이념 → 원래 이념(2, 3, 세력 이념에 역할이 없던 경우)
+    //   - 표시 종족: 생귀오파지 → 원래 임프(13)
     // 무기·배낭·소지품(1, 5, 16, 17)은 게임이 다시 데려올 때 장비를 새로 입혀서 따로 정리하지 않습니다.
     public enum RaidEffectKind
     {
         Hediff,
         Ability,
         Gene,
-        Role
+        Role,
+        Xenotype, // defName = 되돌릴 원래 제노타입
+        Ideo // defName = 되돌릴 원래 이념의 id
     }
 
     public class RaidEffectRecord : IExposable
@@ -59,6 +63,19 @@ namespace FrontierRaids
             }
         }
 
+        // 이념은 Def가 아니라서 id로 기록합니다. 이미 기록이 있으면 처음 이념을 유지합니다.
+        public static void RecordIdeo(Pawn pawn, Ideo original)
+        {
+            GameComponent_RaidEffects comp = Instance;
+            if (comp == null || pawn == null || original == null
+                || comp.records.Any(r => r.pawnId == pawn.thingIDNumber && r.kind == RaidEffectKind.Ideo))
+            {
+                return;
+            }
+
+            comp.records.Add(new RaidEffectRecord { pawnId = pawn.thingIDNumber, kind = RaidEffectKind.Ideo, defName = original.id.ToString() });
+        }
+
         // 옵션이 꺼져 있을 때, 월드로 가는 (플레이어 소속이 아닌) 살아 있는 폰의 기록된 효과를 지웁니다.
         public static void CleanIfNeeded(Pawn pawn)
         {
@@ -77,7 +94,9 @@ namespace FrontierRaids
                 return;
             }
 
-            List<RaidEffectRecord> mine = comp.records.Where(r => r.pawnId == pawn.thingIDNumber).ToList();
+            // 이념은 마지막에 되돌립니다(역할을 먼저 회수해야 하므로).
+            List<RaidEffectRecord> mine = comp.records.Where(r => r.pawnId == pawn.thingIDNumber)
+                .OrderBy(r => r.kind == RaidEffectKind.Ideo ? 1 : 0).ToList();
             foreach (RaidEffectRecord record in mine)
             {
                 Remove(pawn, record);
@@ -119,6 +138,23 @@ namespace FrontierRaids
                     if (ModsConfig.IdeologyActive && pawn.Ideo?.GetRole(pawn) is Precept_Role role && role.def.defName == record.defName)
                     {
                         role.Unassign(pawn, false);
+                    }
+
+                    break;
+                case RaidEffectKind.Ideo:
+                    Ideo originalIdeo = Find.IdeoManager.IdeosListForReading.FirstOrDefault(i => i.id.ToString() == record.defName);
+                    if (originalIdeo != null && pawn.ideo != null)
+                    {
+                        pawn.ideo.SetIdeo(originalIdeo);
+                    }
+
+                    break;
+                case RaidEffectKind.Xenotype:
+                    // 그 사이 다른 제노타입으로 바뀐 폰은 건드리지 않습니다.
+                    XenotypeDef original = DefDatabase<XenotypeDef>.GetNamedSilentFail(record.defName);
+                    if (original != null && pawn.genes?.Xenotype?.defName == "Sanguophage")
+                    {
+                        pawn.genes.SetXenotypeDirect(original);
                     }
 
                     break;

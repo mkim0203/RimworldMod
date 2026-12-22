@@ -27,6 +27,7 @@
   <FrontierRaids_IconColor_Yellow>노랑</FrontierRaids_IconColor_Yellow>
 
   <!-- 메시지 -->
+  <FrontierRaids_SpecialistIdeoName>전문가의 길</FrontierRaids_SpecialistIdeoName>
   <FrontierRaids_RaidFired>습격 발생: {0}</FrontierRaids_RaidFired>
   <FrontierRaids_RaidFailed>습격 발생 실패: {0}. 조건을 확인하세요.</FrontierRaids_RaidFailed>
 

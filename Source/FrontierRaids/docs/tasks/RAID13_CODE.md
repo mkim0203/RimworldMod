@@ -5,7 +5,7 @@
 
 | 파일 | 클래스 | 주요 메서드 / 역할 |
 |---|---|---|
-| `Raids/IncidentWorker_RaidSanguophageFury.cs` | `IncidentWorker_RaidSanguophageFury` | `TryExecuteWorker`(바꿔치기 켬), `MakeImpidSanguophage`, `IsImpidSanguophage`, `ApplyRaidEffect`(염색) |
+| `Raids/IncidentWorker_RaidSanguophageFury.cs` | `IncidentWorker_RaidSanguophageFury` | `TryExecuteWorker`(바꿔치기 켬), `MakeImpidSanguophage`(유전자 추가, `SetXenotypeDirect`로 표시 종족을 생귀오파지로), `IsImpidSanguophage`, `ApplyRaidEffect`(염색) |
 | `Patches/Patch_PawnGroupMakerUtility_GeneratePawns.cs` | (공통 패치) | `SetSwap`/`SwapPawns` |
 
 Def: `Build/FrontierRaids/1.7/Defs/IncidentDefs/FrontierRaids_Incidents.xml`
