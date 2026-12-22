@@ -1,0 +1,84 @@
+[제목]
+Frontier Raids
+
+[설명 - 스팀에 그대로 붙여넣기 (BBCode)]
+[h1]Frontier Raids[/h1]
+습격의 다양성을 위해 개발된 모드입니다. 새 습격 이벤트를 추가하며, 각 습격은 이야기꾼이 일반 이벤트처럼 골라 발생시킵니다.
+밸런스가 완전히 맞춰지지 않아 일부 습격은 어려울 수 있습니다.
+
+[h2]습격 목록[/h2]
+[list]
+[*][b]특제 무기 습격[/b] (Odyssey) - 일부 습격자가 특제 무기를 들고 옵니다. 죽으면 장비가 녹아 없어집니다.
+[*][b]사격 전문가 습격[/b] (Ideology) - 사격 전문가가 사수 감독으로 주변 아군의 사격을 강화합니다.
+[*][b]근접 전문가 습격[/b] (Ideology) - 근접 전문가가 전투 시작과 함께 광폭화합니다.
+[*][b]모조먼지 습격[/b] (Anomaly) - 크립조이너가 주변 시체를 망자로 일으킵니다.
+[*][b]포탑 배낭 습격[/b] (Anomaly) - 공격받으면 근처에 포탑을 설치합니다.
+[*][b]정신 파동기 습격[/b] - 습격자가 정신 파동기를 쓰고, 식인동물 무리도 함께 옵니다.
+[*][b]생체변이 파동기 습격[/b] (Anomaly) - 주변 동물이 살덩이 괴물로 변합니다.
+[*][b]혼합 세력 습격[/b] - 여러 세력이 한 무리로 섞여 습격합니다.
+[*][b]2세력 교전 습격[/b] - 서로 적대인 두 세력이 동시에 와서 마주치면 싸웁니다.
+[*][b]부자연적 재생 습격[/b] (Anomaly) - 상처를 빠르게 회복하고 쉽게 쓰러지지 않습니다.
+[*][b]생귀오파지 분노[/b] (Biotech) - 생귀오파지 유전자를 지닌 임프가 습격합니다.
+[*][b]속에서 우러나오는 분사[/b] (Biotech) - 화염·산성 분사 유전자를 가진 습격자가 등장합니다.
+[*][b]메카니터 습격[/b] (Biotech) - 적대 메카니터가 메카노이드 분대를 이끌고 옵니다. 기지 가치 100,000 이상부터.
+[*][b]반란 귀족 습격[/b] (Royalty) - 귀족이 다치거나 시간이 지나면 셔틀로 호위대를 부릅니다.
+[*][b]포탑 디펜스 습격[/b] (Royalty) - 적이 맵 가장자리에 미니 포탑 방어선을 짓습니다.
+[*][b]금품 요구[/b] - 사절이 은을 요구합니다. 거절하면 2일 뒤 습격대가 옵니다.
+[/list]
+엔딩 이벤트(우주선 가동, 왕족 승천) 중에는 모드 습격이 함께 섞여 나옵니다.
+
+[h2]설정[/h2]
+[list]
+[*]습격마다 켜기/끄기
+[*]필요한 DLC가 없는 습격은 자동으로 꺼집니다.
+[/list]
+
+[h2]요구 사항[/h2]
+[list]
+[*]RimWorld 1.7
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url]
+[*]DLC는 선택입니다. 없는 DLC의 습격만 빠집니다.
+[/list]
+
+==================================================
+[English description - paste below the Korean text (BBCode)]
+
+[h1]Frontier Raids (English)[/h1]
+This mod was made to add more variety to raids. It adds new raid events, and the storyteller picks them like any other event.
+The balance is not fully tuned, so some raids may be difficult.
+
+[h2]Raids[/h2]
+[list]
+[*][b]Unique weapon raid[/b] (Odyssey) - Some raiders carry unique weapons. Their gear melts away when they die.
+[*][b]Shooting specialist raid[/b] (Ideology) - Shooting specialists use Marksman command to boost nearby allies' shooting.
+[*][b]Melee specialist raid[/b] (Ideology) - Melee specialists go berserk as soon as the fight starts.
+[*][b]Deadlife dust raid[/b] (Anomaly) - Creepjoiners raise nearby corpses as shamblers.
+[*][b]Turret pack raid[/b] (Anomaly) - Raiders deploy turrets nearby when they are attacked.
+[*][b]Psychic animal pulser raid[/b] - A raider uses a psychic animal pulser, and a manhunter pack arrives too.
+[*][b]Biomutation pulser raid[/b] (Anomaly) - Nearby animals mutate into fleshbeasts.
+[*][b]Mixed faction raid[/b] - Raiders from several factions attack as one group.
+[*][b]Two-faction clash raid[/b] - Two factions hostile to each other raid at the same time and fight when they meet.
+[*][b]Unnatural regeneration raid[/b] (Anomaly) - Some raiders have rapid regeneration. They heal wounds quickly and are hard to down.
+[*][b]Sanguophage fury[/b] (Biotech) - Impids with sanguophage genes attack.
+[*][b]Spew from within[/b] (Biotech) - Raiders with fire spew or acid spew genes appear.
+[*][b]Mechanitor raid[/b] (Biotech) - Hostile mechanitors lead squads of mechanoids. Starts at colony wealth 100,000+.
+[*][b]Rebel noble raid[/b] (Royalty) - A noble calls an escort by shuttle when hurt or after some time.
+[*][b]Turret defense raid[/b] (Royalty) - Enemies build a mini-turret defense line at the map edge.
+[*][b]Silver extortion[/b] - An envoy demands silver. Refuse, and a raid arrives 2 days later.
+[/list]
+During ending events (ship launch, royal ascent), mod raids are mixed in.
+
+[h2]Settings[/h2]
+[list]
+[*]Turn each raid on or off
+[*]Raids that need a DLC you don't have are turned off automatically.
+[/list]
+
+[h2]Requirements[/h2]
+[list]
+[*]RimWorld 1.7
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url]
+[*]DLCs are optional. Only raids for missing DLCs are left out.
+[/list]
+
+[i]This English description was translated automatically by AI.[/i]
