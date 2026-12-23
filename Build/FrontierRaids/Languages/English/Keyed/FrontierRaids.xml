@@ -72,6 +72,8 @@
   <FrontierRaids_EndingRaidCancelledReactor>The ship reactor was destroyed. The expected large-scale raid has been called off.</FrontierRaids_EndingRaidCancelledReactor>
   <FrontierRaids_EndingRaidCancelledQuest>The royal ascent has failed. The expected large-scale raid has been called off.</FrontierRaids_EndingRaidCancelledQuest>
 
+  <FrontierRaids_LetterExtra_FrontierRaid_HunterDrone>Some raiders are wearing hunter packs. Once combat begins, they will release hunter drones that chase your colonists and explode. A drone also explodes where it is shot down. EMP can stun them for a moment.</FrontierRaids_LetterExtra_FrontierRaid_HunterDrone>
+
   <!-- 습격 18: 은 요구 -->
   <FrontierRaids_ExtortionLetterLabel>Extortion: {0}</FrontierRaids_ExtortionLetterLabel>
   <FrontierRaids_ExtortionLetterText>{0}, an envoy of {1}, is walking into your colony to demand {2} silver.\n\nTo pay, select a colonist and right-click {0} within one day.\n\nIf you do not pay in time, {0} will leave and raiders of {1} will arrive two days later. If you harm, capture or kill {0}, the raiders set out at once and arrive in two days.</FrontierRaids_ExtortionLetterText>
@@ -79,4 +81,26 @@
   <FrontierRaids_ExtortionRaidComingLabel>Retaliation raid: {0}</FrontierRaids_ExtortionRaidComingLabel>
   <FrontierRaids_ExtortionRefusedText>You did not pay what {1} demanded. Raiders of {0} are marching on your colony and will arrive in two days. You can follow them on the world map.</FrontierRaids_ExtortionRefusedText>
   <FrontierRaids_ExtortionAttackedText>{1}, the envoy of {0}, was attacked. Raiders of {0} are marching on your colony and will arrive in two days. You can follow them on the world map.</FrontierRaids_ExtortionAttackedText>
+
+  <!-- 습격 20: 군락 여왕 발견 -->
+  <FrontierRaids_HiveQueenLetterText>Giant insects are tunneling towards you! Their hives will emerge in moments.\n\nA hive queen is growing inside one of them, the red one. In {0} days she will be born, and every insect will attack your colony and fight to the death.\n\nDestroy the red hive first and the queen will never be born. But beware - the insects will defend their home.</FrontierRaids_HiveQueenLetterText>
+  <FrontierRaids_HiveQueenBornLabel>Hive queen born</FrontierRaids_HiveQueenBornLabel>
+  <FrontierRaids_HiveQueenBornText>A hive queen has been born from the red hive! Every insect is attacking your colony alongside her.</FrontierRaids_HiveQueenBornText>
+  <FrontierRaids_HiveQueenCancelled>The red hive was destroyed. The hive queen will not be born.</FrontierRaids_HiveQueenCancelled>
+  <FrontierRaids_HiveQueenCountdown>Queen is born in: {0}</FrontierRaids_HiveQueenCountdown>
+  <FrontierRaids_GravshipLandedLabel>Gravship emergency landing</FrontierRaids_GravshipLandedLabel>
+  <FrontierRaids_GravshipLandedText>An illegal trader gravship crewed by {0} has broken down and made an emergency landing nearby. All of its thrusters are wrecked. The crew will start repairs in 3 hours.\n\nOne day after landing, if every surviving thruster is repaired they will leave with their cargo. If even one is not, or all of them are destroyed, they will attack your colony.\n\nDefeat the whole crew and the cargo is yours.</FrontierRaids_GravshipLandedText>
+  <FrontierRaids_GravshipRepairStarted>The pirates have started repairing their gravship's thrusters.</FrontierRaids_GravshipRepairStarted>
+  <FrontierRaids_GravshipAssaultLabel>Gravship crew attack</FrontierRaids_GravshipAssaultLabel>
+  <FrontierRaids_GravshipAssaultText>The crew from {0} failed to repair their gravship. With no way to leave, the pirates are attacking your colony!</FrontierRaids_GravshipAssaultText>
+  <FrontierRaids_GravshipLeftLabel>Gravship took off</FrontierRaids_GravshipLeftLabel>
+  <FrontierRaids_GravshipLeftText>The pirates finished their repairs and left with their cargo. The landing site is burning.</FrontierRaids_GravshipLeftText>
+  <FrontierRaids_GravshipDefeatedLabel>Gravship cargo secured</FrontierRaids_GravshipDefeatedLabel>
+  <FrontierRaids_GravshipDefeatedText>All the gravship's pirates are down. The damaged ship has fallen apart, leaving only its cargo.</FrontierRaids_GravshipDefeatedText>
+  <FrontierRaids_GravshipInspectWaiting>Repairs start in: {0}</FrontierRaids_GravshipInspectWaiting>
+  <FrontierRaids_GravshipInspectRepairing>Thrusters repaired: {0} / {1}</FrontierRaids_GravshipInspectRepairing>
+  <FrontierRaids_GravshipInspectLeft>Takeoff or attack in: {0}</FrontierRaids_GravshipInspectLeft>
+  <FrontierRaids_HiveQueenFailNoInsects>This world has no insect faction.</FrontierRaids_HiveQueenFailNoInsects>
+  <FrontierRaids_HiveQueenFailActive>There is already a queen hive on this map.</FrontierRaids_HiveQueenFailActive>
+  <FrontierRaids_HiveQueenFailNoSpot>There must be an explored open tile under an overhead mountain roof that your colony can reach, or at least 30 polluted tiles close together.</FrontierRaids_HiveQueenFailNoSpot>
 </LanguageData>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <FrontierRaids_PirateGravEngine.label>해적 중력 엔진</FrontierRaids_PirateGravEngine.label>
+  <FrontierRaids_PirateGravEngine.description>불법 상단 부양선의 중력 엔진입니다. 선원만 쓸 수 있게 잠겨 있고, 선원이 모두 쓰러지면 무너집니다.</FrontierRaids_PirateGravEngine.description>
+  <FrontierRaids_PiratePilotConsole.label>해적 조종 장치</FrontierRaids_PiratePilotConsole.label>
+  <FrontierRaids_PiratePilotConsole.description>불법 상단 부양선의 조종 장치입니다. 선원만 쓸 수 있게 잠겨 있습니다.</FrontierRaids_PiratePilotConsole.description>
+  <FrontierRaids_PirateFuelTank.label>해적 연료 탱크</FrontierRaids_PirateFuelTank.label>
+  <FrontierRaids_PirateFuelTank.description>불법 상단 부양선의 연료 탱크입니다. 비상 착지하면서 연료가 모두 빠졌습니다.</FrontierRaids_PirateFuelTank.description>
+</LanguageData>

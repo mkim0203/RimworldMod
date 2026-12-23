@@ -28,7 +28,7 @@ namespace FrontierRaids
                 return false;
             }
 
-            if (pawn.mindState.lastHarmTick <= createdTick)
+            if (!ShouldDeploy(map))
             {
                 return false;
             }
@@ -37,7 +37,7 @@ namespace FrontierRaids
             ThingDef projectileDef = verbProps?.defaultProjectile;
             if (projectileDef == null)
             {
-                Log.Warning("[FrontierRaids] Turret pack has no projectile; giving up.");
+                Log.Warning("[FrontierRaids] " + pack.def.defName + " has no projectile; giving up.");
                 return true;
             }
 
@@ -51,6 +51,12 @@ namespace FrontierRaids
             verbProps.soundCast?.PlayOneShot(new TargetInfo(pawn.Position, map));
             pack.Destroy();
             return true;
+        }
+
+        // 배낭을 쓸 때인지. 포탑 배낭은 등장한 뒤 공격당했을 때만 씁니다(습격 19는 조건을 더함).
+        protected virtual bool ShouldDeploy(Map map)
+        {
+            return pawn.mindState.lastHarmTick > createdTick;
         }
 
         private bool TryFindDeployCell(Map map, out IntVec3 result)

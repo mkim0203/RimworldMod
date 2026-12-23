@@ -72,6 +72,8 @@
   <FrontierRaids_EndingRaidCancelledReactor>우주선 반응로가 파괴되었습니다. 예고된 대규모 습격이 취소되었습니다.</FrontierRaids_EndingRaidCancelledReactor>
   <FrontierRaids_EndingRaidCancelledQuest>왕족 승천이 실패했습니다. 예고된 대규모 습격이 취소되었습니다.</FrontierRaids_EndingRaidCancelledQuest>
 
+  <FrontierRaids_LetterExtra_FrontierRaid_HunterDrone>습격자 일부가 추적 드론 배낭을 메고 있습니다. 교전이 시작되면 드론을 풀 것입니다. 드론은 정착민을 쫓아가 폭발하며, 격추해도 그 자리에서 폭발합니다. EMP로 잠시 멈출 수 있습니다.</FrontierRaids_LetterExtra_FrontierRaid_HunterDrone>
+
   <!-- 습격 18: 은 요구 -->
   <FrontierRaids_ExtortionLetterLabel>금품 요구: {0}</FrontierRaids_ExtortionLetterLabel>
   <FrontierRaids_ExtortionLetterText>{1}의 사절 {0}이(가) 은 {2}개를 요구하러 정착지로 걸어오고 있습니다.\n\n주려면 1일 안에 정착민을 선택하고 {0}을(를) 우클릭하세요.\n\n기한 안에 주지 않으면 {0}은(는) 떠나고, 2일 뒤 {1}의 습격대가 도착합니다. {0}을(를) 공격하거나 붙잡거나 죽이면 습격대가 바로 출발해 2일 뒤 도착합니다.</FrontierRaids_ExtortionLetterText>
@@ -79,4 +81,26 @@
   <FrontierRaids_ExtortionRaidComingLabel>보복 습격: {0}</FrontierRaids_ExtortionRaidComingLabel>
   <FrontierRaids_ExtortionRefusedText>{1}의 요구를 들어주지 않았습니다. {0}의 습격대가 정착지로 오고 있으며 2일 뒤 도착합니다. 세계 지도에서 이동 상황을 볼 수 있습니다.</FrontierRaids_ExtortionRefusedText>
   <FrontierRaids_ExtortionAttackedText>{0}의 사절 {1}이(가) 공격받았습니다. {0}의 습격대가 정착지로 오고 있으며 2일 뒤 도착합니다. 세계 지도에서 이동 상황을 볼 수 있습니다.</FrontierRaids_ExtortionAttackedText>
+
+  <!-- 습격 20: 군락 여왕 발견 -->
+  <FrontierRaids_HiveQueenLetterText>거대 곤충들이 땅을 파고 올라오고 있습니다! 곧 군락이 솟아납니다.\n\n그중 붉은 군락 하나에서 군락 여왕이 자라고 있습니다. {0}일 뒤 여왕이 태어나면 모든 곤충이 정착지를 공격하고, 죽을 때까지 물러서지 않을 것입니다.\n\n그 전에 붉은 군락을 부수면 여왕은 태어나지 않습니다. 곤충들은 군락을 지키려 할 것입니다.</FrontierRaids_HiveQueenLetterText>
+  <FrontierRaids_HiveQueenBornLabel>군락 여왕 탄생</FrontierRaids_HiveQueenBornLabel>
+  <FrontierRaids_HiveQueenBornText>붉은 군락에서 군락 여왕이 태어났습니다! 모든 곤충이 여왕과 함께 정착지를 공격합니다.</FrontierRaids_HiveQueenBornText>
+  <FrontierRaids_HiveQueenCancelled>붉은 군락이 파괴되었습니다. 군락 여왕은 태어나지 않습니다.</FrontierRaids_HiveQueenCancelled>
+  <FrontierRaids_HiveQueenCountdown>여왕 탄생까지: {0}</FrontierRaids_HiveQueenCountdown>
+  <FrontierRaids_GravshipLandedLabel>중력부양선 비상 착지</FrontierRaids_GravshipLandedLabel>
+  <FrontierRaids_GravshipLandedText>{0}의 불법 상단 부양선이 고장으로 근처에 비상 착지했습니다. 추진기가 모두 망가졌고, 선원들은 3시간 뒤부터 수리를 시작합니다.\n\n착지 1일 뒤 남아 있는 추진기가 모두 수리되어 있으면 화물을 싣고 떠납니다. 하나라도 수리되지 않았거나 추진기가 전부 부서졌으면 정착지를 공격할 것입니다.\n\n선원을 모두 쓰러뜨리면 화물을 차지할 수 있습니다.</FrontierRaids_GravshipLandedText>
+  <FrontierRaids_GravshipRepairStarted>해적들이 부양선의 추진기를 수리하기 시작했습니다.</FrontierRaids_GravshipRepairStarted>
+  <FrontierRaids_GravshipAssaultLabel>부양선 선원의 공격</FrontierRaids_GravshipAssaultLabel>
+  <FrontierRaids_GravshipAssaultText>{0}의 선원들이 부양선 수리를 끝내지 못했습니다. 떠날 방법이 없어진 해적들이 정착지를 공격합니다!</FrontierRaids_GravshipAssaultText>
+  <FrontierRaids_GravshipLeftLabel>부양선 이륙</FrontierRaids_GravshipLeftLabel>
+  <FrontierRaids_GravshipLeftText>해적들이 수리를 마치고 화물과 함께 떠났습니다. 부양선이 있던 자리가 불타고 있습니다.</FrontierRaids_GravshipLeftText>
+  <FrontierRaids_GravshipDefeatedLabel>부양선 화물 확보</FrontierRaids_GravshipDefeatedLabel>
+  <FrontierRaids_GravshipDefeatedText>부양선의 해적이 모두 쓰러졌습니다. 망가진 부양선은 무너져 내렸고 화물만 남았습니다.</FrontierRaids_GravshipDefeatedText>
+  <FrontierRaids_GravshipInspectWaiting>수리 시작까지: {0}</FrontierRaids_GravshipInspectWaiting>
+  <FrontierRaids_GravshipInspectRepairing>수리된 추진기: {0} / {1}</FrontierRaids_GravshipInspectRepairing>
+  <FrontierRaids_GravshipInspectLeft>이륙 또는 공격까지: {0}</FrontierRaids_GravshipInspectLeft>
+  <FrontierRaids_HiveQueenFailNoInsects>이 세계에는 곤충 세력이 없습니다.</FrontierRaids_HiveQueenFailNoInsects>
+  <FrontierRaids_HiveQueenFailActive>이 맵에 이미 붉은 군락이 있습니다.</FrontierRaids_HiveQueenFailActive>
+  <FrontierRaids_HiveQueenFailNoSpot>두꺼운 산 지붕 아래에 정착지에서 걸어갈 수 있는 빈칸(탐험한 곳)이 있거나, 오염된 땅이 30칸 이상 모여 있어야 합니다.</FrontierRaids_HiveQueenFailNoSpot>
 </LanguageData>

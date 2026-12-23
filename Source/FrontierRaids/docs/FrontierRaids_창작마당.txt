@@ -24,6 +24,9 @@ Frontier Raids
 [*][b]반란 귀족 습격[/b] (Royalty) - 귀족이 다치거나 시간이 지나면 셔틀로 호위대를 부릅니다.
 [*][b]포탑 디펜스 습격[/b] (Royalty) - 적이 맵 가장자리에 미니 포탑 방어선을 짓습니다.
 [*][b]금품 요구[/b] - 사절이 은을 요구합니다. 거절하면 2일 뒤 습격대가 옵니다.
+[*][b]추적 드론 습격[/b] (Odyssey) - 일부 습격자가 추적 드론 배낭을 메고 옵니다. 교전이 시작되면 드론을 풀고, 드론은 정착민을 쫓아가 폭발합니다.
+[*][b]군락 여왕 발견[/b] (Odyssey) - 곤충 군락과 붉은 여왕 군락이 생깁니다. 5일 안에 붉은 군락을 부수지 못하면 여왕이 태어나고 모든 곤충이 총공격합니다.
+[*][b]중력부양선 비상 착지[/b] (Odyssey) - 해적의 부양선이 맵 모서리에 비상 착지해 수리를 시작합니다. 1일 안에 막지 못하면 이륙하고, 수리가 끝나지 않으면 공격해 옵니다. 해적을 모두 쓰러뜨리면 화물을 얻습니다. 기지 가치 100,000 이상부터.
 [/list]
 엔딩 이벤트(우주선 가동, 왕족 승천) 중에는 모드 습격이 함께 섞여 나옵니다.
 
@@ -65,6 +68,9 @@ The balance is not fully tuned, so some raids may be difficult.
 [*][b]Rebel noble raid[/b] (Royalty) - A noble calls an escort by shuttle when hurt or after some time.
 [*][b]Turret defense raid[/b] (Royalty) - Enemies build a mini-turret defense line at the map edge.
 [*][b]Silver extortion[/b] - An envoy demands silver. Refuse, and a raid arrives 2 days later.
+[*][b]Hunter drone raid[/b] (Odyssey) - Some raiders carry hunter drone packs. Once fighting starts, they release drones that chase colonists and explode.
+[*][b]Hive queen discovered[/b] (Odyssey) - Insect hives appear along with a red queen hive. Destroy the red hive within 5 days, or the queen is born and every insect on the map attacks.
+[*][b]Gravship emergency landing[/b] (Odyssey) - A pirate gravship crash-lands at the map corner and starts repairs. If the repairs finish within 1 day, it takes off; if not, the pirates attack. Defeat them all to claim the cargo. Starts at colony wealth 100,000+.
 [/list]
 During ending events (ship launch, royal ascent), mod raids are mixed in.
 

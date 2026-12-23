@@ -115,7 +115,9 @@ namespace FrontierRaids
             }
             else
             {
-                Messages.Message("FrontierRaids_RaidFailed".Translate(def.LabelCap), MessageTypeDefOf.RejectInput, false);
+                string text = "FrontierRaids_RaidFailed".Translate(def.LabelCap);
+                string reason = (def.Worker as IncidentWorker_FrontierRaid)?.ManualFailReason(map);
+                Messages.Message(reason.NullOrEmpty() ? text : text + " " + reason, MessageTypeDefOf.RejectInput, false);
             }
         }
 

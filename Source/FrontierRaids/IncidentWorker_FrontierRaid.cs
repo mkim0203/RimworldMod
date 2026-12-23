@@ -52,6 +52,12 @@ namespace FrontierRaids
             }
         }
 
+        // 수동 발생이 실패했을 때 보여 줄 이유. 없으면 공통 문구만 나옵니다.
+        public virtual string ManualFailReason(Map map)
+        {
+            return null;
+        }
+
         protected abstract void ApplyRaidEffect(IncidentParms parms, Map map, List<Pawn> pawns);
 
         protected override string GetLetterLabel(IncidentParms parms)

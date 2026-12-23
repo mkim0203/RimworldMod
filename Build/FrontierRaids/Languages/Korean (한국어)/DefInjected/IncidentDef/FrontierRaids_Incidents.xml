@@ -46,4 +46,10 @@
   <FrontierRaid_TurretDefense.description>건설할 줄 아는 적대 습격자 2~5명이 자재와 불안정한 동력 전지를 가지고 맵 가장자리에 드롭 포드로 내려옵니다. 공성처럼 박격포 대신 미니 포탑, 매립 전선, 포탑 둘레 모래주머니로 15×15 방어선을 짓습니다. 도착 후 3시간마다 추가 자원을 받아 방어선을 넓힙니다(총 2회). 공격받아도 돌격하지 않습니다. 1일이 지나면 동력 전지를 들고 퇴각합니다. 모두 죽이면 추가 자원은 오지 않습니다. 고급 부품 1개를 함께 가져옵니다.</FrontierRaid_TurretDefense.description>
   <FrontierRaid_Extortion.label>금품 요구</FrontierRaid_Extortion.label>
   <FrontierRaid_Extortion.description>적대 세력의 사절 1명이 걸어 들어와 은을 요구합니다(습격 포인트 ×1.5, 300~2,000). 1일 안에 정착민을 선택하고 사절을 우클릭해 은을 주면 떠납니다. 주지 않거나 사절을 공격·체포·살해하면 습격대가 세계 지도를 따라 이동해 2일 뒤 도착합니다.</FrontierRaid_Extortion.description>
+  <FrontierRaid_HiveQueen.label>군락 여왕 발견</FrontierRaid_HiveQueen.label>
+  <FrontierRaid_HiveQueen.description>산 지붕 아래나 오염지대에 곤충 군락이 솟아나고, 붉은 여왕 군락 1개가 함께 생깁니다. 5일 뒤 군락 여왕이 태어나면 맵의 모든 곤충이 정착지를 공격하며 죽을 때까지 싸웁니다. 그 전에 붉은 군락을 부수면 여왕은 태어나지 않습니다.</FrontierRaid_HiveQueen.description>
+  <FrontierRaid_HunterDrone.label>추적 드론 습격</FrontierRaid_HunterDrone.label>
+  <FrontierRaid_HunterDrone.description>습격자 일부(5%, 최대 20명)가 추적 드론 배낭을 메고 등장합니다. 교전이 시작되면 드론을 하나씩 풀고, 드론은 정착민을 쫓아가 옆에서 폭발합니다.</FrontierRaid_HunterDrone.description>
+  <FrontierRaid_Gravship.label>중력부양선 비상 착지</FrontierRaid_Gravship.label>
+  <FrontierRaid_Gravship.description>해적이 탄 불법 상단 부양선이 맵 모서리에 비상 착지합니다. 3시간 뒤부터 추진기 3개를 수리합니다. 착지 1일 뒤 남아 있는 추진기가 모두 수리되어 있으면 화물을 싣고 이륙하며 있던 자리는 불탑니다. 하나라도 수리되지 않았거나 전부 부서졌으면 해적이 정착지를 공격합니다. 해적을 모두 쓰러뜨리면 화물(가치 최대 15,000)을 얻습니다. 기지 가치 10만 이상에서 발생합니다.</FrontierRaid_Gravship.description>
 </LanguageData>

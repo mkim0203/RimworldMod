@@ -229,4 +229,52 @@
     </modExtensions>
   </IncidentDef>
 
+  <!-- 습격 20 (2026-12-23): 군락 여왕 발견. 엔딩 습격 후보에는 넣지 않음 -->
+  <IncidentDef ParentName="FrontierRaidBase">
+    <defName>FrontierRaid_HiveQueen</defName>
+    <label>hive queen discovered</label>
+    <description>Insect hives emerge under a mountain roof or on polluted ground, together with one red queen hive. Five days later a hive queen is born from it and every insect on the map attacks your colony to the death. Destroy the red hive first and the queen is never born.</description>
+    <workerClass>FrontierRaids.IncidentWorker_RaidHiveQueen</workerClass>
+    <modExtensions>
+      <li Class="FrontierRaids.FrontierRaidExtension">
+        <raidNumber>20</raidNumber>
+        <requiredPackageIds>
+          <li>Ludeon.RimWorld.Odyssey</li>
+        </requiredPackageIds>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <IncidentDef ParentName="FrontierRaidBase">
+    <defName>FrontierRaid_HunterDrone</defName>
+    <label>hunter drone raid</label>
+    <description>Some raiders (5%, up to 20) arrive wearing hunter packs. When combat begins, each releases a hunter drone that chases your colonists and explodes next to them.</description>
+    <workerClass>FrontierRaids.IncidentWorker_RaidHunterDrone</workerClass>
+    <modExtensions>
+      <li Class="FrontierRaids.FrontierRaidExtension">
+        <raidNumber>19</raidNumber>
+        <requiredPackageIds>
+          <li>Ludeon.RimWorld.Odyssey</li>
+        </requiredPackageIds>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- 습격 21 (2026-12-23): 중력부양선 비상 착지. 기지 가치 10만 이상. 엔딩 습격 후보에는 넣지 않음 -->
+  <IncidentDef ParentName="FrontierRaidBase">
+    <defName>FrontierRaid_Gravship</defName>
+    <label>gravship emergency landing</label>
+    <description>An illegal trader gravship full of pirates makes an emergency landing in a corner of the map. Three hours later they start repairing its three thrusters. After one day, if every surviving thruster is repaired the ship takes off with its cargo and leaves its landing site burning; otherwise the pirates attack your colony. Defeat them all to take the cargo (up to 15,000 silver in value). Requires a colony wealth of 100,000.</description>
+    <workerClass>FrontierRaids.IncidentWorker_RaidGravship</workerClass>
+    <modExtensions>
+      <li Class="FrontierRaids.FrontierRaidExtension">
+        <raidNumber>21</raidNumber>
+        <requiredPackageIds>
+          <li>Ludeon.RimWorld.Odyssey</li>
+        </requiredPackageIds>
+        <minColonyWealth>100000</minColonyWealth>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
 </Defs>

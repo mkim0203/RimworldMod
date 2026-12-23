@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 습격 21: 해적 행동 순서 = 근처 적과 교전 > 추진기 수리(이륙 직전이면 탑승) > 기본 욕구 > 배 근처 배회 -->
+  <DutyDef>
+    <defName>FrontierRaids_RepairPirateGravship</defName>
+    <alwaysShowWeapon>true</alwaysShowWeapon>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="JobGiver_TakeCombatEnhancingDrug">
+          <onlyIfInDanger>true</onlyIfInDanger>
+        </li>
+        <li Class="JobGiver_AIDefendPoint">
+          <targetAcquireRadius>50</targetAcquireRadius>
+          <targetKeepRadius>55</targetKeepRadius>
+        </li>
+        <li Class="FrontierRaids.JobGiver_RepairPirateThruster" />
+        <li Class="ThinkNode_ForbidOutsideFlagRadius">
+          <maxDistToSquadFlag>16</maxDistToSquadFlag>
+          <subNodes>
+            <li Class="ThinkNode_Subtree">
+              <treeDef>SatisfyBasicNeedsAndWork</treeDef>
+            </li>
+          </subNodes>
+        </li>
+        <li Class="JobGiver_WanderNearDutyLocation">
+          <wanderRadius>8</wanderRadius>
+          <locomotionUrgencyOutsideRadius>Sprint</locomotionUrgencyOutsideRadius>
+        </li>
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+
+  <JobDef>
+    <defName>FrontierRaids_RepairPirateThruster</defName>
+    <driverClass>FrontierRaids.JobDriver_RepairPirateThruster</driverClass>
+    <reportString>repairing TargetA.</reportString>
+    <checkOverrideOnDamage>Always</checkOverrideOnDamage>
+    <alwaysShowWeapon>false</alwaysShowWeapon>
+  </JobDef>
+</Defs>

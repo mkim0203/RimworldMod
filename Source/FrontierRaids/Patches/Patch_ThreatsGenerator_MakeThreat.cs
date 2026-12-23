@@ -32,7 +32,8 @@ namespace FrontierRaids
             IncidentParms parms = __result.parms;
             // 2026-12-21 사용자 결정: 습격 18(은 요구)은 엔딩 습격에 넣지 않음 → 엔딩 중 교체 대상에서도 뺌 [해석].
             if (FrontierRaidUtility.AllRaidDefs()
-                .Where(d => !(d.Worker is IncidentWorker_RaidExtortion)
+                // 습격 20(군락 여왕, 5일 뒤 공격)과 습격 21(중력부양선, 1일 이벤트)도 뺌 [해석].
+                .Where(d => !(d.Worker is IncidentWorker_RaidExtortion) && !(d.Worker is IncidentWorker_RaidHiveQueen) && !(d.Worker is IncidentWorker_RaidGravship)
                     && FrontierRaidsMod.Settings.IsEnabled(d) && d.Worker.CanFireNow(parms))
                 .TryRandomElement(out IncidentDef def))
             {
