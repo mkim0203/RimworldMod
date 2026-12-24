@@ -103,4 +103,10 @@
   <FrontierRaids_HiveQueenFailNoInsects>This world has no insect faction.</FrontierRaids_HiveQueenFailNoInsects>
   <FrontierRaids_HiveQueenFailActive>There is already a queen hive on this map.</FrontierRaids_HiveQueenFailActive>
   <FrontierRaids_HiveQueenFailNoSpot>There must be an explored open tile under an overhead mountain roof that your colony can reach, or at least 30 polluted tiles close together.</FrontierRaids_HiveQueenFailNoSpot>
+
+  <!-- 습격 22: 복제술사 -->
+  <FrontierRaids_LetterExtra_FrontierRaid_Duplicator>There are duplicators among them. As soon as they enter the area, they will perform rituals to copy your most valuable colonist, two for each duplicator and three hours each. The copies will fight on their side.\n\nWhen the rituals are done they will attack. If any duplicator is hit, the rituals stop and they all attack at once.</FrontierRaids_LetterExtra_FrontierRaid_Duplicator>
+  <FrontierRaids_DuplicatorRitualStarted>The duplicators have begun their duplication rituals.</FrontierRaids_DuplicatorRitualStarted>
+  <FrontierRaids_DuplicatorCloned>A duplicator has created a hostile copy of {0}.</FrontierRaids_DuplicatorCloned>
+  <FrontierRaids_DuplicatorAssault>The duplicators and their followers are attacking your colony!</FrontierRaids_DuplicatorAssault>
 </LanguageData>

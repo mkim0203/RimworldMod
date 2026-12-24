@@ -36,6 +36,12 @@ namespace FrontierRaids
                     return true; // 부르기 전에 쓰러지거나 죽음 → 호위대 없음
                 }
 
+                // 정신 이상(정신 분열창의 광폭화 등) 중에는 부르지 않고, 풀린 뒤 조건을 다시 확인합니다(2026-12-24 사용자 보고).
+                if (pawn.InMentalState)
+                {
+                    return false;
+                }
+
                 bool hurt = pawn.health.hediffSet.hediffs.Any(h => h is Hediff_Injury injury && !injury.IsPermanent()); // 오래된 흉터는 제외
                 if (hurt || Find.TickManager.TicksGame - createdTick >= CallAfterTicks)
                 {

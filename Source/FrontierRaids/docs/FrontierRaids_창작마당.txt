@@ -3,36 +3,40 @@ Frontier Raids
 
 [설명 - 스팀에 그대로 붙여넣기 (BBCode)]
 [h1]Frontier Raids[/h1]
-습격의 다양성을 위해 개발된 모드입니다. 새 습격 이벤트를 추가하며, 각 습격은 이야기꾼이 일반 이벤트처럼 골라 발생시킵니다.
-밸런스가 완전히 맞춰지지 않아 일부 습격은 어려울 수 있습니다.
+늘 비슷한 습격에 질리셨나요?
+Frontier Raids는 습격의 다양성을 위해 만든 모드입니다. 단순히 적이 몰려오는 것이 아니라, 상황을 보고 판단해야 하는 새로운 습격 이벤트가 이야기꾼을 통해 찾아옵니다.
+무슨 일이 벌어지는지, 어떻게 막을지는 직접 확인해 보세요.
 
-[h2]습격 목록[/h2]
+[b]밸런스가 완전히 맞춰지지 않아 일부 습격은 어려울 수 있습니다.[/b]
+
+[h2]추가되는 습격[/h2]
 [list]
-[*][b]특제 무기 습격[/b] (Odyssey) - 일부 습격자가 특제 무기를 들고 옵니다. 죽으면 장비가 녹아 없어집니다.
-[*][b]사격 전문가 습격[/b] (Ideology) - 사격 전문가가 사수 감독으로 주변 아군의 사격을 강화합니다.
-[*][b]근접 전문가 습격[/b] (Ideology) - 근접 전문가가 전투 시작과 함께 광폭화합니다.
-[*][b]모조먼지 습격[/b] (Anomaly) - 크립조이너가 주변 시체를 망자로 일으킵니다.
-[*][b]포탑 배낭 습격[/b] (Anomaly) - 공격받으면 근처에 포탑을 설치합니다.
-[*][b]정신 파동기 습격[/b] - 습격자가 정신 파동기를 쓰고, 식인동물 무리도 함께 옵니다.
-[*][b]생체변이 파동기 습격[/b] (Anomaly) - 주변 동물이 살덩이 괴물로 변합니다.
-[*][b]혼합 세력 습격[/b] - 여러 세력이 한 무리로 섞여 습격합니다.
-[*][b]2세력 교전 습격[/b] - 서로 적대인 두 세력이 동시에 와서 마주치면 싸웁니다.
-[*][b]부자연적 재생 습격[/b] (Anomaly) - 상처를 빠르게 회복하고 쉽게 쓰러지지 않습니다.
-[*][b]생귀오파지 분노[/b] (Biotech) - 생귀오파지 유전자를 지닌 임프가 습격합니다.
-[*][b]속에서 우러나오는 분사[/b] (Biotech) - 화염·산성 분사 유전자를 가진 습격자가 등장합니다.
-[*][b]메카니터 습격[/b] (Biotech) - 적대 메카니터가 메카노이드 분대를 이끌고 옵니다. 기지 가치 100,000 이상부터.
-[*][b]반란 귀족 습격[/b] (Royalty) - 귀족이 다치거나 시간이 지나면 셔틀로 호위대를 부릅니다.
-[*][b]포탑 디펜스 습격[/b] (Royalty) - 적이 맵 가장자리에 미니 포탑 방어선을 짓습니다.
-[*][b]금품 요구[/b] - 사절이 은을 요구합니다. 거절하면 2일 뒤 습격대가 옵니다.
-[*][b]추적 드론 습격[/b] (Odyssey) - 일부 습격자가 추적 드론 배낭을 메고 옵니다. 교전이 시작되면 드론을 풀고, 드론은 정착민을 쫓아가 폭발합니다.
-[*][b]군락 여왕 발견[/b] (Odyssey) - 곤충 군락과 붉은 여왕 군락이 생깁니다. 5일 안에 붉은 군락을 부수지 못하면 여왕이 태어나고 모든 곤충이 총공격합니다.
-[*][b]중력부양선 비상 착지[/b] (Odyssey) - 해적의 부양선이 맵 모서리에 비상 착지해 수리를 시작합니다. 1일 안에 막지 못하면 이륙하고, 수리가 끝나지 않으면 공격해 옵니다. 해적을 모두 쓰러뜨리면 화물을 얻습니다. 기지 가치 100,000 이상부터.
+[*]특제 무기 습격 [i](Odyssey)[/i]
+[*]사격 전문가 습격 [i](Ideology)[/i]
+[*]근접 전문가 습격 [i](Ideology)[/i]
+[*]모조먼지 습격 [i](Anomaly)[/i]
+[*]포탑 배낭 습격 [i](Anomaly)[/i]
+[*]정신 파동기 습격
+[*]생체변이 파동기 습격 [i](Anomaly)[/i]
+[*]혼합 세력 습격
+[*]2세력 교전 습격
+[*]부자연적 재생 습격 [i](Anomaly)[/i]
+[*]생귀오파지 분노 [i](Biotech)[/i]
+[*]속에서 우러나오는 분사 [i](Biotech)[/i]
+[*]메카니터 습격 [i](Biotech)[/i]
+[*]반란 귀족 습격 [i](Royalty)[/i]
+[*]포탑 디펜스 습격 [i](Royalty)[/i]
+[*]금품 요구
+[*]추적 드론 습격 [i](Odyssey)[/i]
+[*]군락 여왕 발견 [i](Odyssey)[/i]
+[*]중력부양선 비상 착지 [i](Odyssey)[/i]
+[*]복제술사 습격 [i](Anomaly)[/i]
 [/list]
-엔딩 이벤트(우주선 가동, 왕족 승천) 중에는 모드 습격이 함께 섞여 나옵니다.
+엔딩 이벤트 중에도 모드 습격이 섞여 나옵니다.
 
 [h2]설정[/h2]
 [list]
-[*]습격마다 켜기/끄기
+[*]습격마다 켜기/끄기 가능
 [*]필요한 DLC가 없는 습격은 자동으로 꺼집니다.
 [/list]
 
@@ -43,36 +47,42 @@ Frontier Raids
 [*]DLC는 선택입니다. 없는 DLC의 습격만 빠집니다.
 [/list]
 
+[i]번역 및 코드는 AI로 진행되었습니다.[/i]
+
 ==================================================
 [English description - paste below the Korean text (BBCode)]
 
 [h1]Frontier Raids (English)[/h1]
-This mod was made to add more variety to raids. It adds new raid events, and the storyteller picks them like any other event.
-The balance is not fully tuned, so some raids may be difficult.
+Tired of raids that all feel the same?
+Frontier Raids was made to add more variety to raids. Instead of enemies just charging in, the storyteller brings new raid events that make you read the situation and decide how to respond.
+What happens and how to stop it is up to you to find out.
 
-[h2]Raids[/h2]
+[b]The balance is not fully tuned, so some raids may be difficult.[/b]
+
+[h2]New raids[/h2]
 [list]
-[*][b]Unique weapon raid[/b] (Odyssey) - Some raiders carry unique weapons. Their gear melts away when they die.
-[*][b]Shooting specialist raid[/b] (Ideology) - Shooting specialists use Marksman command to boost nearby allies' shooting.
-[*][b]Melee specialist raid[/b] (Ideology) - Melee specialists go berserk as soon as the fight starts.
-[*][b]Deadlife dust raid[/b] (Anomaly) - Creepjoiners raise nearby corpses as shamblers.
-[*][b]Turret pack raid[/b] (Anomaly) - Raiders deploy turrets nearby when they are attacked.
-[*][b]Psychic animal pulser raid[/b] - A raider uses a psychic animal pulser, and a manhunter pack arrives too.
-[*][b]Biomutation pulser raid[/b] (Anomaly) - Nearby animals mutate into fleshbeasts.
-[*][b]Mixed faction raid[/b] - Raiders from several factions attack as one group.
-[*][b]Two-faction clash raid[/b] - Two factions hostile to each other raid at the same time and fight when they meet.
-[*][b]Unnatural regeneration raid[/b] (Anomaly) - Some raiders have rapid regeneration. They heal wounds quickly and are hard to down.
-[*][b]Sanguophage fury[/b] (Biotech) - Impids with sanguophage genes attack.
-[*][b]Spew from within[/b] (Biotech) - Raiders with fire spew or acid spew genes appear.
-[*][b]Mechanitor raid[/b] (Biotech) - Hostile mechanitors lead squads of mechanoids. Starts at colony wealth 100,000+.
-[*][b]Rebel noble raid[/b] (Royalty) - A noble calls an escort by shuttle when hurt or after some time.
-[*][b]Turret defense raid[/b] (Royalty) - Enemies build a mini-turret defense line at the map edge.
-[*][b]Silver extortion[/b] - An envoy demands silver. Refuse, and a raid arrives 2 days later.
-[*][b]Hunter drone raid[/b] (Odyssey) - Some raiders carry hunter drone packs. Once fighting starts, they release drones that chase colonists and explode.
-[*][b]Hive queen discovered[/b] (Odyssey) - Insect hives appear along with a red queen hive. Destroy the red hive within 5 days, or the queen is born and every insect on the map attacks.
-[*][b]Gravship emergency landing[/b] (Odyssey) - A pirate gravship crash-lands at the map corner and starts repairs. If the repairs finish within 1 day, it takes off; if not, the pirates attack. Defeat them all to claim the cargo. Starts at colony wealth 100,000+.
+[*]Unique weapon raid [i](Odyssey)[/i]
+[*]Shooting specialist raid [i](Ideology)[/i]
+[*]Melee specialist raid [i](Ideology)[/i]
+[*]Deadlife dust raid [i](Anomaly)[/i]
+[*]Turret pack raid [i](Anomaly)[/i]
+[*]Psychic animal pulser raid
+[*]Biomutation pulser raid [i](Anomaly)[/i]
+[*]Mixed faction raid
+[*]Two-faction clash raid
+[*]Unnatural regeneration raid [i](Anomaly)[/i]
+[*]Sanguophage fury [i](Biotech)[/i]
+[*]Spew from within [i](Biotech)[/i]
+[*]Mechanitor raid [i](Biotech)[/i]
+[*]Rebel noble raid [i](Royalty)[/i]
+[*]Turret defense raid [i](Royalty)[/i]
+[*]Silver extortion
+[*]Hunter drone raid [i](Odyssey)[/i]
+[*]Hive queen discovered [i](Odyssey)[/i]
+[*]Gravship emergency landing [i](Odyssey)[/i]
+[*]Duplicator raid [i](Anomaly)[/i]
 [/list]
-During ending events (ship launch, royal ascent), mod raids are mixed in.
+Mod raids also appear during ending events.
 
 [h2]Settings[/h2]
 [list]
@@ -87,4 +97,4 @@ During ending events (ship launch, royal ascent), mod raids are mixed in.
 [*]DLCs are optional. Only raids for missing DLCs are left out.
 [/list]
 
-[i]This English description was translated automatically by AI.[/i]
+[i]Translation and code were made with AI.[/i]

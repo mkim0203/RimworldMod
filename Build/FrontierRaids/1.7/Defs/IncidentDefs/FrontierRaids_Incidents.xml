@@ -277,4 +277,20 @@
     </modExtensions>
   </IncidentDef>
 
+  <!-- 습격 22 (2026-12-24): 복제술사. 엔딩 습격 후보에는 넣지 않음 -->
+  <IncidentDef ParentName="FrontierRaidBase">
+    <defName>FrontierRaid_Duplicator</defName>
+    <label>duplicator raid</label>
+    <description>Horax cultists arrive on foot with up to five duplicators and begin their rituals right where they enter. Each duplicator performs two three-hour rituals, and each ritual creates a hostile copy of your most valuable colonist, who picks up a weapon laid on the ground. When every ritual is done, or as soon as any duplicator is hit, they all attack.</description>
+    <workerClass>FrontierRaids.IncidentWorker_RaidDuplicator</workerClass>
+    <modExtensions>
+      <li Class="FrontierRaids.FrontierRaidExtension">
+        <raidNumber>22</raidNumber>
+        <requiredPackageIds>
+          <li>Ludeon.RimWorld.Anomaly</li>
+        </requiredPackageIds>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
 </Defs>

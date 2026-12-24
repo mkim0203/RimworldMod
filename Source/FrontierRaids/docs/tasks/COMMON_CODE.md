@@ -9,7 +9,7 @@
 | `FrontierRaidExtension.cs` | `FrontierRaidExtension` | IncidentDef 확장: `raidNumber`, `requiredPackageIds`, `letterExtraText` |
 | `FrontierRaidsSettings.cs` | `FrontierRaidsSettings` | `IsEnabled`/`SetEnabled`(습격별 켜기·끄기 저장) |
 | `FrontierRaidsMod.cs` | `FrontierRaidsStartup`, `FrontierRaidsMod` | Harmony `PatchAll`; 설정 창 `DoSettingsWindowContents`(설명·아이콘 설정은 고정, 습격 목록은 `Widgets.BeginScrollView` 스크롤, 2026-12-21), `DrawDlcIcons` |
-| `MapComponent_FrontierRaids.cs` | `MapComponent_FrontierRaids`, `FrontierRaidPawnTask` | `AddTask`, `MarkNoble`/`IsMarkedNoble`(습격 16 귀족 아이콘 대상, ID 저장), `MapComponentTick`(작업 실행, 30틱마다 전문가 오라), `MapComponentUpdate`(아이콘), `FinalizeInit`(불러오기 정리: 크립조이너, 부위 없는 손상) |
+| `MapComponent_FrontierRaids.cs` | `MapComponent_FrontierRaids`, `FrontierRaidPawnTask` | `AddTask`, `MarkNoble`/`IsMarkedNoble`(습격 16 귀족 아이콘 대상, ID 저장), `MarkDuplicator`/`IsMarkedDuplicator`(습격 22 복제술사 아이콘 대상, ID 저장), `MapComponentTick`(작업 실행, 30틱마다 전문가 오라), `MapComponentUpdate`(아이콘), `FinalizeInit`(불러오기 정리: 크립조이너, 부위 없는 손상) |
 | `DebugActions_FrontierRaids.cs` | `DebugActions_FrontierRaids` | 개발자 메뉴 "Execute frontier raid with points..." |
 | `IntermediateThreatPointsCalculator.cs` | `IntermediateThreatPointsCalculator` | 위협 포인트 계산 보조 |
 

@@ -52,4 +52,6 @@
   <FrontierRaid_HunterDrone.description>습격자 일부(5%, 최대 20명)가 추적 드론 배낭을 메고 등장합니다. 교전이 시작되면 드론을 하나씩 풀고, 드론은 정착민을 쫓아가 옆에서 폭발합니다.</FrontierRaid_HunterDrone.description>
   <FrontierRaid_Gravship.label>중력부양선 비상 착지</FrontierRaid_Gravship.label>
   <FrontierRaid_Gravship.description>해적이 탄 불법 상단 부양선이 맵 모서리에 비상 착지합니다. 3시간 뒤부터 추진기 3개를 수리합니다. 착지 1일 뒤 남아 있는 추진기가 모두 수리되어 있으면 화물을 싣고 이륙하며 있던 자리는 불탑니다. 하나라도 수리되지 않았거나 전부 부서졌으면 해적이 정착지를 공격합니다. 해적을 모두 쓰러뜨리면 화물(가치 최대 15,000)을 얻습니다. 기지 가치 10만 이상에서 발생합니다.</FrontierRaid_Gravship.description>
+  <FrontierRaid_Duplicator.label>복제술사 습격</FrontierRaid_Duplicator.label>
+  <FrontierRaid_Duplicator.description>호락스 광신도가 복제술사(최대 5명)와 함께 걸어 들어와 그 자리에서 바로 의식을 시작합니다. 복제술사는 각자 3시간짜리 복제 의식을 2회 치르고, 의식마다 가장 가치가 높은 정착민의 적대적인 복제체가 나와 바닥에 놓인 무기를 듭니다. 의식이 모두 끝나거나 복제술사가 한 명이라도 맞으면 모두 돌격합니다.</FrontierRaid_Duplicator.description>
 </LanguageData>

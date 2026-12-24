@@ -45,6 +45,23 @@ namespace FrontierRaids
                 return;
             }
 
+            // 2026-12-24 사용자 결정(습격 22): 복제술사 → 복제 오벨리스크의 '복제' 명령 아이콘(흰색). 다른 아이콘보다 먼저 표시.
+            if (ModsConfig.AnomalyActive && pawn.HostileTo(Faction.OfPlayer) && pawn.Map != null
+                && FrontierRaidUtility.RaidComp(pawn.Map).IsMarkedDuplicator(pawn))
+            {
+                if (!duplicatorIconResolved)
+                {
+                    duplicatorIcon = ContentFinder<Texture2D>.Get(DuplicatorIconPath, false);
+                    duplicatorIconResolved = true;
+                }
+
+                if (duplicatorIcon != null)
+                {
+                    Draw(pawn, duplicatorIcon, Color.white);
+                    return;
+                }
+            }
+
             // 2026-12-21 사용자 결정(습격 12): 급속 재생(RapidRegeneration)을 가진 적대 폰 → Anomaly '부자연적 치유' 능력 아이콘을 파란색으로.
             if (ModsConfig.AnomalyActive && pawn.HostileTo(Faction.OfPlayer) && TryDrawRegeneration(pawn))
             {
@@ -127,6 +144,10 @@ namespace FrontierRaids
         private static readonly Color NobleIconColor = new Color(1f, 0.82f, 0.3f); // 금색
         private static Texture2D nobleIcon;
         private static bool nobleIconResolved;
+
+        private const string DuplicatorIconPath = "UI/Commands/TriggerDuplicatorObelisk";
+        private static Texture2D duplicatorIcon;
+        private static bool duplicatorIconResolved;
 
         private const string RegenerationHediffDefName = "RapidRegeneration";
         private const string RegenerationIconPath = "UI/Abilities/UnnaturalHealing";

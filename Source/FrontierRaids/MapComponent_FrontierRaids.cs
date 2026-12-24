@@ -28,6 +28,19 @@ namespace FrontierRaids
 
         public bool IsMarkedNoble(Pawn pawn) => pawn != null && nobleIds.Contains(pawn.thingIDNumber);
 
+        // 습격 22: 복제술사(아이콘 표시 대상). 돌격 중에도 보이도록 의식 작업과 따로 ID로 저장합니다.
+        private List<int> duplicatorIds = new List<int>();
+
+        public void MarkDuplicator(Pawn pawn)
+        {
+            if (pawn != null && !duplicatorIds.Contains(pawn.thingIDNumber))
+            {
+                duplicatorIds.Add(pawn.thingIDNumber);
+            }
+        }
+
+        public bool IsMarkedDuplicator(Pawn pawn) => pawn != null && duplicatorIds.Contains(pawn.thingIDNumber);
+
         public void AddTask(FrontierRaidPawnTask task)
         {
             task.createdTick = Find.TickManager.TicksGame;
@@ -116,6 +129,11 @@ namespace FrontierRaids
                 return;
             }
 
+            for (int i = 0; i < tasks.Count; i++)
+            {
+                (tasks[i] as RaidPawnTask_DuplicationRitual)?.DrawGlow(); // 습격 22 의식의 붉은 빛
+            }
+
             IReadOnlyList<Pawn> pawns = map.mapPawns.AllPawnsSpawned;
             for (int i = 0; i < pawns.Count; i++)
             {
@@ -127,6 +145,7 @@ namespace FrontierRaids
         {
             Scribe_Collections.Look(ref tasks, "tasks", LookMode.Deep);
             Scribe_Collections.Look(ref nobleIds, "nobleIds", LookMode.Value);
+            Scribe_Collections.Look(ref duplicatorIds, "duplicatorIds", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (tasks == null)
@@ -137,6 +156,11 @@ namespace FrontierRaids
                 if (nobleIds == null)
                 {
                     nobleIds = new List<int>();
+                }
+
+                if (duplicatorIds == null)
+                {
+                    duplicatorIds = new List<int>();
                 }
 
                 tasks.RemoveAll(t => t == null);

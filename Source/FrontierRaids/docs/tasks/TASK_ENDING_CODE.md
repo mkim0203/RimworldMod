@@ -3,7 +3,7 @@
 - `EndingRaid/GameComponent_EndingRaid.cs`
   - `GameComponent_EndingRaid`: 일정 목록(`EndingRaidSchedule`: 맵, 경고 틱, 습격 틱)과 이미 등록한 키를 저장. 250틱마다 확인.
   - `Notify_EndingStarted(key, map)`: 1일 뒤 경고, 7일 뒤 습격 등록.
-  - `FireEndingRaids(map)`: 후보(습격 1, 2, 3, 4, 5, 12, 13, 14, 15 중 켜진 것)에서 3개를 골라 같은 세력으로 `FireInWaves`. 후보가 3개 미만이면 습격 9를 3회.
+  - `FireEndingRaids(map)`: 후보(습격 1, 2, 3, 4, 5, 12, 13, 14, 15, 19 중 켜진 것)에서 3개를 골라 같은 세력으로 `FireInWaves`. 후보가 3개 미만이면 습격 9를 3회.
   - `FireInWaves(defs, map, faction)` (2026-12-21): 편지 후 첫 습격 즉시, 나머지는 `WaveIntervalTicks`(6시간) 간격으로 `EndingRaidWave`(def, 맵, 세력, 발생 틱; 저장 키 `endingRaidWaves`)에 예약. `GameComponentTick`이 때가 되면 `FireWithFallback`(세력이 없거나 적대가 아니면 세력 없이, 실패하면 세력 없이 재시도).
   - `FindCommonFaction`: `RandomHostileHumanlikeFaction`으로 고르고 세 습격의 `FactionCanBeGroupSource`를 모두 통과하는 세력(최대 10번 시도).
   - 진입 (2026-12-21): `Fire`가 `parms.raidArrivalMode = EdgeWalkIn`, `TryFindEntryCell`(맵 타일→`entryFrom` 방향 `GetRotFromTo`, `CellFinder.TryFindRandomEdgeCellWith`)로 `spawnCenter`. `entryFrom`은 `SpawnMarkers`가 정한 표시 출발 타일로, `EndingRaidSchedule`·`EndingRaidWave`에 저장(키 `entryFrom`). `IncidentWorker_RaidMixedFactions.FireVanillaRaid`도 진입 방식·위치를 넘김.
