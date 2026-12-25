@@ -62,15 +62,23 @@ namespace FrontierRaids
         }
 
         // 가장자리 걸어 들어오기만 허용.
+        // 2026-12-25 사용자 요청: 궤도·소행성(진공 맵)에서도 발생. 게임은 궤도에서 가장자리 수송 포드(EdgeDrop)만 허용하므로
+        //   진공 맵에서는 EdgeDrop으로 들어옴(중앙 드랍은 여전히 없음). 메카니터의 진공복은 게임이 맵 타일을 보고 자동으로 입힘.
         public override bool TryResolveRaidArriveMode(IncidentParms parms)
         {
-            parms.raidArrivalMode = PawnsArrivalModeDefOf.EdgeWalkIn;
+            parms.raidArrivalMode = ArriveModeFor(parms);
             return true;
         }
 
         public override void ResolveRaidArriveMode(IncidentParms parms)
         {
-            parms.raidArrivalMode = PawnsArrivalModeDefOf.EdgeWalkIn;
+            parms.raidArrivalMode = ArriveModeFor(parms);
+        }
+
+        private static PawnsArrivalModeDef ArriveModeFor(IncidentParms parms)
+        {
+            Map map = parms.target as Map;
+            return map != null && map.Biome.inVacuum ? PawnsArrivalModeDefOf.EdgeDrop : PawnsArrivalModeDefOf.EdgeWalkIn;
         }
 
         // GeneratePawns 패치에서 호출. 이 습격 세력의 전투 편성일 때만 메카니터 분대 + 남은 포인트의 일반 폰으로 바꿉니다.

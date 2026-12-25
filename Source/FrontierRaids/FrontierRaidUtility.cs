@@ -39,11 +39,15 @@ namespace FrontierRaids
         // 플레이어와 적대인 인간형 세력 중 랜덤 1개(가중치 없이 균등). 습격 가능(FactionCanBeGroupSource)하고,
         // 조건에 맞는 전투(Combat) 편성이 있으며, 현재 포인트로 최소 편성을 채울 수 있는 세력만. 없으면 null.
         // 최소 포인트는 parms 없이 구합니다(낮은 포인트에서 float.MaxValue가 나오는 문제, 9번 수정 참고).
+        // 2026-12-25 오류 수정: 습격 금지 세력(예: Anomaly 호락스 교단)과 이 모드의 숨은 전용 세력은 제외합니다.
+        //   게임 숨은 세력 중 습격하는 세력(예: Odyssey 약탈자, 궤도 습격 담당)은 남깁니다.
         public static Faction RandomHostileHumanlikeFaction(IncidentWorker_PawnsArrive worker, IncidentParms parms,
             System.Func<PawnGroupMaker, bool> groupFilter = null, FactionDef exclude = null)
         {
             return Find.FactionManager.AllFactions
-                .Where(f => f.def != exclude && f.def.humanlikeFaction && f.HostileTo(Faction.OfPlayer)
+                .Where(f => f.def != exclude && f.def.humanlikeFaction && !f.def.raidsForbidden
+                    && !(f.Hidden && f.def.defName.StartsWith("FrontierRaids_"))
+                    && f.HostileTo(Faction.OfPlayer)
                     && worker.FactionCanBeGroupSource(f, parms, false)
                     && f.def.pawnGroupMakers != null
                     && f.def.pawnGroupMakers.Any(m => m.kindDef == PawnGroupKindDefOf.Combat && (groupFilter == null || groupFilter(m)))

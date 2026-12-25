@@ -1,4 +1,4 @@
-﻿# 습격 15 코드 위치: 메카니터 습격
+# 습격 15 코드 위치: 메카니터 습격
 
 > 경로는 `Source/FrontierRaids/` 기준. 줄 번호는 바뀌므로 메서드 이름으로 검색하세요. 파일을 추가·이동하면 이 문서를 같이 고칩니다.
 > 공통 코드(부모 클래스, 염색, 설정, 작업 목록)는 [COMMON_CODE.md](COMMON_CODE.md).
@@ -23,3 +23,4 @@ Def: `Build/FrontierRaids/1.7/Defs/IncidentDefs/FrontierRaids_Incidents.xml` (`F
 | `SpecialistIconDrawer.cs` | `SpecialistIconDrawer` | `TryDraw`의 메크링크 아이콘 |
 | `RaidPawnTask_MechUncontrolledEffect.cs` | `RaidPawnTask_MechUncontrolledEffect` | 폭주한 메카에 `MechUncontrolled` 효과(폭주가 끝나면 종료) |
 | `MapComponent_FrontierRaids.cs` | `FrontierRaidPawnTask` | `RunAfterDeath`(죽은 뒤에도 작업 실행) |
+- (2026-12-25) `IncidentWorker_RaidMechanitor.ArriveModeFor`: 진공 맵(`map.Biome.inVacuum`)이면 EdgeDrop, 아니면 EdgeWalkIn.

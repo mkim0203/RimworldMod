@@ -21,3 +21,4 @@
 - 복제: `AnomalyUtility.TryDuplicatePawn(원본, 칸, 맵, out 복제체, 세력, 크립조이너 허용, 무작위 결과, 나쁜 결과)`. 복제·세력 변경·소환까지 함. 뒤의 두 값을 false로 주어 복제 부작용(병)을 막음. 장비는 복사하지 않음.
 - 광신도 의식 연출: `PsychicRitualToil_InvokeHorax`의 `TickVfx`, `TickSound`, `UpdateProgressBar`. 의식 하나에 로드 하나가 필요한 구조라 술사별 동시 의식에는 못 쓰고, 같은 효과·소리를 직접 재생. 촛불 원만 자리가 겹치지 않게 반지름 2.5칸으로 정함.
 - `DutyDefOf.Invoke`(`JobGiver_StandAndStare`)는 폰이 `focusSecond` 칸에 정확히 있어야 작동하므로 도착 전에는 `Goto`.
+- (2026-12-25) `IncidentWorker_RaidDuplicator.InVacuum`: 진공 맵이면 `CanFireNowSub`·`TryExecuteWorker` 거부, `ManualFailReason`으로 이유 표시.

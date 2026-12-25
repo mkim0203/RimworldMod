@@ -24,7 +24,18 @@ namespace FrontierRaids
 
         protected override bool CanFireNowSub(IncidentParms parms)
         {
-            return base.CanFireNowSub(parms) && Faction.OfHoraxCult != null;
+            return base.CanFireNowSub(parms) && Faction.OfHoraxCult != null && !InVacuum(parms.target as Map);
+        }
+
+        // 2026-12-25 사용자 결정: 궤도·소행성(진공 맵)에서는 발생하지 않음(복제체가 진공복 없이 나와 호흡 문제가 생김).
+        private static bool InVacuum(Map map)
+        {
+            return map != null && map.Biome.inVacuum;
+        }
+
+        public override string ManualFailReason(Map map)
+        {
+            return InVacuum(map) ? "FrontierRaids_DuplicatorFailVacuum".Translate().ToString() : null;
         }
 
         protected override bool TryResolveRaidFaction(IncidentParms parms)
@@ -51,6 +62,11 @@ namespace FrontierRaids
 
         protected override bool TryExecuteWorker(IncidentParms parms)
         {
+            if (InVacuum(parms.target as Map))
+            {
+                return false; // 수동 발생도 막음
+            }
+
             arrived.Clear();
             try
             {

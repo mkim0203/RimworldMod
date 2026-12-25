@@ -1,4 +1,4 @@
-﻿# 공통 코드 위치
+# 공통 코드 위치
 
 > 경로는 `Source/FrontierRaids/` 기준. 줄 번호는 바뀌므로 메서드 이름으로 검색하세요. 파일을 추가·이동하면 이 문서를 같이 고칩니다.
 
@@ -70,7 +70,7 @@ Def: `Build/FrontierRaids/1.7/Defs/IncidentDefs/FrontierRaids_Incidents.xml` (�
 
 ## 적대 세력 랜덤 선택 (2026-12-21)
 
-- `FrontierRaidUtility.RandomHostileHumanlikeFaction(worker, parms, groupFilter, exclude)`: 플레이어 적대 인간형 세력 중 균등 랜덤(습격 가능, Combat 편성 조건, 최소 편성 포인트 충족). 습격 2, 3, 12에서 사용.
+- `FrontierRaidUtility.RandomHostileHumanlikeFaction(worker, parms, groupFilter, exclude)`: 플레이어 적대 인간형 세력 중 균등 랜덤(습격 금지 세력·모드 숨은 세력 제외, 습격 가능, Combat 편성 조건, 최소 편성 포인트 충족). 습격 2, 3, 12에서 사용.
 
 ## 추가 (2026-12-21, 습격 15)
 
