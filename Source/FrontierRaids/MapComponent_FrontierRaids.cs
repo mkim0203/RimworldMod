@@ -122,9 +122,12 @@ namespace FrontierRaids
         }
 
         // 습격 2, 3: 전문가 몸 중앙에 이념 역할 아이콘을 그립니다(2026-12-20 사용자 결정, 기본 게임 UI처럼 이념 색).
+        // 아이콘이 있는 습격의 DLC(Ideology 2·3, Anomaly 4·12·22, Biotech 15, Royalty 16)가 하나도 없을 때만 건너뜁니다.
+        // 습격별 DLC 확인은 SpecialistIconDrawer.TryDraw가 합니다.
         public override void MapComponentUpdate()
         {
-            if (Find.CurrentMap != map || (!ModsConfig.IdeologyActive && !ModsConfig.AnomalyActive))
+            if (Find.CurrentMap != map || (!ModsConfig.IdeologyActive && !ModsConfig.AnomalyActive
+                && !ModsConfig.BiotechActive && !ModsConfig.RoyaltyActive))
             {
                 return;
             }

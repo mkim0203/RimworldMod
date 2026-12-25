@@ -11,6 +11,10 @@
     <pointsScaleable>true</pointsScaleable>
     <tale>Raid</tale>
   </IncidentDef>
+
+  <!-- 엔딩 포함 여부는 습격마다 아래 두 값으로 정합니다.
+       endingDay7Candidate: 엔딩 7일차 대규모 습격(3개 연속)의 후보인지
+       allowDuringEnding: 엔딩 진행 중 일반 습격 대신 나올 수 있는지 -->
   <IncidentDef ParentName="FrontierRaidBase">
     <defName>FrontierRaid_UniqueWeapon</defName>
     <label>unique weapon raid</label>
@@ -19,6 +23,8 @@
     <modExtensions>
       <li Class="FrontierRaids.FrontierRaidExtension">
         <raidNumber>1</raidNumber>
+        <endingDay7Candidate>true</endingDay7Candidate>
+        <allowDuringEnding>true</allowDuringEnding>
         <requiredPackageIds>
           <li>Ludeon.RimWorld.Odyssey</li>
         </requiredPackageIds>
@@ -33,6 +39,8 @@
     <modExtensions>
       <li Class="FrontierRaids.FrontierRaidExtension">
         <raidNumber>2</raidNumber>
+        <endingDay7Candidate>true</endingDay7Candidate>
+        <allowDuringEnding>true</allowDuringEnding>
         <requiredPackageIds>
           <li>Ludeon.RimWorld.Ideology</li>
         </requiredPackageIds>
@@ -47,6 +55,8 @@
     <modExtensions>
       <li Class="FrontierRaids.FrontierRaidExtension">
         <raidNumber>3</raidNumber>
+        <endingDay7Candidate>true</endingDay7Candidate>
+        <allowDuringEnding>true</allowDuringEnding>
         <requiredPackageIds>
           <li>Ludeon.RimWorld.Ideology</li>
         </requiredPackageIds>
@@ -61,6 +71,8 @@
     <modExtensions>
       <li Class="FrontierRaids.FrontierRaidExtension">
         <raidNumber>4</raidNumber>
+        <endingDay7Candidate>true</endingDay7Candidate>
+        <allowDuringEnding>true</allowDuringEnding>
         <requiredPackageIds>
           <li>Ludeon.RimWorld.Anomaly</li>
         </requiredPackageIds>
@@ -75,6 +87,8 @@
     <modExtensions>
       <li Class="FrontierRaids.FrontierRaidExtension">
         <raidNumber>5</raidNumber>
+        <endingDay7Candidate>true</endingDay7Candidate>
+        <allowDuringEnding>true</allowDuringEnding>
         <requiredPackageIds>
           <li>Ludeon.RimWorld.Anomaly</li>
         </requiredPackageIds>
@@ -89,6 +103,8 @@
     <modExtensions>
       <li Class="FrontierRaids.FrontierRaidExtension">
         <raidNumber>7</raidNumber>
+        <endingDay7Candidate>false</endingDay7Candidate>
+        <allowDuringEnding>true</allowDuringEnding>
       </li>
     </modExtensions>
   </IncidentDef>
@@ -100,6 +116,8 @@
     <modExtensions>
       <li Class="FrontierRaids.FrontierRaidExtension">
         <raidNumber>8</raidNumber>
+        <endingDay7Candidate>false</endingDay7Candidate>
+        <allowDuringEnding>true</allowDuringEnding>
         <requiredPackageIds>
           <li>Ludeon.RimWorld.Anomaly</li>
         </requiredPackageIds>
@@ -114,6 +132,8 @@
     <modExtensions>
       <li Class="FrontierRaids.FrontierRaidExtension">
         <raidNumber>9</raidNumber>
+        <endingDay7Candidate>false</endingDay7Candidate>
+        <allowDuringEnding>true</allowDuringEnding>
       </li>
     </modExtensions>
   </IncidentDef>
@@ -125,6 +145,8 @@
     <modExtensions>
       <li Class="FrontierRaids.FrontierRaidExtension">
         <raidNumber>10</raidNumber>
+        <endingDay7Candidate>false</endingDay7Candidate>
+        <allowDuringEnding>true</allowDuringEnding>
       </li>
     </modExtensions>
   </IncidentDef>
@@ -136,6 +158,8 @@
     <modExtensions>
       <li Class="FrontierRaids.FrontierRaidExtension">
         <raidNumber>12</raidNumber>
+        <endingDay7Candidate>true</endingDay7Candidate>
+        <allowDuringEnding>true</allowDuringEnding>
         <requiredPackageIds>
           <li>Ludeon.RimWorld.Anomaly</li>
         </requiredPackageIds>
@@ -150,6 +174,8 @@
     <modExtensions>
       <li Class="FrontierRaids.FrontierRaidExtension">
         <raidNumber>13</raidNumber>
+        <endingDay7Candidate>true</endingDay7Candidate>
+        <allowDuringEnding>true</allowDuringEnding>
         <requiredPackageIds>
           <li>Ludeon.RimWorld.Biotech</li>
         </requiredPackageIds>
@@ -164,6 +190,8 @@
     <modExtensions>
       <li Class="FrontierRaids.FrontierRaidExtension">
         <raidNumber>14</raidNumber>
+        <endingDay7Candidate>true</endingDay7Candidate>
+        <allowDuringEnding>true</allowDuringEnding>
         <requiredPackageIds>
           <li>Ludeon.RimWorld.Biotech</li>
         </requiredPackageIds>
@@ -178,6 +206,8 @@
     <modExtensions>
       <li Class="FrontierRaids.FrontierRaidExtension">
         <raidNumber>15</raidNumber>
+        <endingDay7Candidate>true</endingDay7Candidate>
+        <allowDuringEnding>true</allowDuringEnding>
         <requiredPackageIds>
           <li>Ludeon.RimWorld.Biotech</li>
         </requiredPackageIds>
@@ -194,6 +224,8 @@
     <modExtensions>
       <li Class="FrontierRaids.FrontierRaidExtension">
         <raidNumber>16</raidNumber>
+        <endingDay7Candidate>false</endingDay7Candidate>
+        <allowDuringEnding>true</allowDuringEnding>
         <requiredPackageIds>
           <li>Ludeon.RimWorld.Royalty</li>
         </requiredPackageIds>
@@ -209,6 +241,8 @@
     <modExtensions>
       <li Class="FrontierRaids.FrontierRaidExtension">
         <raidNumber>17</raidNumber>
+        <endingDay7Candidate>false</endingDay7Candidate>
+        <allowDuringEnding>true</allowDuringEnding>
         <requiredPackageIds>
           <li>Ludeon.RimWorld.Royalty</li>
         </requiredPackageIds>
@@ -216,7 +250,7 @@
     </modExtensions>
   </IncidentDef>
 
-  <!-- 습격 18 (2026-12-21): 은 요구. 엔딩 습격 후보에는 넣지 않음(사용자 결정) -->
+  <!-- 습격 18 (2026-12-21): 은 요구 -->
   <IncidentDef ParentName="FrontierRaidBase">
     <defName>FrontierRaid_Extortion</defName>
     <label>silver extortion</label>
@@ -225,11 +259,13 @@
     <modExtensions>
       <li Class="FrontierRaids.FrontierRaidExtension">
         <raidNumber>18</raidNumber>
+        <endingDay7Candidate>false</endingDay7Candidate>
+        <allowDuringEnding>false</allowDuringEnding>
       </li>
     </modExtensions>
   </IncidentDef>
 
-  <!-- 습격 20 (2026-12-23): 군락 여왕 발견. 엔딩 습격 후보에는 넣지 않음 -->
+  <!-- 습격 20 (2026-12-23): 군락 여왕 발견 -->
   <IncidentDef ParentName="FrontierRaidBase">
     <defName>FrontierRaid_HiveQueen</defName>
     <label>hive queen discovered</label>
@@ -238,6 +274,8 @@
     <modExtensions>
       <li Class="FrontierRaids.FrontierRaidExtension">
         <raidNumber>20</raidNumber>
+        <endingDay7Candidate>false</endingDay7Candidate>
+        <allowDuringEnding>false</allowDuringEnding>
         <requiredPackageIds>
           <li>Ludeon.RimWorld.Odyssey</li>
         </requiredPackageIds>
@@ -253,6 +291,8 @@
     <modExtensions>
       <li Class="FrontierRaids.FrontierRaidExtension">
         <raidNumber>19</raidNumber>
+        <endingDay7Candidate>true</endingDay7Candidate>
+        <allowDuringEnding>true</allowDuringEnding>
         <requiredPackageIds>
           <li>Ludeon.RimWorld.Odyssey</li>
         </requiredPackageIds>
@@ -260,7 +300,7 @@
     </modExtensions>
   </IncidentDef>
 
-  <!-- 습격 21 (2026-12-23): 중력부양선 비상 착지. 기지 가치 10만 이상. 엔딩 습격 후보에는 넣지 않음 -->
+  <!-- 습격 21 (2026-12-23): 중력부양선 비상 착지. 기지 가치 10만 이상 -->
   <IncidentDef ParentName="FrontierRaidBase">
     <defName>FrontierRaid_Gravship</defName>
     <label>gravship emergency landing</label>
@@ -269,6 +309,8 @@
     <modExtensions>
       <li Class="FrontierRaids.FrontierRaidExtension">
         <raidNumber>21</raidNumber>
+        <endingDay7Candidate>false</endingDay7Candidate>
+        <allowDuringEnding>false</allowDuringEnding>
         <requiredPackageIds>
           <li>Ludeon.RimWorld.Odyssey</li>
         </requiredPackageIds>
@@ -277,7 +319,7 @@
     </modExtensions>
   </IncidentDef>
 
-  <!-- 습격 22 (2026-12-24): 복제술사. 엔딩 습격 후보에는 넣지 않음 -->
+  <!-- 습격 22 (2026-12-24): 복제술사 -->
   <IncidentDef ParentName="FrontierRaidBase">
     <defName>FrontierRaid_Duplicator</defName>
     <label>duplicator raid</label>
@@ -286,6 +328,8 @@
     <modExtensions>
       <li Class="FrontierRaids.FrontierRaidExtension">
         <raidNumber>22</raidNumber>
+        <endingDay7Candidate>false</endingDay7Candidate>
+        <allowDuringEnding>true</allowDuringEnding>
         <requiredPackageIds>
           <li>Ludeon.RimWorld.Anomaly</li>
         </requiredPackageIds>

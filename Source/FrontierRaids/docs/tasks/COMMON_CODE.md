@@ -5,47 +5,32 @@
 | 파일 | 클래스 | 주요 메서드 / 역할 |
 |---|---|---|
 | `IncidentWorker_FrontierRaid.cs` | `IncidentWorker_FrontierRaid` (모든 습격의 부모, `IncidentWorker_RaidEnemy` 상속) | `CanFireNowSub`(DLC·설정 확인), `BaseChanceThisGame`(켜진 습격 수로 나눔), `PostProcessSpawnedPawns` → `ApplyRaidEffect`(습격별 구현), `GetLetterLabel`/`GetLetterText`(편지에 `letterExtraText` 추가) |
-| `FrontierRaidUtility.cs` | `FrontierRaidUtility` | `AllRaidDefs`, `RequiredModsActive`, `FireNow`/`Execute`(즉시 발생·개발자 메뉴), `DyeApparelFavoriteColor`/`DyeApparelAndHair`(옷·머리 염색), `CountByFraction`(비율·최소 1·최대), `RaidComp` |
-| `FrontierRaidExtension.cs` | `FrontierRaidExtension` | IncidentDef 확장: `raidNumber`, `requiredPackageIds`, `letterExtraText` |
-| `FrontierRaidsSettings.cs` | `FrontierRaidsSettings` | `IsEnabled`/`SetEnabled`(습격별 켜기·끄기 저장) |
-| `FrontierRaidsMod.cs` | `FrontierRaidsStartup`, `FrontierRaidsMod` | Harmony `PatchAll`; 설정 창 `DoSettingsWindowContents`(설명·아이콘 설정은 고정, 습격 목록은 `Widgets.BeginScrollView` 스크롤, 2026-12-21), `DrawDlcIcons` |
-| `MapComponent_FrontierRaids.cs` | `MapComponent_FrontierRaids`, `FrontierRaidPawnTask` | `AddTask`, `MarkNoble`/`IsMarkedNoble`(습격 16 귀족 아이콘 대상, ID 저장), `MarkDuplicator`/`IsMarkedDuplicator`(습격 22 복제술사 아이콘 대상, ID 저장), `MapComponentTick`(작업 실행, 30틱마다 전문가 오라), `MapComponentUpdate`(아이콘), `FinalizeInit`(불러오기 정리: 크립조이너, 부위 없는 손상) |
-| `DebugActions_FrontierRaids.cs` | `DebugActions_FrontierRaids` | 개발자 메뉴 "Execute frontier raid with points..." |
-| `IntermediateThreatPointsCalculator.cs` | `IntermediateThreatPointsCalculator` | 위협 포인트 계산 보조 |
+| `FrontierRaidUtility.cs` | `FrontierRaidUtility` | `AllRaidDefs`, `RequiredModsActive`, `FireNow`(설정 창 수동 발생)/`Execute`(`StorytellerUtility.DefaultParmsNow` + `forced=true`, 개발자 메뉴는 포인트 지정), `DyeApparelFavoriteColor`/`DyeApparelAndHair`(옷·머리 염색), `CountByFraction`(비율·최소 1·최대), `RaidComp` |
+| `FrontierRaidExtension.cs` | `FrontierRaidExtension` (`DefModExtension`) | IncidentDef 확장: `raidNumber`, `requiredPackageIds`(예: `Ludeon.RimWorld.Anomaly`), `letterExtraText`, `minColonyWealth`, `endingDay7Candidate`(엔딩 7일차 후보, 기본 false), `allowDuringEnding`(엔딩 중 일반 습격 교체 가능, 기본 true). 엔딩 두 값은 습격마다 XML에 적음. 이 확장이 붙은 IncidentDef가 설정 창 목록이 됨 |
+| `FrontierRaidsSettings.cs` | `FrontierRaidsSettings` | `IsEnabled`/`SetEnabled`, `raidEnabled`(defName → bool, 사용자가 바꾼 값만 저장). DLC 없으면 항상 off |
+| `FrontierRaidsMod.cs` | `FrontierRaidsStartup`, `FrontierRaidsMod` | `[StaticConstructorOnStartup]`에서 Harmony(`mhkim.frontierraids`) `PatchAll`; `Settings` static 필드; 설정 창 `DoSettingsWindowContents`(설명·아이콘 설정은 고정, 습격 목록은 `Widgets.BeginScrollView` 스크롤: 체크박스 + DLC 아이콘 + "지금 발생" 버튼), `DrawDlcIcons` |
+| `MapComponent_FrontierRaids.cs` | `MapComponent_FrontierRaids`, `FrontierRaidPawnTask`(IExposable, 폰 참조 저장) | `AddTask`(드롭 포드처럼 폰이 늦게 나타나는 경우에도 씀), `MarkNoble`/`IsMarkedNoble`(습격 16 귀족 아이콘 대상, ID 저장), `MarkDuplicator`/`IsMarkedDuplicator`(습격 22 복제술사 아이콘 대상, ID 저장), `MapComponentTick`(매 틱 작업 실행, 30틱마다 전문가 오라), `MapComponentUpdate`(아이콘. 아이콘이 있는 습격의 DLC Ideology·Anomaly·Biotech·Royalty 중 하나라도 있으면 그림. 다른 DLC 습격에 아이콘을 넣으면 여기도 추가), `FinalizeInit`(불러오기 정리: 장단점이 빈 크립조이너, 부위 없는 손상) |
+| `DebugActions_FrontierRaids.cs` | `DebugActions_FrontierRaids` | 개발자 메뉴 "Frontier Raids" 묶음. "Execute frontier raid with points..."(꺼 둔 습격도 가능), 엔딩 습격 테스트 메뉴(TASK_ENDING_CODE.md) |
+| `SpecialistIconDrawer.cs` | `SpecialistIconDrawer` | `TryDraw`: 습격 2, 3, 4, 12, 15, 16, 22 대상 폰의 아이콘. 위치·배경·외곽선은 모드 설정을 따름(기본 머리 위, 아래 "아이콘 표시 설정"). Material 때문에 csproj가 `Waylith.dll`도 참조 |
+| `SpecialistAuraUtility.cs` | `SpecialistAuraUtility` | 습격 2 사수 감독의 주변 버프를 플레이어가 아닌 모든 세력에도 적용(원래 게임은 정착민만) |
+| `CreepjoinerRaiderUtility.cs` | `CreepjoinerRaiderUtility` | 습격 4 크립조이너 습격자의 장단점 채우기·비활성화 |
+| `IntermediateThreatPointsCalculator.cs` | `IntermediateThreatPointsCalculator` | `Calculate(IIncidentTarget)`: 중간 위협 포인트 = 부 + 폰 포인트. 1.7 `StorytellerUtility.DefaultThreatPointsNow` 앞부분 복제(랜덤·적응도·난이도·일수 계수 제외), private 커브 5개를 리플렉션으로 읽음, 포켓맵이면 원래 맵으로 계산. **어디에서도 호출하지 않음** |
 
 ## 여러 습격이 함께 쓰는 패치 (`Patches/`)
 
 | 파일 | 쓰는 습격 | 역할 |
 |---|---|---|
-| `Patch_PawnGroupMakerUtility_GeneratePawns.cs` | 4, 7, 8, 9, 13 | `limitToSingleHumanlike`(7·8 한 명), `mixedSources`/`GenerateMixed`/`SetFactionQuiet`(9 혼합), `SetSwap`/`ClearSwap`/`SwapPawns`(4·13 바꿔치기) |
-| `Patch_PawnGroupMakerUtility_TryGetRandomPawnGroupMaker.cs` | 1, 2, 3 | `requiredGroup`이 켜진 동안 맞지 않는 편성 재선택. `HasRangedKind`/`HasMeleeKind` |
-| `Patch_Pawn_HealthTracker_AddHediff.cs` | 12 (전체에 적용) | 부위 null인 '부위 없음' 추가 차단, `RemoveBrokenMissingParts` |
-| `Patch_GameDataSaveLoader_SaveGame.cs` | 전체 | 저장 직전 버려진 폰을 가리키는 관계·기억 정리 |
-| `Patch_VisibleRaidPoints_Compat.cs` | 전체 | Visible Raid Points 호환(그 모드가 있을 때만) |
+| `Patch_PawnGroupMakerUtility_GeneratePawns.cs` | 4, 7, 8, 9, 13, 15, 17 | Postfix. `limitToSingleHumanlike`(7·8 인간형 한 명), `mixedSources`/`GenerateMixed`/`SetFactionQuiet`(9: 참여 세력별로 폰을 만들어 숨은 혼합 세력으로 옮김), `SetSwap(비율, 최대, 생성 함수)`/`ClearSwap`/`SwapPawns`(4 크립조이너·13 임프 겸 생귀오파지 바꿔치기, 실패 시 원래 폰 유지), `replaceGenerator`(15 전체 교체), `ChooseOptions`/`GenerateFromOption`(7·8·17 빠른 생성) |
+| `Patch_PawnGroupMakerUtility_TryGetRandomPawnGroupMaker.cs` | 1, 2, 3 | Postfix. `requiredGroup`이 켜진 동안 맞지 않는 편성이 뽑히면 맞는 편성 중 commonality 가중치로 재선택. `HasRangedKind`(1·2 원거리), `HasMeleeKind`(3 근접·맨손) |
+| `Patch_Pawn_HealthTracker_AddHediff.cs` | 12 (전체에 적용) | Prefix. 부위가 null인 `Hediff_MissingPart` 추가 차단(급속 재생 폰이 쓰러질 때 매 틱 NRE 방지). 저장된 게임은 `RemoveBrokenMissingParts`로 정리 |
+| `Patch_GameDataSaveLoader_SaveGame.cs` | 전체 | Prefix. 저장(수동·자동) 직전 버려진 폰과 어디에도 속하지 않은 폰을 가리키는 관계(`DirectPawnRelation`)·기억(`Thought_Memory`)을 지우고 로그를 남김("otherPawn … not deep-saved" 경고 방지) |
+| `Patch_VisibleRaidPoints_Compat.cs` | 전체 | Postfix, Visible Raid Points가 있을 때만. 그 모드의 `IncidentWorkerTypeEnabled(Type)`이 정확한 타입만 비교해서, 이 모드 습격도 "적대 습격(RaidEnemy)" 설정을 따르게 함. 다른 포인트 표시 모드는 판정 방식이 달라 호환하지 않음 |
 
-Def: `Build/FrontierRaids/1.7/Defs/IncidentDefs/FrontierRaids_Incidents.xml` (습격), `Build/FrontierRaids/1.7/Defs/FactionDefs/FrontierRaids_Factions.xml` (2·3 전문가 세력, 9 혼합 세력).
+Def: `Build/FrontierRaids/1.7/Defs/IncidentDefs/FrontierRaids_Incidents.xml` (습격), `Build/FrontierRaids/1.7/Defs/FactionDefs/FrontierRaids_Factions.xml` (숨은 세력: 습격 9 `FrontierRaids_MixedHorde`, 습격 2·3 `FrontierRaids_SpecialistBand` — 해적 상속, 전용 이념, 맞는 기존 세력이 없을 때만 대신 씀, 습격마다 이름 변경; 그 밖의 숨은 세력은 각 RAID_CODE 참고).
 
-## 메모 (2026-12-20 CONTEXT.md에서 옮김)
+## 메모
 
-### 클래스 메모
-- **`FrontierRaidsStartup`** (`[StaticConstructorOnStartup]`): `new Harmony("mhkim.frontierraids").PatchAll(...)`. 패치는 `Patches/` 폴더.
-- **`Patch_PawnGroupMakerUtility_GeneratePawns`**: Postfix. `limitToSingleHumanlike` 플래그가 켜진 동안만 결과를 인간형 1명으로 줄임(습격 7, 8). `mixedSources`가 있고 대상 세력이 숨은 혼합 세력이면 참여 세력별로 폰을 만들어 혼합 세력으로 옮긴 목록으로 바꿈(습격 9). `SetSwap(비율, 최대, 생성 함수)`가 켜져 있으면 인간형 습격자 일부를 생성 함수가 만든 폰으로 바꿔치기(습격 4 크립조이너, 습격 13 임프 겸 생귀오파지; 실패 시 원래 폰 유지).
-- **`Patch_Pawn_HealthTracker_AddHediff`**: Prefix. 부위가 null인 `Hediff_MissingPart` 추가를 막음(습격 12 급속 재생 폰이 쓰러질 때 생기던 매 틱 NRE). 저장된 게임은 `MapComponent_FrontierRaids.FinalizeInit`에서 그런 상태를 지움.
-- **`Patch_GameDataSaveLoader_SaveGame`**: Prefix. 저장(수동·자동) 직전에 버려진(Discarded) 폰을 가리키는 관계(`DirectPawnRelation`)·기억(`Thought_Memory`)을 지움("otherPawn … not deep-saved" 경고 방지). 지운 내용과, 어디에도 속하지 않은 폰을 가리키는 관계는 로그로 남김(원인 확인용).
-- **`Patch_PawnGroupMakerUtility_TryGetRandomPawnGroupMaker`**: Postfix. `requiredGroup` 조건이 켜진 동안(습격 1, 2, 3) 조건에 맞지 않는 편성이 뽑히면 맞는 편성 중에서 commonality 가중치로 다시 고름. 습격 1, 2는 원거리 폰 종류가 있는 편성, 습격 3은 근접·맨손 폰 종류가 있는 편성.
-- **`Patch_VisibleRaidPoints_Compat`**: Postfix(호환, 그 모드가 있을 때만 적용). Visible Raid Points의 `IncidentWorkerTypeEnabled(Type)`이 정확한 타입만 비교해 이 모드 습격에 레이드 포인트가 안 보이던 문제. 이 모드 습격 워커는 그 모드의 "적대 습격(RaidEnemy)" 설정을 따름. 다른 포인트 표시 모드는 각자 판정 방식이 달라 일반 호환은 하지 않음(2026-12-20).
-- Def 파일: `Build/FrontierRaids/1.7/Defs/FactionDefs/FrontierRaids_Factions.xml` (숨은 세력: 습격 9 `FrontierRaids_MixedHorde`, 습격 2·3 `FrontierRaids_SpecialistBand` — 해적 상속, 전용 이념, 습격마다 이름 변경).
 - 확인한 게임 동작(IL 호출 목록, 2026-12-20): `IncidentWorker_Raid.TryExecuteWorker`는 `RaidStrategyWorker.SpawnThreats` 또는 `PawnGroupMakerUtility.GeneratePawns` → `PawnsArrivalModeWorker.Arrive` → `PostProcessSpawnedPawns` 순서. `CompUsable.UsedBy`는 `CanBeUsedBy`(Flesh, 도달·예약 확인) 후 `CompUseEffect.DoEffect` 실행.
-- 게임 코드 확인 방법: 이 PC에는 디컴파일 소스가 없음. 스크래치 폴더의 리플렉션 도구로 시그니처와 메서드의 호출 목록(IL)만 봄.
-- **`FrontierRaidsMod : Mod`**: `Settings` static 필드, 설정 창(습격별 on/off 체크박스 + 필요 DLC 아이콘 + "지금 발생" 버튼, 꺼진 습격은 버튼 흐리게).
-- **`FrontierRaidsSettings`**: `raidEnabled` (defName → bool, 사용자가 바꾼 값만 저장). DLC 없으면 항상 off.
-- **`FrontierRaidExtension : DefModExtension`**: `raidNumber`, `requiredPackageIds`(예: `Ludeon.RimWorld.Anomaly`), `letterExtraText`. 이 확장이 붙은 IncidentDef가 설정 창 목록이 됨.
-- **`IncidentWorker_FrontierRaid : IncidentWorker_RaidEnemy`** (추상): `CanFireNowSub`에서 DLC·on/off 확인, `PostProcessSpawnedPawns`에서 `ApplyRaidEffect(parms, map, pawns)` 호출, 편지 제목·본문에 습격 이름과 `letterExtraText` 추가.
-- **`MapComponent_FrontierRaids`**: `FrontierRaidPawnTask`(IExposable, 폰 참조 저장) 목록을 매 틱 처리. 드롭 포드처럼 폰이 늦게 나타나는 경우에 씀. `FinalizeInit`에서 장단점이 빈 크립조이너 습격자를 고침(습격 4, `CreepjoinerRaiderUtility`). `MapComponentUpdate`에서 전문가 세력 폰의 이념 역할 아이콘(습격 2·3)과 적대 폰의 모조생명 먼지 방출 능력 아이콘(습격 4)을 몸 중앙에 그림(`SpecialistIconDrawer`; Material 사용 때문에 csproj가 `Waylith.dll`도 참조).
-- **`DebugActions_FrontierRaids`**: 개발자 메뉴 "Frontier Raids" 묶음. 습격 → 포인트를 골라 `FrontierRaidUtility.Execute(def, map, points)`로 실행(꺼 둔 습격도 가능).
-- **`SpecialistAuraUtility`**: 습격 2 사수 감독의 주변 버프를 적 세력에도 적용(원래 게임은 정착민만). `MapComponentTick`에서 30틱마다 호출.
-- **`FrontierRaidUtility`**: `AllRaidDefs`, `RequiredModsActive`, `FireNow`(수동 발생, `StorytellerUtility.DefaultParmsNow` + `forced=true`).
-- **`IntermediateThreatPointsCalculator.Calculate(IIncidentTarget)`**: 중간 위협 포인트 = 부 포인트 + 폰 포인트 합계. 1.7 `StorytellerUtility.DefaultThreatPointsNow`의 앞부분을 복제하고, 랜덤·적응도·난이도 위협 비율·이야기꾼 일수 계수는 뺌. `StorytellerUtility`의 private 커브 5개를 `AccessTools.Field` 리플렉션으로 읽음. 포켓맵이면 원래 맵으로 바꿔서 계산. **아직 어디에서도 호출하지 않음.**
 
 설정 창 코드 스타일 참고: `Source/BabAndJam/BabAndJamSettings.cs` (`ModSettings` + `Scribe_Values.Look` + `Mod.Settings` static 필드 패턴).
 
@@ -70,7 +55,7 @@ Def: `Build/FrontierRaids/1.7/Defs/IncidentDefs/FrontierRaids_Incidents.xml` (�
 
 ## 적대 세력 랜덤 선택 (2026-12-21)
 
-- `FrontierRaidUtility.RandomHostileHumanlikeFaction(worker, parms, groupFilter, exclude)`: 플레이어 적대 인간형 세력 중 균등 랜덤(습격 금지 세력·모드 숨은 세력 제외, 습격 가능, Combat 편성 조건, 최소 편성 포인트 충족). 습격 2, 3, 12에서 사용.
+- `FrontierRaidUtility.RandomHostileHumanlikeFaction(worker, parms, groupFilter, exclude)`: 플레이어 적대 인간형 세력 중 균등 랜덤(습격 금지 세력·모드 숨은 세력 제외, 습격 가능, Combat 편성 조건, 최소 편성 포인트 충족). 습격 2, 3, 12, 15, 17, 18, 21과 엔딩 동시 습격에서 사용.
 
 ## 추가 (2026-12-21, 습격 15)
 

@@ -9,7 +9,7 @@ namespace FrontierRaids
 {
     // 엔딩 습격 (2026-12-21 사용자 요구, 문서 docs/tasks/TASK_ENDING.md): 엔딩 이벤트 동시 습격.
     //   코어 엔딩(우주선 탈출: 우주선 반응로 가동)과 Royalty 엔딩(왕족 승천: 퀘스트 수락)이 시작되면
-    //   1일 뒤 경고 편지, 7일 뒤 FrontierRaids 습격 3개(습격 1, 2, 3, 4, 5, 12, 13, 14, 15, 19 중 DLC로 가능한 것)를
+    //   1일 뒤 경고 편지, 7일 뒤 FrontierRaids 습격 3개(습격 XML의 endingDay7Candidate가 true인 것 중 DLC로 가능한 것)를
     //   한 세력으로 6시간 간격(즉시, 6시간, 12시간 뒤)으로 하나씩 발생. 가능한 습격이 3개보다 적으면 습격 9(혼합 습격)를 3회.
     //   기존 엔딩 이벤트는 그대로 두고 추가로 일어납니다.
     // [해석] 각 습격은 전체 포인트를 따로 씁니다. 설정에서 꺼 둔 습격은 고르지 않습니다. 기지 가치 조건(습격 15)은 보지 않습니다.
@@ -18,7 +18,6 @@ namespace FrontierRaids
         private const int AlarmDelayTicks = GenDate.TicksPerDay;
         private const int RaidDelayTicks = GenDate.TicksPerDay * 7;
         private const int RaidCount = 3;
-        private static readonly int[] CandidateRaidNumbers = { 1, 2, 3, 4, 5, 12, 13, 14, 15, 19 };
         private const int FallbackRaidNumber = 9;
         // 2026-12-21 사용자 요청: 3개가 한꺼번에 오면 게임이 느려지므로 6시간 간격으로 하나씩(즉시, 6시간 뒤, 12시간 뒤).
         private const int WaveIntervalTicks = GenDate.TicksPerHour * 6;
@@ -163,7 +162,7 @@ namespace FrontierRaids
         public static void FireEndingRaids(Map map, EndingRaidSource source = null, PlanetTile? entryFrom = null)
         {
             List<IncidentDef> candidates = FrontierRaidUtility.AllRaidDefs()
-                .Where(d => CandidateRaidNumbers.Contains(d.GetModExtension<FrontierRaidExtension>().raidNumber)
+                .Where(d => d.GetModExtension<FrontierRaidExtension>().endingDay7Candidate
                     && FrontierRaidsMod.Settings.IsEnabled(d))
                 .ToList();
 

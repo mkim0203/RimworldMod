@@ -31,18 +31,18 @@
 │  ├─ BabAndJam/  About/, 1.6/Assemblies/, 1.7/Assemblies/
 │  └─ FrontierRaids/
 │     ├─ About/About.xml
-│     ├─ 1.7/Assemblies/ (빌드 결과), 1.7/Defs/IncidentDefs/, 1.7/Defs/FactionDefs/, 1.7/Defs/WorldObjectDefs/ (Def 문구는 영문)
+│     ├─ 1.7/Assemblies/ (빌드 결과), 1.7/Defs/ (IncidentDefs, FactionDefs, WorldObjectDefs, DutyDefs, ThingDefs, Def 문구는 영문)
 │     └─ Languages/English/Keyed/, Languages/Korean (한국어)/Keyed/, DefInjected/ (2026-12-20 다국어, DEVELOPMENT_RULES 18~22)
 └─ Source/FrontierRaids/
    ├─ FrontierRaids.1.7.csproj
    ├─ *.cs                         # 공통 클래스 (COMMON_CODE.md)
    ├─ Raids/                       # 습격별 워커
    ├─ Patches/                     # Harmony 패치
-   ├─ README.md                    # 플레이어용 설명 (사용자가 직접 작성)
+   ├─ EndingRaid/                  # 엔딩 동시 습격, 세계 지도 표시
    └─ docs/
       ├─ TASK.md                   # 습격 목록(색인)
       ├─ CONTEXT.md                # 이 문서
-      └─ tasks/COMMON.md, COMMON_CODE.md, RAIDnn.md, RAIDnn_CODE.md
+      └─ tasks/COMMON.md, COMMON_CODE.md, RAIDnn.md, RAIDnn_CODE.md, TASK_ENDING.md, TASK_ENDING_CODE.md
 ```
 
 ## 3. 빌드 방법 [확인됨]
@@ -60,9 +60,6 @@ dotnet build "Source/FrontierRaids/FrontierRaids.1.7.csproj" -v m -nologo
 - 이 PC에는 디컴파일 소스가 없음. 스크래치 폴더의 리플렉션 도구로 시그니처와 메서드의 호출 목록(IL)만 봄.
 - 필요한 클래스·메서드 이름을 먼저 정하고 그것만 확인합니다(AGENT.md "게임 원본 코드 읽기").
 
-## 5. 기록 규칙 요약 (자세한 것은 AGENT.md)
+## 5. 기록 규칙
 
-- TASK.md: 상태 한 단어. `tasks/RAIDnn.md` 맨 아래 "작업 내역": 구현·결정·남은 일.
-- `tasks/RAIDnn_CODE.md` / `COMMON_CODE.md`: 코드 파일·클래스·주요 메서드와 클래스 메모.
-- CONTEXT.md: 모드 전체 구조·빌드 방법이 바뀔 때만.
-- README.md는 사용자가 직접 씁니다(수정하지 않음).
+`docs/AGENT.md`의 "문서 갱신 규칙"을 따릅니다.

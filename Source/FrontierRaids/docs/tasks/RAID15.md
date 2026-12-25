@@ -46,4 +46,5 @@
 - 2026-12-21 사용자 결정: 폭주한 메카 구분 표시. Biotech의 '통제 불능 메카' 효과(`EffecterDef MechUncontrolled` → `Mote_MechUncontrolled`, 몸 윤곽이 붉게 깜빡임)를 폭주 동안 붙임(`RaidPawnTask_MechUncontrolledEffect`). 폭주 시 화면 상단 메시지(키 `FrontierRaids_MechsBerserk`, 영문·한글).
 - 2026-12-21 사용자 결정: 습격 인원이 많으면 아이콘이 잘 안 보여서, 메크링크 아이콘을 머리 위로 옮기고 뒤에 반투명 검은 원(게임 텍스처 `Things/Mote/CircleFlash`를 검게 칠함)을 깔음(`SpecialistIconDrawer.DrawOverheadWithBackground`). 다른 습격 아이콘은 그대로. → 같은 날 모든 습격 공통 설정으로 바뀜(COMMON.md).
 - 변경 (2026-12-25 사용자 요청): 궤도·소행성(진공 맵)에서도 발생. 게임은 궤도에 궤도 진입 허용 세력(약탈자, 적대 제국·상인 길드)만 보내고, 진입도 가장자리 수송 포드(EdgeDrop)만 허용함(IL 확인: `FactionCanBeGroupSource`의 `arrivalLayerWhitelist`·`onlyAllowWhitelistedArrivals`). → 진공 맵에서는 EdgeDrop으로 진입(중앙 드랍은 여전히 없음), 땅 위는 그대로 걸어서. 메카니터 진공복은 게임이 생성 요청의 타일을 보고 자동으로 입힘(`PawnApparelGenerator.NeedVacuumResistance`). 기지 가치 10만 조건은 그 맵 기준 그대로.
+- 오류 수정 (2026-12-26): Ideology와 Anomaly가 둘 다 없으면 메크링크 아이콘이 안 나오던 문제. 아이콘 그리기(`MapComponentUpdate`)가 Biotech·Royalty도 확인하게 함. 빌드 통과.
 - 남은 일: 게임 안 테스트(메카가 함께 공격하는지, 포인트별 인원, 산성화 장치 동작).

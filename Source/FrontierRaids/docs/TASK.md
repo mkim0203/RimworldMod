@@ -4,9 +4,9 @@
 
 상태 값: 대기 / 진행 중 / 완료 / 보류. 습격 작업을 시작하거나 끝내면 이 표의 상태만 바꿉니다.
 
-- 공통 규칙(발동 조건 5,000점, 중간 포인트 정의, 모드 옵션): [tasks/COMMON.md](tasks/COMMON.md)
+- 공통 규칙·결정(모드 옵션, 빈도, 아이콘 설정, 보류 습격의 미정 항목): [tasks/COMMON.md](tasks/COMMON.md)
 - 공통 코드 위치(부모 클래스, 염색, 설정, 여러 습격이 쓰는 패치): [tasks/COMMON_CODE.md](tasks/COMMON_CODE.md)
-- 구조·클래스·빌드·미정 항목 요약: [CONTEXT.md](CONTEXT.md)
+- 구조·빌드 요약: [CONTEXT.md](CONTEXT.md)
 
 | # | 요구사항 | 코드 위치 | 상태 | 요약 |
 |---|---|---|---|---|

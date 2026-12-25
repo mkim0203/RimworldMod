@@ -19,7 +19,7 @@ Def
 
 - `WorldObject_EndingRaidMarker.Spawn`에 `defName` 인자(기본값은 엔딩 표시). 가까이서 쓰는 재질 캐시를 Def별로.
 - `GameComponent_EndingRaid.TryFindEntryCell`을 public으로.
-- `Patch_ThreatsGenerator_MakeThreat`: 엔딩 중 `RaidEnemy` 교체 후보에서 습격 18 제외.
+- 엔딩 중 `RaidEnemy` 교체 후보에서 제외: 습격 XML `allowDuringEnding` false.
 
 ## 확인한 게임 동작 (2026-12-21, 리플렉션)
 

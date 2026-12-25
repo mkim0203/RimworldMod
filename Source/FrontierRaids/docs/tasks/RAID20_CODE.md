@@ -17,7 +17,7 @@ Def
 
 ## 다른 코드에 바꾼 것
 
-- `Patch_ThreatsGenerator_MakeThreat`: 엔딩 중 교체 후보에서 습격 20 제외.
+- 엔딩 중 교체 후보에서 제외: 습격 XML `allowDuringEnding` false.
 
 ## 확인한 게임 동작 (2026-12-23, 리플렉션)
 
