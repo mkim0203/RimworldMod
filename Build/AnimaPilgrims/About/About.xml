@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ModMetaData>
+  <name>Anima Pilgrims</name>
+  <author>mhkim</author>
+  <packageId>mhkim.animapilgrims</packageId>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+    </li>
+    <li>
+      <packageId>Ludeon.RimWorld.Royalty</packageId>
+      <displayName>Royalty</displayName>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>Ludeon.RimWorld.Royalty</li>
+    <li>brrainz.harmony</li>
+  </loadAfter>
+  <description>Wandering tribal pilgrims visit your colony to worship the anima tree. They build a small house, pray, perform a linking ritual and leave a psylink neuroformer behind. (Requires Royalty)</description>
+</ModMetaData>

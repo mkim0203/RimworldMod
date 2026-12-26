@@ -9,6 +9,12 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BabAndJam.1.7", "Source\Bab
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "FrontierRaids.1.7", "Source\FrontierRaids\FrontierRaids.1.7.csproj", "{26217C1C-3FEC-424D-A23F-0D2103B12884}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Source", "Source", "{B8EFCA5F-814F-285C-A8CB-F00F14650265}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "AnimaPilgrims", "AnimaPilgrims", "{D00D036F-36CA-C4B5-326E-9F6ADD0C46E2}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AnimaPilgrims.1.7", "Source\AnimaPilgrims\AnimaPilgrims.1.7.csproj", "{548BAD74-DF45-4E97-9C02-AA8E8E0CDEB7}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -55,9 +61,25 @@ Global
 		{26217C1C-3FEC-424D-A23F-0D2103B12884}.Release|x64.Build.0 = Release|Any CPU
 		{26217C1C-3FEC-424D-A23F-0D2103B12884}.Release|x86.ActiveCfg = Release|Any CPU
 		{26217C1C-3FEC-424D-A23F-0D2103B12884}.Release|x86.Build.0 = Release|Any CPU
+		{548BAD74-DF45-4E97-9C02-AA8E8E0CDEB7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{548BAD74-DF45-4E97-9C02-AA8E8E0CDEB7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{548BAD74-DF45-4E97-9C02-AA8E8E0CDEB7}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{548BAD74-DF45-4E97-9C02-AA8E8E0CDEB7}.Debug|x64.Build.0 = Debug|Any CPU
+		{548BAD74-DF45-4E97-9C02-AA8E8E0CDEB7}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{548BAD74-DF45-4E97-9C02-AA8E8E0CDEB7}.Debug|x86.Build.0 = Debug|Any CPU
+		{548BAD74-DF45-4E97-9C02-AA8E8E0CDEB7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{548BAD74-DF45-4E97-9C02-AA8E8E0CDEB7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{548BAD74-DF45-4E97-9C02-AA8E8E0CDEB7}.Release|x64.ActiveCfg = Release|Any CPU
+		{548BAD74-DF45-4E97-9C02-AA8E8E0CDEB7}.Release|x64.Build.0 = Release|Any CPU
+		{548BAD74-DF45-4E97-9C02-AA8E8E0CDEB7}.Release|x86.ActiveCfg = Release|Any CPU
+		{548BAD74-DF45-4E97-9C02-AA8E8E0CDEB7}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{D00D036F-36CA-C4B5-326E-9F6ADD0C46E2} = {B8EFCA5F-814F-285C-A8CB-F00F14650265}
+		{548BAD74-DF45-4E97-9C02-AA8E8E0CDEB7} = {D00D036F-36CA-C4B5-326E-9F6ADD0C46E2}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {576B191A-77E3-4822-AF32-D3D10484C4F4}

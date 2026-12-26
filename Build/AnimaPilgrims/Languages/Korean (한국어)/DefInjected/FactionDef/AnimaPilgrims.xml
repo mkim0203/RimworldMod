@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <AnimaPilgrims_Faction.label>영혼나무 순례자</AnimaPilgrims_Faction.label>
+  <AnimaPilgrims_Faction.description>영혼나무를 찾아다니며 세계의 영혼을 숭배하는 떠돌이 부족민입니다.</AnimaPilgrims_Faction.description>
+  <AnimaPilgrims_Faction.fixedName>영혼나무 순례자</AnimaPilgrims_Faction.fixedName>
+  <AnimaPilgrims_Faction.pawnSingular>순례자</AnimaPilgrims_Faction.pawnSingular>
+  <AnimaPilgrims_Faction.pawnsPlural>순례자들</AnimaPilgrims_Faction.pawnsPlural>
+  <AnimaPilgrims_Faction.leaderTitle>장로</AnimaPilgrims_Faction.leaderTitle>
+  <AnimaPilgrims_Faction.ideoName>영혼나무의 길</AnimaPilgrims_Faction.ideoName>
+  <AnimaPilgrims_Faction.ideoDescription>모든 풀과 짐승에 영혼이 깃들어 있고, 영혼나무는 세상의 영혼이 말을 건네는 곳입니다. 우리는 나무에서 나무로 걸으며 그 가지 아래 머물고 귀를 기울입니다.</AnimaPilgrims_Faction.ideoDescription>
+</LanguageData>

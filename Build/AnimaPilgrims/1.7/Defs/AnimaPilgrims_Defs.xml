@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- 스토리텔러가 아니라 GameComponent_AnimaPilgrims가 주기마다 한 번 발생시킵니다(baseChance 0). -->
+  <IncidentDef>
+    <defName>AnimaPilgrims_Visit</defName>
+    <label>anima pilgrims</label>
+    <category>Misc</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>AnimaPilgrims.IncidentWorker_AnimaPilgrims</workerClass>
+    <baseChance>0</baseChance>
+  </IncidentDef>
+
+  <!-- 순례자 전용 숨은 중립 세력. 게임에 하나만 만들어 재사용하고, 방문 때마다 플레이어와 중립으로 되돌립니다. -->
+  <FactionDef ParentName="FactionBase">
+    <defName>AnimaPilgrims_Faction</defName>
+    <label>anima pilgrims</label>
+    <description>Wandering tribespeople who travel from anima tree to anima tree to worship the world spirit.</description>
+    <fixedName>Anima Pilgrims</fixedName>
+    <pawnSingular>pilgrim</pawnSingular>
+    <pawnsPlural>pilgrims</pawnsPlural>
+    <requiredCountAtGameStart>0</requiredCountAtGameStart>
+    <maxConfigurableAtWorldCreation>0</maxConfigurableAtWorldCreation>
+    <settlementGenerationWeight>0</settlementGenerationWeight>
+    <displayInFactionSelection>false</displayInFactionSelection>
+    <hidden>true</hidden>
+    <humanlikeFaction>true</humanlikeFaction>
+    <permanentEnemy>false</permanentEnemy>
+    <mustStartOneEnemy>false</mustStartOneEnemy>
+    <canSiege>false</canSiege>
+    <canStageAttacks>false</canStageAttacks>
+    <techLevel>Neolithic</techLevel>
+    <basicMemberKind>Tribal_Warrior</basicMemberKind>
+    <leaderTitle>elder</leaderTitle>
+    <generateNewLeaderFromMapMembersOnly>true</generateNewLeaderFromMapMembersOnly>
+    <allowedCultures><li>Corunan</li></allowedCultures>
+    <!-- 이데올로기가 켜져 있을 때 순례자의 사상(PilgrimUtility.EnsureIdeo). -->
+    <fixedIdeo>true</fixedIdeo>
+    <ideoName>Path of the Anima</ideoName>
+    <ideoDescription>Spirits dwell in every plant and beast, and the anima trees are where the world spirit speaks. We walk from tree to tree, live beneath their branches, and listen.</ideoDescription>
+    <forcedMemes>
+      <li MayRequire="Ludeon.RimWorld.Ideology">Structure_Animist</li>
+      <li MayRequire="Ludeon.RimWorld.Ideology">TreeConnection</li>
+    </forcedMemes>
+    <backstoryFilters>
+      <li>
+        <categories>
+          <li>Tribal</li>
+        </categories>
+      </li>
+    </backstoryFilters>
+    <factionIconPath>World/WorldObjects/Expanding/Village</factionIconPath>
+    <settlementTexturePath>World/WorldObjects/TribalSettlement</settlementTexturePath>
+    <allowedArrivalTemperatureRange>-200~200</allowedArrivalTemperatureRange>
+    <colorSpectrum>
+      <li>(0.45, 0.8, 0.75)</li>
+    </colorSpectrum>
+    <raidCommonalityFromPointsCurve>
+      <points>
+        <li>(0, 0)</li>
+      </points>
+    </raidCommonalityFromPointsCurve>
+  </FactionDef>
+
+  <!-- 순례자 행동 순서 = 싸우는 동료에게 모두 지원·집 앞에 모이기 > 근처 적과 교전 > 불 끄기 > 순례자 치료 > 의식·짐 싸기 > 식사 > 잠 > 동물 치료 > 도축·요리·식량 구하기 > 짐 풀기·집 짓기 > 기도 > 배회 -->
+  <DutyDef>
+    <defName>AnimaPilgrims_Stay</defName>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="AnimaPilgrims.JobGiver_PilgrimRally" />
+        <li Class="JobGiver_AIDefendPoint">
+          <targetAcquireRadius>35</targetAcquireRadius>
+          <targetKeepRadius>40</targetKeepRadius>
+        </li>
+        <li Class="AnimaPilgrims.JobGiver_PilgrimFirefight" />
+        <li Class="AnimaPilgrims.JobGiver_PilgrimCare" />
+        <li Class="AnimaPilgrims.JobGiver_PilgrimUrgent" />
+        <li Class="AnimaPilgrims.JobGiver_PilgrimEat" />
+        <li Class="AnimaPilgrims.JobGiver_PilgrimSleep" />
+        <li Class="AnimaPilgrims.JobGiver_PilgrimCare">
+          <animals>true</animals>
+        </li>
+        <li Class="AnimaPilgrims.JobGiver_PilgrimGather" />
+        <li Class="AnimaPilgrims.JobGiver_PilgrimCamp" />
+        <li Class="AnimaPilgrims.JobGiver_PilgrimPray" />
+        <li Class="JobGiver_WanderNearDutyLocation">
+          <wanderRadius>8</wanderRadius>
+        </li>
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+
+  <!-- 집으로 가는 길에 습격받았을 때: 함께 싸우기 > 치료 > 근처에서 대기 -->
+  <DutyDef>
+    <defName>AnimaPilgrims_Defend</defName>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="AnimaPilgrims.JobGiver_PilgrimRally" />
+        <li Class="JobGiver_AIDefendPoint">
+          <targetAcquireRadius>45</targetAcquireRadius>
+          <targetKeepRadius>50</targetKeepRadius>
+        </li>
+        <li Class="AnimaPilgrims.JobGiver_PilgrimCare" />
+        <li Class="JobGiver_WanderNearDutyLocation">
+          <wanderRadius>8</wanderRadius>
+        </li>
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+
+  <DutyDef>
+    <defName>AnimaPilgrims_Carrier</defName>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="AnimaPilgrims.JobGiver_CarrierGraze" />
+        <li Class="JobGiver_GetRest" />
+        <li Class="JobGiver_WanderNearDutyLocation">
+          <wanderRadius>6</wanderRadius>
+        </li>
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+
+  <JobDef>
+    <defName>AnimaPilgrims_Unload</defName>
+    <driverClass>AnimaPilgrims.JobDriver_PilgrimUnload</driverClass>
+    <reportString>unloading TargetA.</reportString>
+  </JobDef>
+  <JobDef>
+    <defName>AnimaPilgrims_Build</defName>
+    <driverClass>AnimaPilgrims.JobDriver_PilgrimBuild</driverClass>
+    <reportString>building a house.</reportString>
+  </JobDef>
+  <JobDef>
+    <defName>AnimaPilgrims_PlaceBed</defName>
+    <driverClass>AnimaPilgrims.JobDriver_PilgrimPlaceBed</driverClass>
+    <reportString>laying out a bedroll.</reportString>
+  </JobDef>
+  <JobDef>
+    <defName>AnimaPilgrims_PackBed</defName>
+    <driverClass>AnimaPilgrims.JobDriver_PilgrimPackBed</driverClass>
+    <reportString>packing TargetA.</reportString>
+  </JobDef>
+  <JobDef>
+    <defName>AnimaPilgrims_Forage</defName>
+    <driverClass>AnimaPilgrims.JobDriver_PilgrimForage</driverClass>
+    <reportString>foraging TargetA.</reportString>
+  </JobDef>
+  <JobDef>
+    <defName>AnimaPilgrims_Hunt</defName>
+    <driverClass>AnimaPilgrims.JobDriver_PilgrimHunt</driverClass>
+    <reportString>hunting TargetA.</reportString>
+    <alwaysShowWeapon>true</alwaysShowWeapon>
+  </JobDef>
+  <JobDef>
+    <defName>AnimaPilgrims_PickUp</defName>
+    <driverClass>AnimaPilgrims.JobDriver_PilgrimPickUp</driverClass>
+    <reportString>picking up TargetA.</reportString>
+  </JobDef>
+  <JobDef>
+    <defName>AnimaPilgrims_Store</defName>
+    <driverClass>AnimaPilgrims.JobDriver_PilgrimStore</driverClass>
+    <reportString>storing food in the house.</reportString>
+  </JobDef>
+  <JobDef>
+    <defName>AnimaPilgrims_Butcher</defName>
+    <driverClass>AnimaPilgrims.JobDriver_PilgrimButcher</driverClass>
+    <reportString>butchering TargetA.</reportString>
+  </JobDef>
+  <JobDef>
+    <defName>AnimaPilgrims_Cook</defName>
+    <driverClass>AnimaPilgrims.JobDriver_PilgrimCook</driverClass>
+    <reportString>cooking.</reportString>
+  </JobDef>
+  <JobDef>
+    <defName>AnimaPilgrims_Pray</defName>
+    <driverClass>AnimaPilgrims.JobDriver_PilgrimPray</driverClass>
+    <reportString>praying to TargetB.</reportString>
+  </JobDef>
+  <JobDef>
+    <defName>AnimaPilgrims_Ritual</defName>
+    <driverClass>AnimaPilgrims.JobDriver_PilgrimRitual</driverClass>
+    <reportString>performing a linking ritual with TargetA.</reportString>
+  </JobDef>
+
+  <JobDef>
+    <defName>AnimaPilgrims_Attend</defName>
+    <driverClass>AnimaPilgrims.JobDriver_PilgrimPray</driverClass>
+    <reportString>attending the linking ritual.</reportString>
+  </JobDef>
+  <JobDef>
+    <defName>AnimaPilgrims_Care</defName>
+    <driverClass>AnimaPilgrims.JobDriver_PilgrimCare</driverClass>
+    <reportString>tending to TargetA.</reportString>
+  </JobDef>
+  <JobDef>
+    <defName>AnimaPilgrims_Rescue</defName>
+    <driverClass>AnimaPilgrims.JobDriver_PilgrimRescue</driverClass>
+    <reportString>carrying TargetA to a bedroll.</reportString>
+  </JobDef>
+
+  <!-- 순례자와 머팔로만 받는 가호. 다른 세력이 되면 사라집니다(Hediff_AnimaBlessing). -->
+  <HediffDef>
+    <defName>AnimaPilgrims_Blessing</defName>
+    <label>anima blessing</label>
+    <description>The anima tree watches over its pilgrims, dulling pain and hunger, turning blows aside and helping them fight off disease. The blessing fades if they leave the pilgrims.</description>
+    <hediffClass>AnimaPilgrims.Hediff_AnimaBlessing</hediffClass>
+    <isBad>false</isBad>
+    <initialSeverity>1</initialSeverity>
+    <defaultLabelColor>(0.45, 0.8, 0.75)</defaultLabelColor>
+    <stages>
+      <li>
+        <painFactor>0.3</painFactor>
+        <hungerRateFactor>0.7</hungerRateFactor>
+        <statFactors>
+          <IncomingDamageFactor>0.3</IncomingDamageFactor>
+        </statFactors>
+        <statOffsets>
+          <ImmunityGainSpeed>0.3</ImmunityGainSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <ThoughtDef>
+    <defName>AnimaPilgrims_WatchedPrayer</defName>
+    <durationDays>0.1667</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>watched pilgrims pray</label>
+        <description>I watched the pilgrims pray to the anima tree. It was calming.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

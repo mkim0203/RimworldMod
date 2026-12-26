@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <AnimaPilgrims_LetterLabel>영혼나무 순례자</AnimaPilgrims_LetterLabel>
+  <AnimaPilgrims_LetterText>떠돌이 부족 순례자 {0}명이 영혼나무를 숭배하러 찾아왔습니다.\n\n근처에 작은 집을 짓고 약 {1}일 동안 머물며 나무에 기도합니다.</AnimaPilgrims_LetterText>
+  <AnimaPilgrims_RitualStarted>순례자들이 영혼나무에서 초능력 부여 의식을 시작했습니다.</AnimaPilgrims_RitualStarted>
+  <AnimaPilgrims_RitualDoneLabel>순례자 의식 완료</AnimaPilgrims_RitualDoneLabel>
+  <AnimaPilgrims_RitualDoneText>{0}이(가) 영혼나무와의 의식을 마치고 초능력 단계가 1 올랐습니다.\n\n순례자들이 감사의 뜻으로 나무 옆에 초능력 증폭기를 남겼습니다. 이제 짐을 챙겨 떠납니다.</AnimaPilgrims_RitualDoneText>
+  <AnimaPilgrims_LeaveNoRitual>순례자들이 의식을 치르지 못하고 떠날 준비를 합니다.</AnimaPilgrims_LeaveNoRitual>
+  <AnimaPilgrims_Leaving>영혼나무 순례자들이 떠납니다.</AnimaPilgrims_Leaving>
+  <AnimaPilgrims_RetaliateLabel>순례자의 반격</AnimaPilgrims_RetaliateLabel>
+  <AnimaPilgrims_RetaliateText>해를 입은 영혼나무 순례자들이 정착지를 공격합니다!</AnimaPilgrims_RetaliateText>
+  <AnimaPilgrims_HouseInUse>영혼나무 순례자가 머무르고 있는 집입니다.</AnimaPilgrims_HouseInUse>
+  <AnimaPilgrims_SettingEnabled>순례자 방문 켜기</AnimaPilgrims_SettingEnabled>
+  <AnimaPilgrims_SettingInterval>{0}일마다 한 번 방문 (60일 = 1년)</AnimaPilgrims_SettingInterval>
+  <AnimaPilgrims_SettingPeople>기본 인원: {0} ~ {1}명</AnimaPilgrims_SettingPeople>
+  <AnimaPilgrims_SettingPoints>습격 점수 {0}점마다 1명 추가</AnimaPilgrims_SettingPoints>
+  <AnimaPilgrims_SettingMax>최대 인원: {0}명</AnimaPilgrims_SettingMax>
+  <AnimaPilgrims_SettingStay>머무는 기간: {0} ~ {1}일</AnimaPilgrims_SettingStay>
+  <AnimaPilgrims_SettingReset>기본값으로 되돌리기</AnimaPilgrims_SettingReset>
+  <AnimaPilgrims_FireNow>지금 방문 발생</AnimaPilgrims_FireNow>
+  <AnimaPilgrims_Fired>순례자들이 도착했습니다.</AnimaPilgrims_Fired>
+  <AnimaPilgrims_FireFailed>이 맵에는 순례자가 올 수 없습니다. 영혼나무와 집을 지을 빈 땅이 있어야 하고, 이미 온 순례자가 없어야 합니다.</AnimaPilgrims_FireFailed>
+  <AnimaPilgrims_NotInGame>(게임을 불러온 뒤 발생시킬 수 있습니다.)</AnimaPilgrims_NotInGame>
+</LanguageData>
