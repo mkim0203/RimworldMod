@@ -31,3 +31,5 @@ Def
 ## 다른 코드에 바꾼 것
 
 - 엔딩 중 교체 후보에서 제외: 습격 XML `allowDuringEnding` false.
+- `Patches/Compat_VanillaGravshipExpanded.cs`: Vanilla Gravship Expanded 호환. 그 모드의 `GravshipHelper.GravEngineDefs`(Building_GravEngine 계열 Def 전부, readonly)를 읽는 메서드 7개를 트랜스파일러로 바꿔 해적 엔진을 뺀 목록을 읽게 함. 안 빼면 `GravEngineTracker.GetGravEngine_ListerThings`가 해적 엔진의 null `minifiedDef`로 `ThingsOfDef`를 불러 매 틱 예외.
+- 같은 파일 `Compat_VanillaGravshipExpanded_PirateShip`: 해적 부양선이면 VGE의 `WorldComponent_GravshipController_LandingEnded_Patch`(Prefix·Postfix, `TryTriggerLaunchBoon` 예외), `..._TakeoffEnded_Patch.Prefix`(떠난 맵 남기기/버리기), `..._InitiateTakeoff_Patch.Postfix`(기분 삭제)를 건너뜀.
