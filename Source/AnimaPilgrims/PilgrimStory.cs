@@ -70,6 +70,20 @@ namespace AnimaPilgrims
             {
                 elder = null;
             }
+
+            SatisfyDependencies();
+        }
+
+        // 약물 의존 유전자가 있는 이종족은 필요한 약을 알아서 구하는 것으로 봅니다. 그냥 두면 다음 방문 전에 결핍으로 죽습니다(60일).
+        private void SatisfyDependencies()
+        {
+            foreach (Pawn pawn in records.Select(r => r.pawn).Where(p => p.genes != null && p.HostFaction == null))
+            {
+                foreach (Gene_ChemicalDependency gene in pawn.genes.GenesListForReading.OfType<Gene_ChemicalDependency>().ToList())
+                {
+                    gene.Reset();
+                }
+            }
         }
 
         private static bool Belongs(Pawn pawn)
@@ -130,10 +144,11 @@ namespace AnimaPilgrims
             return true;
         }
 
-        // 가장 여러 번 온 사람, 같으면 나이가 많은 사람이 장로가 됩니다.
+        // 가장 여러 번 온 사람, 같으면 나이가 많은 사람이 장로가 됩니다. 초능력에 둔감해 쓰지 못하는 사람(후사르 등)은 다른 사람이 없을 때만.
         public void Succeed(List<Pawn> candidates)
         {
-            elder = records.Where(r => candidates.Contains(r.pawn)).OrderByDescending(r => r.visits)
+            elder = records.Where(r => candidates.Contains(r.pawn))
+                .OrderByDescending(r => r.pawn.GetStatValue(StatDefOf.PsychicSensitivity) > 0f).ThenByDescending(r => r.visits)
                 .ThenByDescending(r => r.pawn.ageTracker.AgeBiologicalYears).FirstOrDefault()?.pawn;
         }
 

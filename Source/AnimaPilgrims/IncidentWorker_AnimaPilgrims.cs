@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
@@ -25,6 +26,20 @@ namespace AnimaPilgrims
         {
             return parms.target is Map map && base.CanFireNowSub(parms) && ModsConfig.RoyaltyActive
                 && PilgrimUtility.FindTree(map) != null && !PilgrimUtility.AnyVisit;
+        }
+
+        // 다른 모드가 이종족을 바꿔 부족민 조건과 맞지 않게 되는 등 만들지 못하면 기본 인간으로 다시 만듭니다.
+        private static Pawn Generate(PawnGenerationRequest request)
+        {
+            try
+            {
+                return PawnGenerator.GeneratePawn(request);
+            }
+            catch (Exception) when (request.ForcedXenotype != null)
+            {
+                request.ForcedXenotype = XenotypeDefOf.Baseliner;
+                return PawnGenerator.GeneratePawn(request);
+            }
         }
 
         protected override bool TryExecuteWorker(IncidentParms parms)
@@ -75,12 +90,15 @@ namespace AnimaPilgrims
             for (int i = 0; i < people; i++)
             {
                 Pawn pawn = i < returning.Count ? returning[i] : null;
-                PawnKindDef kind = pawn?.kindDef ?? DefDatabase<PawnKindDef>.GetNamed(Kinds.RandomElementByWeight(k => k.weight).kind);
+                XenotypeDef xenotype = pawn == null ? PilgrimUtility.RandomXenotype() : null;
+                PawnKindDef kind = pawn?.kindDef ?? (PilgrimUtility.Pacifist(xenotype) ? PilgrimDefOf.AnimaPilgrims_Pacifist
+                    : DefDatabase<PawnKindDef>.GetNamed(Kinds.RandomElementByWeight(k => k.weight).kind));
                 PawnGenerationRequest request = new PawnGenerationRequest(kind, faction, PawnGenerationContext.NonPlayer, map.Tile,
-                    forceGenerateNewPawn: true, forceAddFreeWarmLayerIfNeeded: true, allowFood: false);
+                    forceGenerateNewPawn: true, forceAddFreeWarmLayerIfNeeded: true, allowFood: false,
+                    forcedXenotype: xenotype);
                 if (pawn == null)
                 {
-                    pawn = PawnGenerator.GeneratePawn(request);
+                    pawn = Generate(request);
                 }
                 else
                 {

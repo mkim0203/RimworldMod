@@ -77,6 +77,7 @@ namespace AnimaPilgrims
         private int finaleRaidTick = -1; // 그 해적이 나타날 시각
         private int omenTick = -1;       // 영혼나무가 해적을 미리 알린 시각
         private bool omenForced;         // 개발자 모드로 예고했으면 밤과 영혼잔디를 따지지 않습니다.
+        private bool askedFood;  // 이번 방문에서 굶주림 편지를 보냈는지
         private bool lit;        // 이번 방문에서 장로가 나무 곁에 빛을 띄웠는지
         private List<Pawn> blastHurt = new List<Pawn>(); // 정착민의 폭발물에 다친 뒤 다른 공격은 받지 않은 순례자
 
@@ -209,6 +210,12 @@ namespace AnimaPilgrims
             {
                 CallForFallen();
             }
+
+            // 짐 동물이 다 나갈 때까지 문을 열어 둡니다. 이미 갇힌 채 저장된 경우도 풀립니다.
+            if (Now % 60 == 0 && (Retreating || lord.CurLordToil is LordToil_PilgrimAssault) && Carriers.Any())
+            {
+                PropDoors(true);
+            }
         }
 
         // ---- 떠날 때 쓰러진 동료 들쳐메기 ----
@@ -298,6 +305,26 @@ namespace AnimaPilgrims
                 LetterDefOf.ThreatBig, new LookTargets(People), faction);
         }
 
+        private static readonly AccessTools.FieldRef<Building_Door, bool> HoldOpen = AccessTools.FieldRefAccess<Building_Door, bool>("holdOpenInt");
+
+        // 머팔로 같은 방목 동물은 스스로 문을 열지 못해, 사람을 따라 들어갔다가 갇히므로 떠날 때 열어 두고 다시 쓸 때 닫습니다.
+        private void PropDoors(bool open)
+        {
+            foreach (Building_Door door in house.Cells.SelectMany(c => c.GetThingList(Map)).OfType<Building_Door>().Distinct().ToList())
+            {
+                if (door.Faction != (open ? null : faction) || HoldOpen(door) == open)
+                {
+                    continue;
+                }
+
+                HoldOpen(door) = open;
+                if (open)
+                {
+                    door.StartManualOpenBy(null);
+                }
+            }
+        }
+
         // 집과 남은 나무를 주인 없는 것으로 두어 플레이어가 쓰거나 철거할 수 있게 합니다.
         private void AbandonHouse()
         {
@@ -315,6 +342,8 @@ namespace AnimaPilgrims
                     }
                 }
             }
+
+            PropDoors(true);
 
             foreach (Thing wood in OwnWood().ToList())
             {
@@ -400,6 +429,7 @@ namespace AnimaPilgrims
                 }
             }
 
+            PropDoors(false);
             bedsPlaced.AddRange(beds.Where(c => BedAt(c) != null && !bedsPlaced.Contains(c)));
             FreeOldBeds();
         }
@@ -483,6 +513,19 @@ namespace AnimaPilgrims
                 roadVictim = victim;
                 roadHitTick = Now;
             }
+        }
+
+        // ---- 결격 ----
+
+        // 특성·과거·유전자로 못 하는 일은 맡기지 않습니다. 집 짓기와 치료는 할 수 있는 사람이 아무도 없을 때만 모두가 나섭니다.
+        public bool CanDo(Pawn pawn, WorkTypeDef work)
+        {
+            if (!pawn.WorkTypeIsDisabled(work))
+            {
+                return true;
+            }
+
+            return (work == WorkTypeDefOf.Construction || work == WorkTypeDefOf.Doctor) && !People.Any(p => !p.Downed && !p.WorkTypeIsDisabled(work));
         }
 
         // ---- 경계와 부상자 ----
@@ -740,6 +783,7 @@ namespace AnimaPilgrims
                 }
 
                 HuntTick();
+                AskForFood();
             }
 
             if (Now % 2500 == 0)
@@ -748,6 +792,25 @@ namespace AnimaPilgrims
                 FillBeds();
                 RememberHouse(); // 이 기능이 없던 저장파일에서 이미 와 있던 방문도 적습니다.
                 TendCamp();
+            }
+        }
+
+        // 식량을 구할 수 없는 환경(사냥감도 채집할 것도 없음)에서 식량이 거의 바닥나면, 정착지에 음식을 부탁하는 편지를 한 방문에 한 번만 보냅니다.
+        private const float LowFood = 0.4f;   // 1인당 영양. 약 8시간치
+
+        private void AskForFood()
+        {
+            Pawn speaker = People.FirstOrDefault(p => !p.Downed);
+            if (askedFood || phase != PilgrimPhase.Worship || alarm || speaker == null)
+            {
+                return;
+            }
+
+            if (NutritionPerPerson(speaker, false) < LowFood && !JobGiver_PilgrimGather.AnyFoodAround(this))
+            {
+                askedFood = true;
+                Find.LetterStack.ReceiveLetter("AnimaPilgrims_HungerLabel".Translate(), "AnimaPilgrims_HungerText".Translate(),
+                    LetterDefOf.NegativeEvent, new TargetInfo(Center, Map), faction);
             }
         }
 
@@ -1557,6 +1620,7 @@ namespace AnimaPilgrims
             Scribe_Values.Look(ref omenForced, "omenForced");
             Scribe_Values.Look(ref blastDeaths, "blastDeaths");
             Scribe_Values.Look(ref lit, "lit");
+            Scribe_Values.Look(ref askedFood, "askedFood");
             Scribe_Collections.Look(ref blastHurt, "blastHurt", LookMode.Reference);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
@@ -1656,7 +1720,7 @@ namespace AnimaPilgrims
         }
     }
 
-    // 사람은 정착지를 공격하고, 짐 동물은 맵 밖으로 달아납니다.
+    // 사람은 정착지를 공격하고, 짐 동물과 전투를 못 하는 사람은 맵 밖으로 떠납니다.
     public class LordToil_PilgrimAssault : LordToil_AssaultColony
     {
         public LordToil_PilgrimAssault() : base(false, false)
@@ -1668,7 +1732,7 @@ namespace AnimaPilgrims
             base.UpdateAllDuties();
             foreach (Pawn pawn in lord.ownedPawns)
             {
-                if (pawn.RaceProps.Animal)
+                if (pawn.RaceProps.Animal || pawn.WorkTagIsDisabled(WorkTags.Violent))
                 {
                     pawn.mindState.duty = new PawnDuty(DutyDefOf.ExitMapBest) { locomotion = LocomotionUrgency.Jog };
                 }

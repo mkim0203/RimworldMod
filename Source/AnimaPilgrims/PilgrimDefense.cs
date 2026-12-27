@@ -198,14 +198,24 @@ namespace AnimaPilgrims
         }
     }
 
+    // 근처 적과 교전. 전투를 못 하는 순례자는 빠집니다.
+    public class JobGiver_PilgrimFight : JobGiver_AIDefendPoint
+    {
+        protected override Job TryGiveJob(Pawn pawn)
+        {
+            return pawn.WorkTagIsDisabled(WorkTags.Violent) ? null : base.TryGiveJob(pawn);
+        }
+    }
+
     // 가장 먼저: 동료를 문 동물을 함께 공격하고, 적이 가까이 오면 하던 일을 멈추고 집 앞에 모입니다.
-    // 누군가 적과 맞서면 모두 그 사람 곁으로 달려가 함께 싸웁니다.
+    // 누군가 적과 맞서면 모두 그 사람 곁으로 달려가 함께 싸웁니다. 전투를 못 하는 사람은 집 안으로 피합니다.
     public class JobGiver_PilgrimRally : ThinkNode_JobGiver
     {
         private const float HelpRadius = 40f;
         public const float EngageRadius = 30f;
         private const float SupportRadius = 8f;
         private const float GatherRadius = 10f;
+        private const float ShelterRadius = 4f;
 
         protected override Job TryGiveJob(Pawn pawn)
         {
@@ -215,32 +225,43 @@ namespace AnimaPilgrims
                 return null;
             }
 
+            if (pawn.WorkTagIsDisabled(WorkTags.Violent))
+            {
+                // 길에서는 혼자 집으로 가지 않고 동료 곁에 남습니다.
+                return !camp.Alarm || camp.OnRoad ? null : RunTo(pawn, camp.Center, ShelterRadius, 3, 240);
+            }
+
             Pawn beast = camp.Beast;
-            if (beast != null && !pawn.WorkTagIsDisabled(WorkTags.Violent) && beast.Position.InHorDistOf(pawn.Position, HelpRadius)
+            if (beast != null && beast.Position.InHorDistOf(pawn.Position, HelpRadius)
                 && pawn.CanReach(beast, PathEndMode.Touch, Danger.Deadly))
             {
                 return JobMaker.MakeJob(PilgrimDefOf.AnimaPilgrims_Hunt, beast);
             }
 
-            // 적이 이미 가까우면 다음 순서(JobGiver_AIDefendPoint)가 싸우게 합니다.
+            // 적이 이미 가까우면 다음 순서(JobGiver_PilgrimFight)가 싸우게 합니다.
             if (!camp.Alarm || camp.EnemyNear(pawn.Position, EngageRadius))
             {
                 return null;
             }
 
-            Pawn front = pawn.WorkTagIsDisabled(WorkTags.Violent) ? null : camp.Front;
-            if (front == null && camp.OnRoad)
+            Pawn front = camp.Front;
+            if (front == null)
             {
-                return null; // 길에서는 싸우지 못하는 사람도 혼자 집으로 가지 않습니다.
+                return camp.OnRoad ? null : RunTo(pawn, camp.Yard, GatherRadius, 6, 240);
             }
 
-            IntVec3 goal = front?.Position ?? camp.Yard;
-            if (pawn.Position.InHorDistOf(goal, front == null ? GatherRadius : SupportRadius))
+            return RunTo(pawn, front.Position, SupportRadius, 6, 120); // 싸우는 동료가 움직이면 따라가게 자주 다시 고릅니다.
+        }
+
+        // 이미 near칸 안에 있으면 null.
+        private static Job RunTo(Pawn pawn, IntVec3 goal, float near, int spread, int recheckTicks)
+        {
+            if (pawn.Position.InHorDistOf(goal, near))
             {
                 return null;
             }
 
-            IntVec3 spot = CellFinder.RandomClosewalkCellNear(goal, pawn.Map, 6);
+            IntVec3 spot = CellFinder.RandomClosewalkCellNear(goal, pawn.Map, spread);
             if (!pawn.CanReach(spot, PathEndMode.OnCell, Danger.Deadly))
             {
                 return null;
@@ -248,7 +269,7 @@ namespace AnimaPilgrims
 
             Job job = JobMaker.MakeJob(JobDefOf.Goto, spot);
             job.locomotionUrgency = LocomotionUrgency.Sprint;
-            job.expiryInterval = front == null ? 240 : 120; // 싸우는 동료가 움직이면 따라가게 자주 다시 고릅니다.
+            job.expiryInterval = recheckTicks;
             job.checkOverrideOnExpire = true;
             return job;
         }
@@ -299,7 +320,7 @@ namespace AnimaPilgrims
         protected override Job TryGiveJob(Pawn pawn)
         {
             LordJob_AnimaPilgrims camp = PilgrimUtility.JobOf(pawn);
-            if (camp == null)
+            if (camp == null || !camp.CanDo(pawn, WorkTypeDefOf.Doctor))
             {
                 return null;
             }
@@ -313,7 +334,7 @@ namespace AnimaPilgrims
                 }
 
                 // 자기 치료는 도와줄 동료가 없을 때만.
-                if (patient == pawn && camp.People.Any(p => p != pawn && !p.Downed))
+                if (patient == pawn && camp.People.Any(p => p != pawn && !p.Downed && camp.CanDo(p, WorkTypeDefOf.Doctor)))
                 {
                     continue;
                 }

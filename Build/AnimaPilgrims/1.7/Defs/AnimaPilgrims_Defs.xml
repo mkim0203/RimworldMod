@@ -64,6 +64,18 @@
     </raidCommonalityFromPointsCurve>
   </FactionDef>
 
+  <!-- 전투를 못 하는 이종족(하이메이트) 순례자. 무기가 없고 전투 말고는 똑같이 행동합니다. -->
+  <PawnKindDef ParentName="TribalBase">
+    <defName>AnimaPilgrims_Pacifist</defName>
+    <label>pilgrim</label>
+    <defaultFactionDef>AnimaPilgrims_Faction</defaultFactionDef>
+    <combatPower>30</combatPower>
+    <gearHealthRange>0.5~1.8</gearHealthRange>
+    <apparelMoney>200~550</apparelMoney>
+    <initialWillRange>1~3</initialWillRange>
+    <initialResistanceRange>10~16</initialResistanceRange>
+  </PawnKindDef>
+
   <!-- 순례자 행동 순서 = 마지막 의식을 이끄는 장로 > 싸우는 동료에게 모두 지원·집 앞에 모이기 > 근처 적과 교전 > 불 끄기 > 순례자 치료 > 의식·짐 싸기 > 식사 > 잠 > 동물 치료 > 도축·요리·식량 구하기 > 짐 풀기·집 짓기·집 수리 > 집 청소 > 기도 > 배회 -->
   <DutyDef>
     <defName>AnimaPilgrims_Stay</defName>
@@ -71,7 +83,7 @@
       <subNodes>
         <li Class="AnimaPilgrims.JobGiver_PilgrimFinale" />
         <li Class="AnimaPilgrims.JobGiver_PilgrimRally" />
-        <li Class="JobGiver_AIDefendPoint">
+        <li Class="AnimaPilgrims.JobGiver_PilgrimFight">
           <targetAcquireRadius>35</targetAcquireRadius>
           <targetKeepRadius>40</targetKeepRadius>
         </li>
@@ -99,7 +111,7 @@
     <thinkNode Class="ThinkNode_Priority">
       <subNodes>
         <li Class="AnimaPilgrims.JobGiver_PilgrimRally" />
-        <li Class="JobGiver_AIDefendPoint">
+        <li Class="AnimaPilgrims.JobGiver_PilgrimFight">
           <targetAcquireRadius>45</targetAcquireRadius>
           <targetKeepRadius>50</targetKeepRadius>
         </li>

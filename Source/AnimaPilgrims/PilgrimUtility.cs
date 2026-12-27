@@ -13,6 +13,8 @@ namespace AnimaPilgrims
     {
         public static IncidentDef AnimaPilgrims_Visit;
         public static FactionDef AnimaPilgrims_Faction;
+        public static WorkTypeDef Cooking;
+        public static PawnKindDef AnimaPilgrims_Pacifist;
         public static DutyDef AnimaPilgrims_Stay;
         public static DutyDef AnimaPilgrims_Defend;
         public static DutyDef AnimaPilgrims_Carrier;
@@ -108,6 +110,21 @@ namespace AnimaPilgrims
 
             EnsureIdeo(faction);
             return faction;
+        }
+
+        // 새 순례자의 이종족: 바이오테크의 일반인과 이종족 중 같은 확률로 고릅니다(다른 DLC·모드 것은 제외). 바이오테크가 없으면 null(기본 인간).
+        // 무작위 생성에서 빼 둔 특수 이종족(factionlessGenerationWeight 0, 생귀오파지)은 나오지 않습니다.
+        public static XenotypeDef RandomXenotype()
+        {
+            return ModsConfig.BiotechActive
+                && DefDatabase<XenotypeDef>.AllDefs.Where(x => x.modContentPack != null
+                    && x.modContentPack.PackageId.EqualsIgnoreCase(ModContentPack.BiotechModPackageId) && x.factionlessGenerationWeight > 0f).TryRandomElement(out XenotypeDef xenotype) ? xenotype : null;
+        }
+
+        // 전투를 못 하는 이종족(하이메이트). 부족 병종은 전투가 필수라 게임이 만들지 못하므로 무기 없는 전용 병종(AnimaPilgrims_Pacifist)으로 만듭니다.
+        public static bool Pacifist(XenotypeDef xenotype)
+        {
+            return xenotype != null && xenotype.genes.Any(g => (g.disabledWorkTags & WorkTags.Violent) != WorkTags.None);
         }
 
         // ---- 사상 (이데올로기) ----

@@ -151,7 +151,7 @@ namespace AnimaPilgrims
         public static Job CookJob(Pawn pawn, LordJob_AnimaPilgrims camp)
         {
             Thing fire = camp.Campfire();
-            if (fire == null || camp.Alarm || camp.Cooking || !pawn.CanReserveAndReach(fire, PathEndMode.Touch, Danger.Some)
+            if (fire == null || camp.Alarm || camp.Cooking || !camp.CanDo(pawn, PilgrimDefOf.Cooking) || !pawn.CanReserveAndReach(fire, PathEndMode.Touch, Danger.Some)
                 || camp.PantryNutrition(pawn, PilgrimUtility.IsRaw) + PilgrimUtility.Nutrition(pawn, PilgrimUtility.IsRaw) < JobDriver_PilgrimCook.NutritionPerMeal)
             {
                 return null;
@@ -269,7 +269,7 @@ namespace AnimaPilgrims
                 return cook;
             }
 
-            Corpse game = camp.GameToButcher(pawn);
+            Corpse game = camp.CanDo(pawn, PilgrimDefOf.Cooking) ? camp.GameToButcher(pawn) : null;
             if (game != null)
             {
                 return JobMaker.MakeJob(PilgrimDefOf.AnimaPilgrims_Butcher, game);
@@ -314,9 +314,23 @@ namespace AnimaPilgrims
                 return JobMaker.MakeJob(PilgrimDefOf.AnimaPilgrims_Forage, bush);
             }
 
-            camp.nextGatherSearchTick = Find.TickManager.TicksGame + 600;
+            // 채집을 못 하는 사람이 못 찾은 것은 무리 전체의 다음 찾기를 늦추지 않습니다.
+            if (camp.CanDo(pawn, WorkTypeDefOf.PlantCutting))
+            {
+                camp.nextGatherSearchTick = Find.TickManager.TicksGame + 600;
+            }
+
             return null;
         }
+
+        // 이 무리가 사냥하거나 채집하거나 주울 것이 하나라도 있는지. 이미 구하러 나간 사람이 있으면 있는 것으로 봅니다.
+        public static bool AnyFoodAround(LordJob_AnimaPilgrims camp)
+        {
+            return camp.People.Any(p => p.CurJobDef == PilgrimDefOf.AnimaPilgrims_Hunt || p.CurJobDef == PilgrimDefOf.AnimaPilgrims_Forage)
+                || camp.People.Where(p => !p.Downed).Any(p => camp.FoodOnGround(p) != null || camp.GameToButcher(p) != null
+                    || FindPlant(p, camp, 999f) != null || FindPrey(p, camp) != null || FindBush(p, camp, 0.5f, SearchRadius) != null);
+        }
+
         private static bool Allowed(IntVec3 cell, Map map, LordJob_AnimaPilgrims camp)
         {
             bool near = cell.InHorDistOf(camp.Center, SearchRadius) || (camp.TreeAlive && cell.InHorDistOf(camp.tree.Position, SearchRadius));
@@ -326,6 +340,11 @@ namespace AnimaPilgrims
         private static Plant FindPlant(Pawn pawn, LordJob_AnimaPilgrims camp, float radius)
         {
             Map map = pawn.Map;
+            if (!camp.CanDo(pawn, WorkTypeDefOf.PlantCutting))
+            {
+                return null;
+            }
+
             return map.listerThings.ThingsInGroup(ThingRequestGroup.HarvestablePlant).OfType<Plant>()
                 .Where(p => !p.sown && p.HarvestableNow && p.def.plant.harvestedThingDef?.IsNutritionGivingIngestible == true
                     && !p.def.plant.harvestedThingDef.IsDrug && pawn.WillEat(p.def.plant.harvestedThingDef)
@@ -337,7 +356,7 @@ namespace AnimaPilgrims
         private static Thing FindBush(Pawn pawn, LordJob_AnimaPilgrims camp, float minGrowth, float radius)
         {
             Map map = pawn.Map;
-            return GenClosest.ClosestThingReachable(pawn.Position, map, ThingRequest.ForDef(PilgrimDefOf.Plant_Bush), PathEndMode.Touch,
+            return !camp.CanDo(pawn, WorkTypeDefOf.PlantCutting) ? null : GenClosest.ClosestThingReachable(pawn.Position, map, ThingRequest.ForDef(PilgrimDefOf.Plant_Bush), PathEndMode.Touch,
                 TraverseParms.For(pawn, Danger.Some), radius, t => t is Plant p && PilgrimUtility.IsForageBush(p, minGrowth) && Allowed(p.Position, map, camp)
                     && pawn.CanReserve(p));
         }
@@ -345,7 +364,7 @@ namespace AnimaPilgrims
         private static Pawn FindPrey(Pawn pawn, LordJob_AnimaPilgrims camp)
         {
             // 다칠 일이 적도록 활을 든 순례자만, 순하고 약한 동물만 사냥합니다.
-            if (pawn.WorkTagIsDisabled(WorkTags.Violent) || pawn.equipment?.Primary?.def.IsRangedWeapon != true)
+            if (!camp.CanDo(pawn, WorkTypeDefOf.Hunting) || pawn.equipment?.Primary?.def.IsRangedWeapon != true)
             {
                 return null;
             }
@@ -389,6 +408,11 @@ namespace AnimaPilgrims
 
         private static Job BuildJob(Pawn pawn, LordJob_AnimaPilgrims camp)
         {
+            if (!camp.CanDo(pawn, WorkTypeDefOf.Construction))
+            {
+                return null;
+            }
+
             bool clearing = camp.plan.Any(p => p.remove && !p.done); // 치울 것부터 끝낸 뒤 짓습니다.
             PlanItem item = camp.plan.FirstOrDefault(p => !p.done && p.remove == clearing && pawn.CanReserveAndReach(p.cell, PathEndMode.Touch, Danger.Some));
             if (item == null)
@@ -414,7 +438,7 @@ namespace AnimaPilgrims
         // 수리 → 부서진 부분 다시 짓기(나무) → 없어진 침낭 만들기(가죽). 세 명에 한 명까지만 하고 나머지는 계속 기도합니다.
         private static Job RepairJob(Pawn pawn, LordJob_AnimaPilgrims camp)
         {
-            if (camp.Burning)
+            if (camp.Burning || !camp.CanDo(pawn, WorkTypeDefOf.Construction))
             {
                 return null;
             }
@@ -475,7 +499,7 @@ namespace AnimaPilgrims
 
         private static Job CleanJob(Pawn pawn, LordJob_AnimaPilgrims camp)
         {
-            if (camp.Burning || pawn.WorkTagIsDisabled(WorkTags.Cleaning)
+            if (camp.Burning || !camp.CanDo(pawn, WorkTypeDefOf.Cleaning)
                 || camp.People.Count(p => p != pawn && p.CurJobDef == PilgrimDefOf.AnimaPilgrims_Clean) >= MaxCleaners)
             {
                 return null;

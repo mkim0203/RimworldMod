@@ -9,6 +9,8 @@
   <AnimaPilgrims_Leaving>The anima pilgrims are leaving.</AnimaPilgrims_Leaving>
   <AnimaPilgrims_RetaliateLabel>Pilgrims attack</AnimaPilgrims_RetaliateLabel>
   <AnimaPilgrims_RetaliateText>The anima pilgrims have been wronged and are attacking your colony!</AnimaPilgrims_RetaliateText>
+  <AnimaPilgrims_HungerLabel>Pilgrims are starving</AnimaPilgrims_HungerLabel>
+  <AnimaPilgrims_HungerText>The anima pilgrims are starving. They are out of food, and there is nothing to hunt or gather in this land. If this goes on, they may have to leave before finishing their pilgrimage.\n\nThey ask your settlement for help. If you bring food to the pilgrims' house, they will share it among themselves.</AnimaPilgrims_HungerText>
   <AnimaPilgrims_BlastRetreat>The pilgrims have lost companions to your explosives and are retreating.</AnimaPilgrims_BlastRetreat>
   <AnimaPilgrims_HouseInUse>The anima pilgrims are living in this house.</AnimaPilgrims_HouseInUse>
   <AnimaPilgrims_SettingEnabled>Enable pilgrim visits</AnimaPilgrims_SettingEnabled>
