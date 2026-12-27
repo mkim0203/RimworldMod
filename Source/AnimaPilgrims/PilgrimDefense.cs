@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
+using UnityEngine;
 using Verse;
 using Verse.AI;
 
@@ -35,9 +36,165 @@ namespace AnimaPilgrims
             Bless(pawn);
         }
 
+        // 다시 찾아온 순례자: 떠나 있는 동안 상처와 병이 나은 것으로 봅니다. 흉터와 잃은 부위는 남습니다(걷는 데 필요한 다리는 게임이 되돌림).
+        public static void Refresh(Pawn pawn, PawnGenerationRequest request)
+        {
+            HealthUtility.HealNonPermanentInjuriesAndRestoreLegs(pawn);
+            foreach (Hediff hediff in pawn.health.hediffSet.hediffs.ToList())
+            {
+                if (hediff is Hediff_MissingPart missing)
+                {
+                    missing.IsFresh = false;
+                }
+                else if (hediff.def == HediffDefOf.BloodLoss || hediff.def == HediffDefOf.Malnutrition || hediff.def == HediffDefOf.Hypothermia
+                    || hediff.def == HediffDefOf.Heatstroke || hediff.def == HediffDefOf.WoundInfection)
+                {
+                    pawn.health.RemoveHediff(hediff);
+                }
+            }
+
+            pawn.needs?.SetInitialLevels();
+            pawn.mindState.exitMapAfterTick = -99999;
+            pawn.inventory.DestroyAll(DestroyMode.Vanish);
+            if (pawn.equipment.Primary == null)
+            {
+                PawnWeaponGenerator.TryGenerateWeaponFor(pawn, request);
+            }
+        }
+
+        // ---- 장로 복장: 청록색 귀족 의류(화려한 로브·예복 조끼나 코르셋·예복 셔츠·바지)와 털모자 ----
+
+        private static readonly Color ElderColor = new Color(0.3f, 0.78f, 0.74f);
+
+        // 장로에게 새 복장을 입히고, 다른 순례자에게서는 같은 옷과 색을 뺍니다.
+        public static void DressGroup(List<Pawn> pilgrims, Pawn elder, float temperature)
+        {
+            foreach (Pawn pawn in pilgrims.Where(p => p.apparel != null))
+            {
+                if (pawn == elder)
+                {
+                    DressElder(pawn, temperature);
+                }
+                else
+                {
+                    RemoveElderGarb(pawn);
+                }
+            }
+        }
+
+        // 평소에는 더위에도 괜찮은 천, 추우면 머팔로 털. 그래도 추위를 못 버티면 로브 대신 입고 있던 겉옷(파카)을 청록색으로 입습니다.
+        private static void DressElder(Pawn pawn, float temperature)
+        {
+            float needed = temperature - 10f;
+            Apparel coat = pawn.apparel.WornApparel.FirstOrDefault(a => a.def == ThingDefOf.Apparel_Parka);
+            if (coat != null)
+            {
+                pawn.apparel.Remove(coat);
+            }
+
+            Swap(pawn, ThingDefOf.Apparel_Tuque, PilgrimDefOf.WoolMegasloth, ElderColor);
+            ThingDef vest = pawn.gender == Gender.Female ? PilgrimDefOf.Apparel_Corset : PilgrimDefOf.Apparel_VestRoyal;
+            foreach (ThingDef stuff in new[] { ThingDefOf.Cloth, PilgrimDefOf.WoolMuffalo })
+            {
+                Swap(pawn, PilgrimDefOf.Apparel_ShirtRuffle, stuff, ElderColor);
+                Swap(pawn, PilgrimDefOf.Apparel_Pants, stuff, ElderColor);
+                Swap(pawn, vest, stuff, ElderColor);
+                Swap(pawn, PilgrimDefOf.Apparel_RobeRoyal, stuff, ElderColor);
+                if (pawn.GetStatValue(StatDefOf.ComfyTemperatureMin) <= needed)
+                {
+                    break;
+                }
+            }
+
+            if (coat != null && pawn.GetStatValue(StatDefOf.ComfyTemperatureMin) > needed)
+            {
+                coat.SetColor(ElderColor, false);
+                Wear(pawn, coat);
+            }
+            else
+            {
+                coat?.Destroy();
+            }
+        }
+
+        // 더는 장로가 아닌 사람: 귀족 의류를 부족 옷과 망토로 바꾸고, 장로 색은 옷감 색으로 되돌립니다.
+        private static void RemoveElderGarb(Pawn pawn)
+        {
+            foreach (Apparel worn in pawn.apparel.WornApparel.ToList())
+            {
+                ThingDef stuff = worn.Stuff;
+                if (worn.Destroyed || stuff == null)
+                {
+                    continue;
+                }
+
+                if (worn.def == PilgrimDefOf.Apparel_RobeRoyal)
+                {
+                    Swap(pawn, PilgrimDefOf.Apparel_Cape, stuff, stuff.stuffProps.color);
+                }
+                else if (worn.def == PilgrimDefOf.Apparel_ShirtRuffle)
+                {
+                    Swap(pawn, PilgrimDefOf.Apparel_TribalA, stuff, stuff.stuffProps.color);
+                }
+                else if (worn.def == PilgrimDefOf.Apparel_VestRoyal || worn.def == PilgrimDefOf.Apparel_Corset)
+                {
+                    pawn.apparel.Remove(worn);
+                    worn.Destroy();
+                }
+                else if (worn.DrawColor.IndistinguishableFrom(ElderColor))
+                {
+                    worn.SetColor(stuff.stuffProps.color, false);
+                }
+            }
+        }
+
+        private static void Swap(Pawn pawn, ThingDef def, ThingDef stuff, Color color)
+        {
+            Apparel garb = (Apparel)ThingMaker.MakeThing(def, stuff);
+            garb.TryGetComp<CompQuality>()?.SetQuality(QualityCategory.Normal, ArtGenerationContext.Outsider);
+            garb.SetColor(color, false);
+            Wear(pawn, garb);
+        }
+
+        // 겹치는 옷은 없애고 입습니다. 입을 수 없는 몸이면 새 옷을 없앱니다.
+        private static void Wear(Pawn pawn, Apparel garb)
+        {
+            if (!ApparelUtility.HasPartsToWear(pawn, garb.def) || !garb.PawnCanWear(pawn))
+            {
+                garb.Destroy();
+                return;
+            }
+
+            List<Apparel> replaced = pawn.apparel.WornApparel.Where(a => !ApparelUtility.CanWearTogether(a.def, garb.def, pawn.RaceProps.body)).ToList();
+            pawn.apparel.Wear(garb, false);
+            foreach (Apparel old in replaced)
+            {
+                old.Destroy();
+            }
+        }
+
+        // 장로의 1단계 초능력 "빛의 바늘구멍". 없으면 배우게 하고 돌려줍니다.
+        public static Ability GivePinhole(Pawn pawn)
+        {
+            if (pawn.abilities == null)
+            {
+                return null;
+            }
+
+            if (pawn.abilities.GetAbility(PilgrimDefOf.SolarPinhole, false) == null)
+            {
+                pawn.abilities.GainAbility(PilgrimDefOf.SolarPinhole);
+            }
+
+            return pawn.abilities.GetAbility(PilgrimDefOf.SolarPinhole, false);
+        }
+
         public static void Bless(Pawn pawn)
         {
-            pawn.health.AddHediff(PilgrimDefOf.AnimaPilgrims_Blessing);
+            if (!pawn.health.hediffSet.HasHediff(PilgrimDefOf.AnimaPilgrims_Blessing))
+            {
+                pawn.health.AddHediff(PilgrimDefOf.AnimaPilgrims_Blessing);
+            }
         }
     }
 

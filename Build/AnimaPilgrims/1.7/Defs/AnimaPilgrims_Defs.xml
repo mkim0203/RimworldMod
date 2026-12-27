@@ -64,11 +64,12 @@
     </raidCommonalityFromPointsCurve>
   </FactionDef>
 
-  <!-- 순례자 행동 순서 = 싸우는 동료에게 모두 지원·집 앞에 모이기 > 근처 적과 교전 > 불 끄기 > 순례자 치료 > 의식·짐 싸기 > 식사 > 잠 > 동물 치료 > 도축·요리·식량 구하기 > 짐 풀기·집 짓기 > 기도 > 배회 -->
+  <!-- 순례자 행동 순서 = 마지막 의식을 이끄는 장로 > 싸우는 동료에게 모두 지원·집 앞에 모이기 > 근처 적과 교전 > 불 끄기 > 순례자 치료 > 의식·짐 싸기 > 식사 > 잠 > 동물 치료 > 도축·요리·식량 구하기 > 짐 풀기·집 짓기·집 수리 > 집 청소 > 기도 > 배회 -->
   <DutyDef>
     <defName>AnimaPilgrims_Stay</defName>
     <thinkNode Class="ThinkNode_Priority">
       <subNodes>
+        <li Class="AnimaPilgrims.JobGiver_PilgrimFinale" />
         <li Class="AnimaPilgrims.JobGiver_PilgrimRally" />
         <li Class="JobGiver_AIDefendPoint">
           <targetAcquireRadius>35</targetAcquireRadius>
@@ -123,6 +124,36 @@
     </thinkNode>
   </DutyDef>
 
+  <!-- 순례자를 쫓아온 해적: 순례자(와 가까운 적) 공격 > 순례자에게 가기·나무 태우기 > 배회 -->
+  <DutyDef>
+    <defName>AnimaPilgrims_Chase</defName>
+    <alwaysShowWeapon>true</alwaysShowWeapon>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="AnimaPilgrims.JobGiver_HuntersFight">
+          <targetAcquireRadius>45</targetAcquireRadius>
+          <targetKeepRadius>50</targetKeepRadius>
+        </li>
+        <li Class="AnimaPilgrims.JobGiver_HuntersAdvance" />
+        <li Class="JobGiver_WanderNearDutyLocation">
+          <wanderRadius>8</wanderRadius>
+        </li>
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+
+  <JobDef>
+    <defName>AnimaPilgrims_BurnTree</defName>
+    <driverClass>AnimaPilgrims.JobDriver_BurnTree</driverClass>
+    <reportString>burning TargetA.</reportString>
+    <alwaysShowWeapon>true</alwaysShowWeapon>
+  </JobDef>
+
+  <LetterDef ParentName="CustomChoiceLetterBase">
+    <defName>AnimaPilgrims_JoinLetter</defName>
+    <letterClass>AnimaPilgrims.ChoiceLetter_PilgrimJoin</letterClass>
+  </LetterDef>
+
   <JobDef>
     <defName>AnimaPilgrims_Unload</defName>
     <driverClass>AnimaPilgrims.JobDriver_PilgrimUnload</driverClass>
@@ -132,6 +163,11 @@
     <defName>AnimaPilgrims_Build</defName>
     <driverClass>AnimaPilgrims.JobDriver_PilgrimBuild</driverClass>
     <reportString>building a house.</reportString>
+  </JobDef>
+  <JobDef>
+    <defName>AnimaPilgrims_Clean</defName>
+    <driverClass>AnimaPilgrims.JobDriver_PilgrimClean</driverClass>
+    <reportString>cleaning the house.</reportString>
   </JobDef>
   <JobDef>
     <defName>AnimaPilgrims_PlaceBed</defName>
@@ -180,9 +216,22 @@
     <reportString>praying to TargetB.</reportString>
   </JobDef>
   <JobDef>
+    <defName>AnimaPilgrims_Light</defName>
+    <driverClass>AnimaPilgrims.JobDriver_PilgrimLight</driverClass>
+    <reportString>calling light to the anima tree.</reportString>
+  </JobDef>
+  <JobDef>
     <defName>AnimaPilgrims_Ritual</defName>
     <driverClass>AnimaPilgrims.JobDriver_PilgrimRitual</driverClass>
     <reportString>performing a linking ritual with TargetA.</reportString>
+  </JobDef>
+
+  <!-- 5번째 이야기의 의식. 맞아도 멈추지 않습니다. -->
+  <JobDef>
+    <defName>AnimaPilgrims_Finale</defName>
+    <driverClass>AnimaPilgrims.JobDriver_PilgrimRitual</driverClass>
+    <reportString>performing the last ritual with TargetA.</reportString>
+    <checkOverrideOnDamage>Never</checkOverrideOnDamage>
   </JobDef>
 
   <JobDef>
@@ -233,6 +282,19 @@
         <label>watched pilgrims pray</label>
         <description>I watched the pilgrims pray to the anima tree. It was calming.</description>
         <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>AnimaPilgrims_WitnessedAscension</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>saw the elder vanish in light</label>
+        <description>A pillar of light came down and the pilgrim elder rose into it, smiling. I do not know what I saw, but I feel at peace.</description>
+        <baseMoodEffect>3</baseMoodEffect>
       </li>
     </stages>
   </ThoughtDef>

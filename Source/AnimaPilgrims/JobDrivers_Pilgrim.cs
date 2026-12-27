@@ -4,6 +4,7 @@ using RimWorld;
 using UnityEngine;
 using Verse;
 using Verse.AI;
+using Verse.Sound;
 
 namespace AnimaPilgrims
 {
@@ -41,9 +42,23 @@ namespace AnimaPilgrims
         }
     }
 
-    // A = 지을 칸, B = 나무 더미.
+    // A = 지을 칸, B = 나무 더미. 재건설 때 침낭 자리면 B = 가죽 더미.
     public class JobDriver_PilgrimBuild : JobDriver_Pilgrim
     {
+        private bool forbidden; // 처음부터 금지돼 있던(순례자가 챙겨 둔) 재료인지
+
+        public override void Notify_Starting()
+        {
+            base.Notify_Starting();
+            forbidden = TargetB.HasThing && TargetThingB.IsForbidden(Faction.OfPlayer);
+        }
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref forbidden, "forbidden");
+        }
+
         public override bool TryMakePreToilReservations(bool errorOnFailed)
         {
             return pawn.Reserve(TargetA, job, 1, -1, null, errorOnFailed)
@@ -78,6 +93,24 @@ namespace AnimaPilgrims
             {
                 PlanItem item = Camp.plan.FirstOrDefault(p => !p.done && !p.remove && p.cell == TargetA.Cell);
                 Thing carried = pawn.carryTracker.CarriedThing;
+                if (carried != null && carried.def.IsLeather)
+                {
+                    if (carried.stackCount >= job.count && Camp.SpotFree(ThingDefOf.Bedroll, TargetA.Cell))
+                    {
+                        ThingDef leather = carried.def;
+                        pawn.carryTracker.DestroyCarriedThing();
+                        Camp.MakeBed(TargetA.Cell, leather);
+                    }
+
+                    return;
+                }
+
+                // 재건설 중에는 그사이 플레이어가 지은 것을 밀어내지 않습니다.
+                if (item != null && Camp.Phase == PilgrimPhase.Worship && !Camp.SpotFree(item.def, item.cell))
+                {
+                    return;
+                }
+
                 if (item == null || carried == null || carried.def != ThingDefOf.WoodLog || carried.stackCount < job.count)
                 {
                     return;
@@ -91,11 +124,40 @@ namespace AnimaPilgrims
         // 도중에 멈추면 들고 있던 나무를 다시 자기 나무로 쓸 수 있게 금지 상태로 내려놓습니다.
         private void DropWoodForbidden()
         {
+            if (Camp?.Phase == PilgrimPhase.Worship)
+            {
+                if (forbidden && pawn.Spawned && pawn.carryTracker?.CarriedThing != null
+                    && pawn.carryTracker.TryDropCarriedThing(pawn.Position, ThingPlaceMode.Near, out Thing material))
+                {
+                    Camp.Keep(material);
+                }
+
+                return;
+            }
+
             if (pawn.Spawned && pawn.carryTracker?.CarriedThing?.def == ThingDefOf.WoodLog
                 && pawn.carryTracker.TryDropCarriedThing(pawn.Position, ThingPlaceMode.Near, out Thing dropped))
             {
                 dropped.SetForbidden(true, false);
             }
+        }
+    }
+
+    // A = 집 안의 오물이나 풀.
+    public class JobDriver_PilgrimClean : JobDriver_Pilgrim
+    {
+        public override bool TryMakePreToilReservations(bool errorOnFailed)
+        {
+            return pawn.Reserve(TargetA, job, 1, -1, null, errorOnFailed);
+        }
+
+        protected override IEnumerable<Toil> MakeNewToils()
+        {
+            FailIfNotCamping();
+            this.FailOnDespawnedOrNull(TargetIndex.A);
+            yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);
+            yield return Work(60 * ((TargetThingA as Filth)?.thickness ?? 1), TargetIndex.A).WithEffect(() => EffecterDefOf.Clean, TargetIndex.A);
+            yield return Toils_General.Do(() => TargetThingA.Destroy());
         }
     }
 
@@ -369,7 +431,11 @@ namespace AnimaPilgrims
                 IntVec3 cell = corpse.Position;
                 foreach (Thing product in corpse.InnerPawn.ButcherProducts(pawn, 1f).ToList())
                 {
-                    if (!PilgrimUtility.IsRawMeat(product) || !pawn.inventory.innerContainer.TryAdd(product))
+                    if (product.def.IsLeather)
+                    {
+                        Camp.DropLeather(product, cell);
+                    }
+                    else if (!PilgrimUtility.IsRawMeat(product) || !pawn.inventory.innerContainer.TryAdd(product))
                     {
                         GenPlace.TryPlaceThing(product, cell, Map, ThingPlaceMode.Near);
                     }
@@ -512,7 +578,7 @@ namespace AnimaPilgrims
             if (job.def == PilgrimDefOf.AnimaPilgrims_Attend)
             {
                 pray.defaultCompleteMode = ToilCompleteMode.Never;
-                pray.AddEndCondition(() => Camp?.Phase == PilgrimPhase.Ritual ? JobCondition.Ongoing : JobCondition.Succeeded);
+                pray.AddEndCondition(() => Camp?.Phase == PilgrimPhase.Ritual || Camp?.Mourning == true ? JobCondition.Ongoing : JobCondition.Succeeded);
             }
             else
             {
@@ -524,18 +590,53 @@ namespace AnimaPilgrims
         }
     }
 
+    // A = 나무 곁 자리, B = 빛을 띄울 칸. 장로가 빛의 바늘구멍을 씁니다.
+    public class JobDriver_PilgrimLight : JobDriver_Pilgrim
+    {
+        public override bool TryMakePreToilReservations(bool errorOnFailed)
+        {
+            return pawn.Reserve(TargetA, job, 1, -1, null, errorOnFailed);
+        }
+
+        protected override IEnumerable<Toil> MakeNewToils()
+        {
+            FailIfNotCamping();
+            yield return Toils_Goto.GotoCell(TargetIndex.A, PathEndMode.OnCell);
+            yield return Work(120, TargetIndex.B);
+            yield return Toils_General.Do(() => Camp.CastLight(pawn, TargetB.Cell));
+        }
+    }
+
     // A = 영혼나무, B = 나무 앞 자리. 모두 모이면 대표 한 명이 2시간 동안 의식을 이끕니다.
+    // 마지막 의식(AnimaPilgrims_Finale)은 4시간이고, 끝나면 장로가 떠오른 뒤 사라집니다.
     public class JobDriver_PilgrimRitual : JobDriver_Pilgrim
     {
         private const int RitualTicks = GenDate.TicksPerHour * 2;
+        public const int FinaleTicks = GenDate.TicksPerHour * 4;
+        private const int AscendTicks = 900;
+        private const float AscendHeight = 3.5f;
         private bool performing;
+        private bool ascending;
+        private bool ascended; // 의식을 마치고 사라지기 직전
 
         public bool Performing => performing;
+        public float Ascent => ascended ? 1f : ascending ? Mathf.Clamp01(1f - ticksLeftThisToil / (float)AscendTicks) : 0f;
+
+        public override Vector3 ForcedBodyOffset
+        {
+            get
+            {
+                float rise = Mathf.SmoothStep(0f, 1f, Ascent);
+                return new Vector3(Mathf.Sin(Find.TickManager.TicksGame * 0.05f) * 0.06f * rise, 0f, AscendHeight * rise);
+            }
+        }
 
         public override void ExposeData()
         {
             base.ExposeData();
             Scribe_Values.Look(ref performing, "performing");
+            Scribe_Values.Look(ref ascending, "ascending");
+            Scribe_Values.Look(ref ascended, "ascended");
         }
 
         public override bool TryMakePreToilReservations(bool errorOnFailed)
@@ -547,7 +648,7 @@ namespace AnimaPilgrims
         {
             FailIfNotCamping();
             this.FailOnDespawnedOrNull(TargetIndex.A);
-            this.FailOn(() => Camp?.Phase != PilgrimPhase.Ritual);
+            this.FailOn(() => !ascended && Camp?.Phase != PilgrimPhase.Ritual);
             yield return TargetB.IsValid && TargetB.Cell != default
                 ? Toils_Goto.GotoCell(TargetIndex.B, PathEndMode.OnCell)
                 : Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);
@@ -566,16 +667,60 @@ namespace AnimaPilgrims
             yield return wait;
 
             Toil ritual = ToilMaker.MakeToil("AnimaPilgrims_Ritual");
-            ritual.initAction = () => performing = true;
-            ritual.tickAction = FaceCrowd;
+            ritual.initAction = () =>
+            {
+                performing = true;
+                if (Camp.Finale)
+                {
+                    ticksLeftThisToil = Mathf.Max(1, FinaleTicks - Camp.finaleTicks); // 끊겼으면 이어서
+                }
+            };
+            ritual.tickAction = () =>
+            {
+                FaceCrowd();
+                if (Camp.Finale)
+                {
+                    Camp.finaleTicks = Mathf.Clamp(FinaleTicks - ticksLeftThisToil, 0, FinaleTicks);
+                }
+            };
             ritual.handlingFacing = true;
             ritual.socialMode = RandomSocialMode.Off;
             ritual.defaultCompleteMode = ToilCompleteMode.Delay;
             ritual.defaultDuration = RitualTicks;
-            ritual.WithProgressBarToilDelay(TargetIndex.A);
+            ritual.WithProgressBar(TargetIndex.A, () => 1f - ticksLeftThisToil / (float)(Camp?.Finale == true ? FinaleTicks : RitualTicks));
             ritual.PlaySustainerOrSound(() => PilgrimCeremony.SpeechSound(pawn));
             yield return ritual;
-            yield return Toils_General.Do(() => Camp.CompleteRitual(pawn));
+
+            Toil ascend = ToilMaker.MakeToil("AnimaPilgrims_Ascend");
+            ascend.initAction = () =>
+            {
+                if (!Camp.Finale)
+                {
+                    ReadyForNextToil();
+                    return;
+                }
+
+                ascending = true;
+                DefDatabase<SoundDef>.GetNamedSilentFail("AnimaTreeLink")?.PlayOneShot(new TargetInfo(TargetThingA));
+            };
+            ascend.tickAction = FaceCrowd;
+            ascend.handlingFacing = true;
+            ascend.socialMode = RandomSocialMode.Off;
+            ascend.defaultCompleteMode = ToilCompleteMode.Delay;
+            ascend.defaultDuration = AscendTicks;
+            yield return ascend;
+
+            yield return Toils_General.Do(() =>
+            {
+                bool finale = Camp.Finale;
+                ascended = finale;
+                Camp.CompleteRitual(pawn);
+                if (!finale)
+                {
+                    EndJobWith(JobCondition.Succeeded);
+                }
+            });
+            yield return Toils_General.Wait(60); // 떠 있는 채로 사라지게 합니다(LordJob_AnimaPilgrims.Vanish).
         }
 
         // 나무를 등지고 모인 사람들을 바라봅니다.

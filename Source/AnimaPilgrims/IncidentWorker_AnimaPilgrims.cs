@@ -13,6 +13,8 @@ namespace AnimaPilgrims
         private const int PemmicanPerPerson = 32; // 0.05 × 32 = 1.6 = 하루치
         private const int PeoplePerCarrier = 4;
         private const float SpareWoodFactor = 1.3f;
+        private const int PointsPerExtra = 100; // 습격 점수 이만큼마다 1명 추가
+        private static readonly IntRange BasePeople = new IntRange(4, 8);
 
         private static readonly (string kind, float weight)[] Kinds =
         {
@@ -22,12 +24,12 @@ namespace AnimaPilgrims
         protected override bool CanFireNowSub(IncidentParms parms)
         {
             return parms.target is Map map && base.CanFireNowSub(parms) && ModsConfig.RoyaltyActive
-                && PilgrimUtility.FindTree(map) != null && !PilgrimUtility.JobsOn(map).Any();
+                && PilgrimUtility.FindTree(map) != null && !PilgrimUtility.AnyVisit;
         }
 
         protected override bool TryExecuteWorker(IncidentParms parms)
         {
-            if (!(parms.target is Map map) || !ModsConfig.RoyaltyActive || PilgrimUtility.JobsOn(map).Any())
+            if (!(parms.target is Map map) || !ModsConfig.RoyaltyActive || PilgrimUtility.AnyVisit)
             {
                 return false;
             }
@@ -40,11 +42,17 @@ namespace AnimaPilgrims
 
             AnimaPilgrimsSettings settings = AnimaPilgrimsMod.Settings;
             // 기본 인원 + 현재 습격 점수(게임이 습격 규모를 정할 때 쓰는 값)에 비례한 추가 인원.
-            int people = settings.people.RandomInRange + Mathf.FloorToInt(StorytellerUtility.DefaultThreatPointsNow(map) / settings.pointsPerExtra);
-            people = Mathf.Clamp(people, 1, settings.maxPeople);
-            if (!PilgrimHouse.TryFindExisting(map, tree, people, out CellRect house) && !PilgrimHouse.TryFindSite(map, tree, people, out house))
+            int people = BasePeople.RandomInRange + Mathf.FloorToInt(StorytellerUtility.DefaultThreatPointsNow(map) / PointsPerExtra);
+            people = Mathf.Clamp(people, 1, PilgrimHouse.MaxPeople);
+            if (!PilgrimHouse.TryFindRemembered(map, tree, people, out CellRect house, out CellRect oldHouse)
+                && !PilgrimHouse.TryFindExisting(map, tree, people, out house, out oldHouse))
             {
-                return false;
+                if (!PilgrimHouse.TryFindSite(map, tree, people, out house))
+                {
+                    return false;
+                }
+
+                oldHouse = house;
             }
 
             TraverseParms walk = TraverseParms.For(TraverseMode.PassDoors);
@@ -58,14 +66,32 @@ namespace AnimaPilgrims
             PilgrimUtility.SetPlayerRelation(faction, FactionRelationKind.Neutral);
 
             int stayTicks = Mathf.RoundToInt(Rand.Range((float)settings.stayDays.min, settings.stayDays.max) * GenDate.TicksPerDay);
-            LordJob_AnimaPilgrims job = new LordJob_AnimaPilgrims(map, faction, tree, house, people, stayTicks);
+            LordJob_AnimaPilgrims job = new LordJob_AnimaPilgrims(map, faction, tree, house, oldHouse, people, stayTicks);
 
+            // 지난번에 살아서 떠난 사람이 먼저 돌아오고, 모자란 자리는 새 순례자로 채웁니다.
+            PilgrimStory story = PilgrimStory.Current;
+            List<Pawn> returning = story.StartVisit(people);
             List<Pawn> pilgrims = new List<Pawn>();
             for (int i = 0; i < people; i++)
             {
-                PawnKindDef kind = DefDatabase<PawnKindDef>.GetNamed(Kinds.RandomElementByWeight(k => k.weight).kind);
-                Pawn pawn = PawnGenerator.GeneratePawn(new PawnGenerationRequest(kind, faction, PawnGenerationContext.NonPlayer, map.Tile,
-                    forceGenerateNewPawn: true, forceAddFreeWarmLayerIfNeeded: true, allowFood: false));
+                Pawn pawn = i < returning.Count ? returning[i] : null;
+                PawnKindDef kind = pawn?.kindDef ?? DefDatabase<PawnKindDef>.GetNamed(Kinds.RandomElementByWeight(k => k.weight).kind);
+                PawnGenerationRequest request = new PawnGenerationRequest(kind, faction, PawnGenerationContext.NonPlayer, map.Tile,
+                    forceGenerateNewPawn: true, forceAddFreeWarmLayerIfNeeded: true, allowFood: false);
+                if (pawn == null)
+                {
+                    pawn = PawnGenerator.GeneratePawn(request);
+                }
+                else
+                {
+                    Find.WorldPawns.RemovePawn(pawn);
+                    PilgrimGear.Refresh(pawn, request);
+                    if (map.mapTemperature.OutdoorTemp < pawn.GetStatValue(StatDefOf.ComfyTemperatureMin) - 10f)
+                    {
+                        PawnApparelGenerator.GenerateStartingApparelFor(pawn, request); // 지난번 옷으로는 얼어 죽을 추위
+                    }
+                }
+
                 Thing pemmican = ThingMaker.MakeThing(ThingDefOf.Pemmican);
                 pemmican.stackCount = PemmicanPerPerson;
                 pawn.inventory.innerContainer.TryAdd(pemmican);
@@ -73,6 +99,8 @@ namespace AnimaPilgrims
                 pilgrims.Add(pawn);
             }
 
+            bool newElder = story.Join(pilgrims);
+            PilgrimGear.DressGroup(pilgrims, story.Elder, map.mapTemperature.OutdoorTemp);
             List<Pawn> carriers = MakeCarriers(faction, map, job, people);
             List<Pawn> all = pilgrims.Concat(carriers).ToList();
             foreach (Pawn pawn in all)
@@ -81,9 +109,15 @@ namespace AnimaPilgrims
             }
 
             LordMaker.MakeNewLord(faction, job, map, all);
-            SendStandardLetter("AnimaPilgrims_LetterLabel".Translate(),
-                "AnimaPilgrims_LetterText".Translate(people, Mathf.RoundToInt(stayTicks / (float)GenDate.TicksPerDay)),
-                LetterDefOf.NeutralEvent, parms, pilgrims);
+            int days = Mathf.RoundToInt(stayTicks / (float)GenDate.TicksPerDay);
+            TaggedString text = returning.Count == 0 ? "AnimaPilgrims_LetterText".Translate(people, days)
+                : "AnimaPilgrims_ReturnText".Translate(people, days, returning.Count);
+            if (returning.Count > 0)
+            {
+                text += "\n\n" + (newElder ? "AnimaPilgrims_ReturnNewElder" : "AnimaPilgrims_ReturnElder").Translate(story.Elder.LabelShort);
+            }
+
+            SendStandardLetter("AnimaPilgrims_LetterLabel".Translate(), text, LetterDefOf.NeutralEvent, parms, pilgrims);
             return true;
         }
 
@@ -109,12 +143,10 @@ namespace AnimaPilgrims
                 carriers[i % count].inventory.innerContainer.TryAdd(stack, false);
             }
 
-            ThingDef leather = DefDatabase<ThingDef>.GetNamedSilentFail("Leather_Plain") ?? ThingDefOf.Cloth;
             int newBeds = job.beds.Count(c => c.GetFirstThing(map, ThingDefOf.Bedroll) == null); // 옛 집에 남은 침낭은 다시 씁니다.
             for (int i = 0; i < newBeds; i++)
             {
-                Thing bed = ThingMaker.MakeThing(ThingDefOf.Bedroll, leather);
-                carriers[i % count].inventory.innerContainer.TryAdd(bed.TryMakeMinified(), false);
+                carriers[i % count].inventory.innerContainer.TryAdd(PilgrimUtility.MakePackedBed(), false);
             }
 
             return carriers;

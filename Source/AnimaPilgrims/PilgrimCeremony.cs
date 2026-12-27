@@ -18,10 +18,18 @@ namespace AnimaPilgrims
 
         private Sustainer music;
         private Mote rays;
+        private WeatherEvent_PilgrimSky sky; // 마지막 의식의 하늘과 빛기둥
+        private int nextPulse;
 
-        public void Tick(Thing tree, Pawn speaker)
+        // progress는 마지막 의식의 진행도(0~1), 보통 의식이면 음수. ascent는 장로가 떠오른 정도(0~1).
+        public void Tick(Thing tree, Pawn speaker, float progress, float ascent)
         {
             Map map = tree.Map;
+            if (progress >= 0f)
+            {
+                FinaleTick(tree, speaker, progress, ascent);
+            }
+
             if (music == null || music.Ended)
             {
                 SoundDef sound = DefDatabase<SoundDef>.GetNamedSilentFail("RitualSustainer_Animalist");
@@ -54,15 +62,50 @@ namespace AnimaPilgrims
                 }
             }
 
-            if (now % 480 == 0)
+            if (now % 480 == 0 && ascent <= 0f)
             {
                 MoteMaker.MakeSpeechBubble(speaker, JobDriver_GiveSpeech.moteIcon);
             }
 
-            if (now % 600 == 0)
+            if (now % 600 == 0 && progress < 0f)
             {
                 FleckMaker.Static(tree.Position, map, FleckDefOf.PsycastAreaEffect, 4f);
             }
+        }
+
+        // 의식이 진행될수록 하늘이 어두워지고 나무의 빛과 울림이 강해집니다. 마지막에 빛기둥이 내려옵니다.
+        private void FinaleTick(Thing tree, Pawn speaker, float progress, float ascent)
+        {
+            Map map = tree.Map;
+            if (sky == null || sky.Expired)
+            {
+                sky = new WeatherEvent_PilgrimSky(map);
+                map.weatherManager.eventHandler.AddEvent(sky);
+            }
+
+            sky.Feed(speaker.Position.ToVector3Shifted(), progress, ascent * 1.5f);
+
+            int now = Find.TickManager.TicksGame;
+            if (ascent > 0f && now % 20 == 0 && Find.CurrentMap == map)
+            {
+                Find.CameraDriver.shaker.DoShake(0.03f * ascent);
+            }
+
+            if (now < nextPulse)
+            {
+                return;
+            }
+
+            nextPulse = now + (ascent > 0f ? 120 : Mathf.RoundToInt(Mathf.Lerp(900f, 300f, progress)));
+            FleckMaker.Static(tree.Position, map, FleckDefOf.PsycastAreaEffect, Mathf.Lerp(4f, 10f, progress));
+            FleckMaker.ThrowLightningGlow(tree.DrawPos, map, Mathf.Lerp(2f, 5f, progress));
+            SoundDefOf.PsycastPsychicPulse.PlayOneShot(new TargetInfo(tree));
+        }
+
+        public void Vanish(Pawn pawn)
+        {
+            VanishEffect(pawn);
+            sky?.Flash();
         }
 
         private static void ThrowLeaf(Thing tree, string defName, Vector3 offset, float direction)
@@ -91,6 +134,15 @@ namespace AnimaPilgrims
         {
             DefDatabase<SoundDef>.GetNamedSilentFail("RitualConclusion_Positive")?.PlayOneShot(new TargetInfo(tree));
             FleckMaker.Static(tree.Position, tree.Map, FleckDefOf.PsycastAreaEffect, 10f);
+        }
+
+        // 장로가 빛과 함께 사라집니다.
+        public static void VanishEffect(Pawn pawn)
+        {
+            FleckMaker.Static(pawn.DrawPos, pawn.Map, FleckDefOf.PsycastSkipFlashEntry, 3f);
+            FleckMaker.ThrowLightningGlow(pawn.DrawPos, pawn.Map, 6f);
+            FleckMaker.Static(pawn.Position, pawn.Map, FleckDefOf.PsycastAreaEffect, 10f);
+            SoundDefOf.Psycast_Skip_Entry.PlayOneShot(new TargetInfo(pawn.Position, pawn.Map));
         }
 
         public static SoundDef SpeechSound(Pawn speaker)

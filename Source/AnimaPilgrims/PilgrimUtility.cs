@@ -16,9 +16,12 @@ namespace AnimaPilgrims
         public static DutyDef AnimaPilgrims_Stay;
         public static DutyDef AnimaPilgrims_Defend;
         public static DutyDef AnimaPilgrims_Carrier;
+        public static DutyDef AnimaPilgrims_Chase;
         public static ThoughtDef AnimaPilgrims_WatchedPrayer;
+        public static ThoughtDef AnimaPilgrims_WitnessedAscension;
         public static JobDef AnimaPilgrims_Unload;
         public static JobDef AnimaPilgrims_Build;
+        public static JobDef AnimaPilgrims_Clean;
         public static JobDef AnimaPilgrims_PlaceBed;
         public static JobDef AnimaPilgrims_PackBed;
         public static JobDef AnimaPilgrims_Forage;
@@ -28,13 +31,27 @@ namespace AnimaPilgrims
         public static JobDef AnimaPilgrims_Butcher;
         public static JobDef AnimaPilgrims_Cook;
         public static JobDef AnimaPilgrims_Pray;
+        public static JobDef AnimaPilgrims_Light;
         public static JobDef AnimaPilgrims_Ritual;
+        public static JobDef AnimaPilgrims_Finale;
         public static JobDef AnimaPilgrims_Attend;
         public static JobDef AnimaPilgrims_Care;
         public static JobDef AnimaPilgrims_Rescue;
+        public static JobDef AnimaPilgrims_BurnTree;
+        public static LetterDef AnimaPilgrims_JoinLetter;
         public static HediffDef AnimaPilgrims_Blessing;
+        public static AbilityDef SolarPinhole;
         public static ThingDef RawBerries;
         public static ThingDef Plant_Bush;
+        public static ThingDef Apparel_RobeRoyal;
+        public static ThingDef Apparel_VestRoyal;
+        public static ThingDef Apparel_Corset;
+        public static ThingDef Apparel_ShirtRuffle;
+        public static ThingDef Apparel_Pants;
+        public static ThingDef Apparel_TribalA;
+        public static ThingDef Apparel_Cape;
+        public static ThingDef WoolMuffalo;
+        public static ThingDef WoolMegasloth;
 
         static PilgrimDefOf()
         {
@@ -69,6 +86,9 @@ namespace AnimaPilgrims
         {
             return map.lordManager.lords.Select(l => l.LordJob).OfType<LordJob_AnimaPilgrims>();
         }
+
+        // 순례자 무리는 하나뿐이므로 다른 맵에 와 있어도 새로 오지 않습니다.
+        public static bool AnyVisit => Find.Maps.Any(m => JobsOn(m).Any());
 
         public static Thing FindTree(Map map)
         {
@@ -137,6 +157,13 @@ namespace AnimaPilgrims
             }
         }
 
+        // 순례자가 짐으로 가져오는 침낭.
+        public static Thing MakePackedBed()
+        {
+            ThingDef leather = DefDatabase<ThingDef>.GetNamedSilentFail("Leather_Plain") ?? ThingDefOf.Cloth;
+            return ThingMaker.MakeThing(ThingDefOf.Bedroll, leather).TryMakeMinified();
+        }
+
         // ---- 식량 ----
 
         // 먹을 수 있는 것 전부(날것 포함, 사람 고기 제외).
@@ -198,13 +225,43 @@ namespace AnimaPilgrims
         }
     }
 
+    // 순례자가 마지막으로 머문 집의 자리와 그때의 영혼나무 위치. 집이 다 부서져도 다음 순례자가 같은 자리에 다시 짓게 합니다.
+    public class MapComponent_PilgrimHouse : MapComponent
+    {
+        public CellRect house;
+        public IntVec3 tree = IntVec3.Invalid;
+
+        public MapComponent_PilgrimHouse(Map map) : base(map)
+        {
+        }
+
+        public override void ExposeData()
+        {
+            Scribe_Values.Look(ref house, "house");
+            Scribe_Values.Look(ref tree, "tree", IntVec3.Invalid);
+        }
+    }
+
     // 집 자리 찾기와 설계. 안쪽 세로 8칸: 침낭 2줄(위·아래) + 가운데 4칸에 식탁·의자·모닥불. 가로는 인원에 맞춰 늘어납니다.
     public static class PilgrimHouse
     {
-        private const float MinTreeDistance = 29f; // 영혼나무의 인공 건물 감점 반경(27.9) 바깥
+        public const int MaxPeople = 20;
         private const float MaxTreeDistance = 90f;
         private const int InnerHeight = 8;
         private const int YardDepth = 4; // 문(왼쪽 벽) 바깥 짐 자리
+
+        // 영혼나무의 인공 건물 감점 반경(게임 Def 값)보다 1칸 바깥.
+        private static float MinTreeDistance(Thing tree)
+        {
+            float radius = tree.def.GetCompProperties<CompProperties_MeditationFocus>()?.offsets.OfType<FocusStrengthOffset_ArtificialBuildings>()
+                .Select(o => o.radius).DefaultIfEmpty(0f).Max() ?? 0f;
+            return radius + 1f;
+        }
+
+        private static float TreeDistance(CellRect rect, Thing tree)
+        {
+            return rect.ClosestCellTo(tree.Position).DistanceTo(tree.Position);
+        }
 
         private static int InnerWidth(int people)
         {
@@ -215,6 +272,8 @@ namespace AnimaPilgrims
         {
             int width = InnerWidth(people) + 2;
             int height = InnerHeight + 2;
+            int fullWidth = Mathf.Max(width, InnerWidth(MaxPeople) + 2); // 나중에 가장 크게 넓혀도 나무에 영향을 주지 않을 자리
+            float minDistance = MinTreeDistance(tree);
             rect = default;
             float best = float.MaxValue;
             CellRect area = CellRect.CenteredOn(tree.Position, (int)MaxTreeDistance).ClipInsideRect(CellRect.WholeMap(map).ContractedBy(12));
@@ -224,8 +283,8 @@ namespace AnimaPilgrims
                 for (int z = area.minZ; z + height - 1 <= area.maxZ; z++)
                 {
                     CellRect candidate = new CellRect(x, z, width, height);
-                    float distance = candidate.ClosestCellTo(tree.Position).DistanceTo(tree.Position);
-                    if (distance < MinTreeDistance || distance >= best || distance > MaxTreeDistance || !SiteClear(map, candidate))
+                    float distance = TreeDistance(candidate, tree);
+                    if (TreeDistance(new CellRect(x, z, fullWidth, height), tree) < minDistance || distance >= best || distance > MaxTreeDistance || !SiteClear(map, candidate))
                     {
                         continue;
                     }
@@ -245,12 +304,10 @@ namespace AnimaPilgrims
         private static bool SiteClear(Map map, CellRect rect)
         {
             // 집 둘레 1칸과 문 앞 짐 자리도 비어 있어야 문과 짐 자리가 막히지 않습니다.
-            CellRect needed = rect.ExpandedBy(1);
-            needed.minX -= YardDepth;
-            return CellsClear(map, needed);
+            return CellsClear(map, WithYard(rect));
         }
 
-        private static bool CellsClear(Map map, CellRect needed)
+        private static bool CellsClear(Map map, CellRect needed, bool allowItems = false)
         {
             foreach (IntVec3 c in needed)
             {
@@ -262,7 +319,7 @@ namespace AnimaPilgrims
 
                 foreach (Thing t in c.GetThingList(map))
                 {
-                    if (t is Pawn || t.def.category == ThingCategory.Filth || t.def.category == ThingCategory.Ethereal || t.def.category == ThingCategory.Mote)
+                    if (t is Pawn || (allowItems && t.def.category == ThingCategory.Item) || t.def.category == ThingCategory.Filth || t.def.category == ThingCategory.Ethereal || t.def.category == ThingCategory.Mote)
                     {
                         continue;
                     }
@@ -278,11 +335,83 @@ namespace AnimaPilgrims
             return true;
         }
 
-        // 이전 순례자가 남긴 집 찾기: 나무 식탁·문·동쪽 벽의 위치가 이 모드의 설계와 맞는 집.
-        // 인원이 더 많으면 동쪽으로 넓힐 수 있는 집만 고르고, 플레이어가 차지한 집은 쓰지 않습니다.
-        public static bool TryFindExisting(Map map, Thing tree, int people, out CellRect rect)
+        // 영혼나무 위치가 그대로면, 얼마나 부서졌든 지난번 집 자리를 다시 씁니다. 플레이어가 차지했거나 넓힐 자리가 없으면 쓰지 않습니다.
+        public static bool TryFindRemembered(Map map, Thing tree, int people, out CellRect rect, out CellRect old)
         {
             rect = default;
+            old = default;
+            MapComponent_PilgrimHouse last = map.GetComponent<MapComponent_PilgrimHouse>();
+            if (last == null || last.tree != tree.Position || !Unclaimed(map, last.house) || !TryFit(map, tree, last.house, people, out CellRect wide))
+            {
+                return false;
+            }
+
+            TraverseParms walk = TraverseParms.For(TraverseMode.PassDoors);
+            IntVec3 door = new IntVec3(wide.minX, 0, wide.minZ + 4);
+            if (!map.reachability.CanReach(door, tree, PathEndMode.Touch, walk) || !map.reachability.CanReachMapEdge(door, walk))
+            {
+                return false;
+            }
+
+            rect = wide;
+            old = last.house;
+            return true;
+        }
+
+        // 옛 집을 이번 인원에 맞춥니다. 모든 칸이 영혼나무의 감점 반경 밖에 있어야 합니다.
+        // 그대로(모자라면 동쪽으로 넓혀) 쓸 수 없으면, 필요한 크기로 줄이거나 서쪽·동쪽으로 가장 조금 옮긴 자리를 고릅니다.
+        private static bool TryFit(Map map, Thing tree, CellRect old, int people, out CellRect rect)
+        {
+            int needed = InnerWidth(people) + 2;
+            rect = new CellRect(old.minX, old.minZ, Mathf.Max(old.Width, needed), old.Height);
+            if (Fits(map, tree, old, rect))
+            {
+                return true;
+            }
+
+            for (int shift = 0; shift < old.Width; shift++)
+            {
+                rect = new CellRect(old.minX - shift, old.minZ, needed, old.Height);
+                if (Fits(map, tree, old, rect))
+                {
+                    return true;
+                }
+
+                rect = new CellRect(old.minX + shift, old.minZ, needed, old.Height);
+                if (Fits(map, tree, old, rect))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        // 옛 집과 그 둘레가 아닌 새 칸만 비어 있는지 봅니다. 바닥에 떨어진 물건은 지으면서 옆으로 옮겨지므로 막지 않습니다.
+        private static bool Fits(Map map, Thing tree, CellRect old, CellRect rect)
+        {
+            if (TreeDistance(rect, tree) < MinTreeDistance(tree))
+            {
+                return false;
+            }
+
+            CellRect used = WithYard(old);
+            return WithYard(rect).Cells.All(c => used.Contains(c) || CellsClear(map, CellRect.SingleCell(c), true));
+        }
+
+        private static CellRect WithYard(CellRect rect)
+        {
+            CellRect all = rect.ExpandedBy(1);
+            all.minX -= YardDepth;
+            return all;
+        }
+
+        // 이전 순례자가 남긴 집 찾기: 나무 식탁·문·동쪽 벽의 위치가 이 모드의 설계와 맞는 집.
+        // 이번 인원에 맞출 수 있는(TryFit) 집만 고르고, 플레이어가 차지한 집은 쓰지 않습니다.
+        public static bool TryFindExisting(Map map, Thing tree, int people, out CellRect rect, out CellRect oldRect)
+        {
+            rect = default;
+            oldRect = default;
             float best = MaxTreeDistance;
             bool found = false;
             TraverseParms walk = TraverseParms.For(TraverseMode.PassDoors);
@@ -305,26 +434,17 @@ namespace AnimaPilgrims
                 }
 
                 CellRect old = new CellRect(door.x, door.z - 4, width, InnerHeight + 2);
-                if (width == 0 || !StillPilgrimHouse(map, old))
+                if (width == 0 || !StillPilgrimHouse(map, old) || !TryFit(map, tree, old, people, out CellRect wide))
                 {
                     continue;
                 }
 
-                int needed = InnerWidth(people) + 2;
-                if (needed > width)
-                {
-                    CellRect extra = new CellRect(old.maxX + 1, old.minZ - 1, needed - width + 1, old.Height + 2);
-                    if (!CellsClear(map, extra))
-                    {
-                        continue;
-                    }
-                }
-
-                float distance = old.ClosestCellTo(tree.Position).DistanceTo(tree.Position);
+                float distance = TreeDistance(old, tree);
                 if (distance <= best && map.reachability.CanReach(door, tree, PathEndMode.Touch, walk) && map.reachability.CanReachMapEdge(door, walk))
                 {
                     best = distance;
-                    rect = new CellRect(old.minX, old.minZ, Mathf.Max(width, needed), old.Height);
+                    rect = wide;
+                    oldRect = old;
                     found = true;
                 }
             }
@@ -333,6 +453,18 @@ namespace AnimaPilgrims
         }
 
         private static bool StillPilgrimHouse(Map map, CellRect rect)
+        {
+            if (!Unclaimed(map, rect))
+            {
+                return false;
+            }
+
+            List<IntVec3> edge = rect.EdgeCells.Distinct().ToList();
+            return edge.Count(c => c.GetFirstThing(map, ThingDefOf.Wall) != null) * 2 >= edge.Count;
+        }
+
+        // 플레이어의 구역·생활 구역·건물이나 다른 건물이 없는 자리.
+        private static bool Unclaimed(Map map, CellRect rect)
         {
             if (!rect.InBounds(map))
             {
@@ -360,8 +492,7 @@ namespace AnimaPilgrims
                 }
             }
 
-            List<IntVec3> edge = rect.EdgeCells.Distinct().ToList();
-            return edge.Count(c => c.GetFirstThing(map, ThingDefOf.Wall) != null) * 2 >= edge.Count;
+            return true;
         }
 
         private static bool IsHousePart(ThingDef def)
@@ -370,8 +501,8 @@ namespace AnimaPilgrims
                 || def == ThingDefOf.Campfire || def == ThingDefOf.Bedroll;
         }
 
-        // 이미 있는 부분은 다 지은 것으로 표시하고, 새 설계와 맞지 않는 옛 부분은 먼저 치우게 합니다.
-        public static void MarkExisting(Map map, CellRect rect, List<PlanItem> plan)
+        // 이미 있는 부분은 다 지은 것으로 표시하고, 새 설계와 맞지 않는 옛 부분은 먼저 치우게 합니다. 옛 집(old)에서 새 집 밖이 된 부분은 침낭까지 치웁니다.
+        public static void MarkExisting(Map map, CellRect rect, CellRect old, List<PlanItem> plan)
         {
             plan.RemoveAll(p => p.remove);
             foreach (PlanItem item in plan)
@@ -380,11 +511,11 @@ namespace AnimaPilgrims
             }
 
             List<PlanItem> removals = new List<PlanItem>();
-            foreach (IntVec3 c in rect)
+            foreach (IntVec3 c in rect.Cells.Union(old.Cells))
             {
                 foreach (Thing t in c.GetThingList(map))
                 {
-                    if (t is Building && t.Position == c && t.def != ThingDefOf.Bedroll && IsHousePart(t.def)
+                    if (t is Building && t.Position == c && t.Faction != Faction.OfPlayer && (t.def != ThingDefOf.Bedroll || !rect.Contains(c)) && IsHousePart(t.def)
                         && !plan.Any(p => p.cell == c && p.def == t.def))
                     {
                         removals.Add(new PlanItem { def = t.def, cell = c, remove = true });

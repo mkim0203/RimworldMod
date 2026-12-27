@@ -26,6 +26,8 @@ namespace AnimaPilgrims
         private const string RetaliateMemo = "AnimaPilgrims_Retaliate";
         private const string AmbushMemo = "AnimaPilgrims_Ambush";
         private const string RoadClearMemo = "AnimaPilgrims_RoadClear";
+        private const string RetreatMemo = "AnimaPilgrims_Retreat";
+        private const int RetreatDeaths = 2; // 정착민의 폭발물에 이만큼 죽으면 후퇴
         private const int RoadCalmTicks = 300;      // 적이 사라진 뒤 다시 출발하기까지
         private const int RoadTendTimeout = 5000;   // 길에서 부상자를 치료하는 최대 시간
         private const int TravelTimeout = GenDate.TicksPerDay / 2;
@@ -38,11 +40,19 @@ namespace AnimaPilgrims
         private const int BeastMemoryTicks = 2500;
         private const int CrowdWaitTicks = GenDate.TicksPerHour; // 의식 전에 모두 모이기를 기다리는 최대 시간
         private const int AssaultGiveUpTicks = 30000;
+        private const int FinaleRaidTicks = GenDate.TicksPerHour / 2; // 마지막 의식을 시작하고 해적이 나타나기까지
+        private const int OmenRaidTicks = GenDate.TicksPerHour * 3;   // 영혼나무가 예고하고 해적이 나타나기까지
+        private const float OmenFromHour = 18.5f; // 예고하는 시각. 의식이 밤(21시~1시)에 시작되도록 맞춥니다.
+        private const float OmenToHour = 22f;
+        private const int MournTicks = GenDate.TicksPerHour * 2;      // 장로가 사라진 뒤 나무 곁을 지키는 시간
+        private const float WitnessRadius = 40f;
         private const float WatchRadius = 12f;
 
         private Faction faction;
         public Thing tree;
         public CellRect house;
+        private CellRect oldHouse; // 고쳐 쓰는 옛 집의 범위. 새로 지었으면 house와 같음
+        private List<Thing> kept = new List<Thing>(); // 정착민이 가져가지 않게 금지해 둔 가죽·자재. 떠날 때 풉니다.
         public List<PlanItem> plan = new List<PlanItem>();
         public List<IntVec3> beds = new List<IntVec3>();
         public List<IntVec3> bedsPlaced = new List<IntVec3>();
@@ -50,9 +60,25 @@ namespace AnimaPilgrims
         private int stayTicks;
         private int arriveTick = -1;
         private int phaseTick;
+        private bool bedsFilled; // 이번 방문에서 모자란 침낭을 채웠는지
         private int grassAdded;
         private PilgrimPhase phase;
         public int nextGatherSearchTick;
+        private int storyTick = -1; // 이번 방문의 이야기가 일어나는 때
+        private bool storyTold;
+        private List<Pawn> doubters = new List<Pawn>(); // 3번째 이야기: 기도를 거부하는 사람
+        private Pawn vanishing; // 5번째 이야기: 의식을 마치고 곧 사라질 장로
+        private bool huntRolled;
+        private int huntTick = -1; // 쫓아온 해적이 나타나는 때
+        private int blastDeaths; // 이번 방문에서 정착민의 폭발물에 죽은 순례자 수
+        private bool finale;     // 마지막 의식(밤에 하는 긴 의식)을 치르는 중이거나 마침
+        public int finaleTicks;  // 마지막 의식이 진행된 시간. 잠깐 끊겨도 이어서 합니다.
+        private bool finaleRaid; // 마지막 의식을 막으러 온 해적을 보냈는지
+        private int finaleRaidTick = -1; // 그 해적이 나타날 시각
+        private int omenTick = -1;       // 영혼나무가 해적을 미리 알린 시각
+        private bool omenForced;         // 개발자 모드로 예고했으면 밤과 영혼잔디를 따지지 않습니다.
+        private bool lit;        // 이번 방문에서 장로가 나무 곁에 빛을 띄웠는지
+        private List<Pawn> blastHurt = new List<Pawn>(); // 정착민의 폭발물에 다친 뒤 다른 공격은 받지 않은 순례자
 
         // 경계 상태. 저장하지 않고 불러온 뒤 다시 판단합니다.
         private bool alarm;
@@ -73,10 +99,16 @@ namespace AnimaPilgrims
         // 죽거나 쓰러진 동물은 바로 제외합니다. 아니면 같은 틱에 공격 작업을 끝없이 다시 고릅니다.
         public Pawn Beast => beast != null && beast.Spawned && !beast.Dead && !beast.Downed ? beast : null;
         public PilgrimPhase Phase => phase;
+        public bool Finale => finale;
+        // 마지막 의식을 이끄는 장로. 적이 와도 싸우지 않고 의식을 계속합니다.
+        public Pawn FinaleLeader => finale && phase == PilgrimPhase.Ritual ? ritualist : null;
+        // 장로가 사라진 뒤 짐을 싸기 전까지 나무 곁을 지킵니다. 이때 phaseTick은 끝나는 시각입니다.
+        public bool Mourning => finale && phase == PilgrimPhase.Pack && Now < phaseTick && TreeAlive;
         public IntVec3 Center => house.CenterCell;
         // 문 바깥. 나무를 내리고 짐 동물이 머무는 곳.
         public IntVec3 Yard => new IntVec3(house.minX - 3, 0, house.minZ + 4);
         public bool TreeAlive => tree != null && tree.Spawned;
+        public bool Leaving => lord.CurLordToil is LordToil_ExitMap;
         public IEnumerable<Pawn> People => lord.ownedPawns.Where(p => p.RaceProps.Humanlike && p.Spawned);
         public IEnumerable<Pawn> Carriers => lord.ownedPawns.Where(p => p.RaceProps.Animal && p.Spawned && !p.Dead);
         private static int Now => Find.TickManager.TicksGame;
@@ -87,14 +119,15 @@ namespace AnimaPilgrims
         {
         }
 
-        public LordJob_AnimaPilgrims(Map map, Faction faction, Thing tree, CellRect house, int people, int stayTicks)
+        public LordJob_AnimaPilgrims(Map map, Faction faction, Thing tree, CellRect house, CellRect oldHouse, int people, int stayTicks)
         {
             this.faction = faction;
             this.tree = tree;
             this.house = house;
+            this.oldHouse = oldHouse;
             this.stayTicks = stayTicks;
             PilgrimHouse.MakePlan(house, people, plan, beds);
-            PilgrimHouse.MarkExisting(map, house, plan);
+            PilgrimHouse.MarkExisting(map, house, oldHouse, plan);
         }
 
         public override StateGraph CreateGraph()
@@ -116,7 +149,7 @@ namespace AnimaPilgrims
 
             Transition retaliate = new Transition(travel, assault);
             retaliate.AddSources(camp, leave, defend);
-            retaliate.AddTrigger(new Trigger_PawnHarmed(1f, true, Faction.OfPlayer));
+            retaliate.AddTrigger(new Trigger_PilgrimTargeted());
             retaliate.AddTrigger(new Trigger_PilgrimArrested());
             retaliate.AddTrigger(new Trigger_Memo(RetaliateMemo));
             retaliate.AddPreAction(new TransitionAction_Custom(BecomeHostile));
@@ -148,7 +181,107 @@ namespace AnimaPilgrims
             Transition stuck = new Transition(defend, camp);
             stuck.AddTrigger(new Trigger_TicksPassed(TravelTimeout));
             graph.AddTransition(stuck);
+
+            LordToil_ExitMap retreat = new LordToil_ExitMap(LocomotionUrgency.Jog, false, true);
+            graph.AddToil(retreat);
+            retaliate.AddSource(retreat);
+            Transition fallBack = new Transition(travel, retreat);
+            fallBack.AddSources(camp, defend);
+            fallBack.AddTrigger(new Trigger_Memo(RetreatMemo));
+            fallBack.AddPreAction(new TransitionAction_Custom(AbandonHouse));
+            fallBack.AddPreAction(new TransitionAction_Message("AnimaPilgrims_BlastRetreat".Translate(), MessageTypeDefOf.NegativeEvent));
+            fallBack.AddPostAction(new TransitionAction_EndAllJobs());
+            graph.AddTransition(fallBack);
             return graph;
+        }
+
+        // ---- 정착민의 폭발물에 죽은 순례자 ----
+
+        public override void LordJobTick()
+        {
+            base.LordJobTick();
+            if (blastDeaths >= RetreatDeaths && !Leaving && !(lord.CurLordToil is LordToil_PilgrimAssault))
+            {
+                lord.ReceiveMemo(RetreatMemo);
+            }
+
+            if (Now % 60 == 0 && Retreating)
+            {
+                CallForFallen();
+            }
+        }
+
+        // ---- 떠날 때 쓰러진 동료 들쳐메기 ----
+
+        // 맵 밖으로 나가는 중(출발·후퇴·도망).
+        public bool Retreating => lord.CurLordToil is LordToil_ExitMap || lord.CurLordToil is LordToil_PanicFlee;
+
+        // 업고 갈 쓰러진 동료. 장로 먼저, 그다음 가까운 사람.
+        public static Pawn FallenFor(Pawn carrier)
+        {
+            if (carrier.Downed || carrier.carryTracker?.CarriedThing != null || !carrier.health.capacities.CapableOf(PawnCapacityDefOf.Manipulation))
+            {
+                return null;
+            }
+
+            Pawn elder = PilgrimStory.Current?.Elder;
+            return carrier.Map.mapPawns.SpawnedPawnsInFaction(carrier.Faction)
+                .Where(p => p != carrier && p.RaceProps.Humanlike && p.Downed && !p.Dead && p.HostFaction == null)
+                .OrderByDescending(p => p == elder).ThenBy(p => p.Position.DistanceToSquared(carrier.Position))
+                .FirstOrDefault(p => carrier.CanReserveAndReach(p, PathEndMode.Touch, Danger.Deadly));
+        }
+
+        // 이미 맵 밖으로 가던 사람도 돌아와 업게 합니다. 실제 작업은 Patch_JobGiver_ExitMap이 고릅니다.
+        private void CallForFallen()
+        {
+            int waiting = Comrades().Count(p => p.RaceProps.Humanlike && p.Downed && !Map.reservationManager.IsReservedByAnyoneOf(p, faction));
+            if (waiting == 0)
+            {
+                return;
+            }
+
+            foreach (Pawn pawn in People.Where(p => p.CurJobDef == JobDefOf.Goto && p.CurJob.exitMapOnArrival && FallenFor(p) != null).Take(waiting).ToList())
+            {
+                pawn.jobs.EndCurrentJob(JobCondition.InterruptForced);
+            }
+        }
+
+        // 쓰러져 무리에서 빠진 순례자도 세려고 세력과 맵으로 찾습니다.
+        public static LordJob_AnimaPilgrims VisitOf(Pawn pawn)
+        {
+            return pawn.RaceProps.Humanlike && pawn.Faction?.def == PilgrimDefOf.AnimaPilgrims_Faction && pawn.MapHeld != null
+                ? PilgrimUtility.JobsOn(pawn.MapHeld).FirstOrDefault() : null;
+        }
+
+        private static bool IsPlayerBlast(DamageInfo dinfo)
+        {
+            return dinfo.Instigator?.Faction == Faction.OfPlayer
+                && (dinfo.Def.isExplosive || (dinfo.Weapon?.thingCategories?.Any(c => c.defName == "Grenades") ?? false));
+        }
+
+        public void Notify_BlastCheck(Pawn victim, DamageInfo dinfo)
+        {
+            if (!dinfo.Def.ExternalViolenceFor(victim))
+            {
+                return;
+            }
+
+            blastHurt.Remove(victim);
+            if (IsPlayerBlast(dinfo))
+            {
+                blastHurt.Add(victim);
+            }
+        }
+
+        public void Notify_PilgrimDied(Pawn victim, DamageInfo? dinfo, Hediff culprit)
+        {
+            bool bledOut = dinfo == null && culprit?.def == HediffDefOf.BloodLoss && blastHurt.Contains(victim);
+            if (bledOut || (dinfo != null && IsPlayerBlast(dinfo.Value)))
+            {
+                blastDeaths++;
+            }
+
+            blastHurt.Remove(victim);
         }
 
         public void Retaliate()
@@ -159,6 +292,7 @@ namespace AnimaPilgrims
         private void BecomeHostile()
         {
             AbandonHouse();
+            PilgrimStory.Current?.Notify_Attacked();
             PilgrimUtility.SetPlayerRelation(faction, FactionRelationKind.Hostile);
             Find.LetterStack.ReceiveLetter("AnimaPilgrims_RetaliateLabel".Translate(), "AnimaPilgrims_RetaliateText".Translate(),
                 LetterDefOf.ThreatBig, new LookTargets(People), faction);
@@ -185,6 +319,32 @@ namespace AnimaPilgrims
             foreach (Thing wood in OwnWood().ToList())
             {
                 wood.SetForbidden(false, false);
+            }
+
+            foreach (Thing thing in kept.Where(t => t != null && t.Spawned))
+            {
+                thing.SetForbidden(false, false);
+            }
+
+            kept.Clear();
+        }
+
+        // 도축한 가죽을 정착민이 가져가지 못하게 금지해 둡니다. 정착지의 가죽 더미와는 섞지 않습니다.
+        public void DropLeather(Thing leather, IntVec3 cell)
+        {
+            GenPlace.TryPlaceThing(leather, cell, Map, ThingPlaceMode.Near, (t, n) => Keep(t),
+                c => !c.GetThingList(Map).Any(t => t.def == leather.def && !kept.Contains(t)));
+        }
+
+        public void Keep(Thing thing)
+        {
+            if (lord.CurLordToil is LordToil_PilgrimCamp)
+            {
+                thing.SetForbidden(true, false);
+                if (!kept.Contains(thing))
+                {
+                    kept.Add(thing);
+                }
             }
         }
 
@@ -213,13 +373,25 @@ namespace AnimaPilgrims
                 arriveTick = Now;
                 phaseTick = Now;
                 ClaimHouse();
+                RememberHouse();
+            }
+        }
+
+        // 다음 방문 때 같은 자리를 다시 쓰도록 집과 영혼나무 위치를 적어 둡니다.
+        private void RememberHouse()
+        {
+            MapComponent_PilgrimHouse last = Map.GetComponent<MapComponent_PilgrimHouse>();
+            if (last != null && TreeAlive)
+            {
+                last.house = house;
+                last.tree = tree.Position;
             }
         }
 
         // 옛 집을 다시 쓸 때: 주인 없는 집 부분과 침낭을 순례자 것으로 바꿉니다.
         private void ClaimHouse()
         {
-            PilgrimHouse.MarkExisting(Map, house, plan);
+            PilgrimHouse.MarkExisting(Map, house, oldHouse, plan);
             foreach (Building part in house.Cells.SelectMany(c => c.GetThingList(Map)).OfType<Building>().Distinct().ToList())
             {
                 if (part.Faction == null)
@@ -410,7 +582,7 @@ namespace AnimaPilgrims
                 JobDef current = pawn.CurJobDef;
                 bool fighting = current == JobDefOf.AttackMelee || current == JobDefOf.AttackStatic || current == JobDefOf.Wait_Combat
                     || (current == PilgrimDefOf.AnimaPilgrims_Hunt && (!alarmHunt || pawn.CurJob.targetA.Thing == Beast));
-                if (pawn != except && !pawn.Downed && current != null && !fighting
+                if (pawn != except && pawn != FinaleLeader && !pawn.Downed && current != null && !fighting
                     && (near == null || pawn.Position.InHorDistOf(near.Value, 40f)))
                 {
                     StopJob(pawn);
@@ -527,6 +699,12 @@ namespace AnimaPilgrims
 
         public void CampTick()
         {
+            if (vanishing != null)
+            {
+                Vanish();
+                return;
+            }
+
             if (Now % 60 == 0)
             {
                 UpdateAlarm();
@@ -542,7 +720,12 @@ namespace AnimaPilgrims
 
             if (phase == PilgrimPhase.Ritual && TreeAlive && ritualist?.jobs?.curDriver is JobDriver_PilgrimRitual ritual && ritual.Performing)
             {
-                ceremony.Tick(tree, ritualist);
+                ceremony.Tick(tree, ritualist, finale ? finaleTicks / (float)JobDriver_PilgrimRitual.FinaleTicks : -1f, ritual.Ascent);
+                if (finale && !finaleRaid && (finaleRaidTick < 0 ? finaleTicks >= FinaleRaidTicks : Now >= finaleRaidTick))
+                {
+                    finaleRaid = true;
+                    PilgrimHunters.TryArrive(this, true);
+                }
             }
 
             if (Now % 250 == 0)
@@ -553,12 +736,17 @@ namespace AnimaPilgrims
                 {
                     GrowGrass();
                     GiveWatchedThoughts(praying);
+                    StoryTick(praying);
                 }
+
+                HuntTick();
             }
 
             if (Now % 2500 == 0)
             {
                 FreeOldBeds();
+                FillBeds();
+                RememberHouse(); // 이 기능이 없던 저장파일에서 이미 와 있던 방문도 적습니다.
                 TendCamp();
             }
         }
@@ -602,25 +790,38 @@ namespace AnimaPilgrims
 
                     break;
                 case PilgrimPhase.Worship:
-                    if (RitualReady() && PickRitualist())
+                    CheckHouse();
+                    // 마지막 의식은 영혼나무가 해적을 예고한 뒤, 적이 없는 밤에만 시작합니다. 밤을 기다리느라 하루까지 더 머뭅니다.
+                    bool ready = RitualReady();
+                    bool final = PilgrimStory.Current?.Final == true;
+                    if ((final ? FinaleDue(ready) : ready) && PickRitualist())
                     {
-                        Messages.Message("AnimaPilgrims_RitualStarted".Translate(), tree, MessageTypeDefOf.NeutralEvent);
-                        SetPhase(PilgrimPhase.Ritual, true);
+                        StartRitual();
                     }
-                    else if (Now - arriveTick >= stayTicks)
+                    else if (omenTick < 0 && Now - arriveTick >= stayTicks + (ready && final ? GenDate.TicksPerDay : 0))
                     {
                         GiveUp();
                     }
 
                     break;
                 case PilgrimPhase.Ritual:
-                    if (!RitualReady() || inPhase > RitualTimeout || (!RitualistUsable(ritualist) && !PickRitualist()))
+                    // 마지막 의식은 싸우다 영혼잔디가 상해도 계속하지만, 장로를 대신할 사람은 없습니다.
+                    if (inPhase > RitualTimeout || (finale ? !RitualistUsable(ritualist) : !RitualReady()))
                     {
                         GiveUp();
+                    }
+                    else if (!finale && !RitualistUsable(ritualist) && !PickRitualist())
+                    {
+                        SetPhase(PilgrimPhase.Worship, true); // 장로가 쓰러졌으면 머무는 기간 안에 회복하기를 기다립니다.
                     }
 
                     break;
                 case PilgrimPhase.Pack:
+                    if (Mourning)
+                    {
+                        break;
+                    }
+
                     bool patients = Comrades().Any(p => p.Downed);
                     if (patients ? inPhase > PatientWaitTimeout : PackingDone() || inPhase > PackTimeout)
                     {
@@ -632,10 +833,212 @@ namespace AnimaPilgrims
             }
         }
 
+        // 해가 완전히 진 뒤부터 자정 무렵까지. 네 시간 걸리는 의식이 해 뜨기 전에 끝납니다.
+        private bool IsNight
+        {
+            get
+            {
+                int hour = GenLocalDate.HourOfDay(Map);
+                return hour >= 21 || hour < 1;
+            }
+        }
+
+        // 마지막 의식을 시작할 때인지. 해적이 오기 3시간 전에 예고하고, 의식은 해적이 오기 30분 전에 시작합니다.
+        private bool FinaleDue(bool ready)
+        {
+            if (PilgrimStory.Current?.Hunters() == null)
+            {
+                return ready && IsNight && !alarm; // 올 해적이 없으면 예고도 없습니다.
+            }
+
+            float hour = GenLocalDate.HourFloat(Map);
+            if (omenTick >= 0 && (omenForced ? Now - omenTick > GenDate.TicksPerDay : !IsNight && hour < OmenFromHour))
+            {
+                omenTick = -1; // 그 밤에 의식을 시작하지 못했으면 다음 밤에 다시 예고합니다.
+                omenForced = false;
+            }
+
+            if (omenTick < 0)
+            {
+                if (ready && !alarm && hour >= OmenFromHour && hour < OmenToHour && PickRitualist())
+                {
+                    SendOmen();
+                }
+
+                return false;
+            }
+
+            return (omenForced || (ready && IsNight)) && !alarm && Now >= omenTick + OmenRaidTicks - FinaleRaidTicks;
+        }
+
+        private void SendOmen()
+        {
+            omenTick = Now;
+            Find.LetterStack.ReceiveLetter("AnimaPilgrims_FinaleOmenLabel".Translate(), "AnimaPilgrims_FinaleOmenText".Translate(ritualist.LabelShort),
+                LetterDefOf.ThreatSmall, tree, faction);
+        }
+
+        private void StartRitual()
+        {
+            PilgrimStory story = PilgrimStory.Current;
+            story?.LeadFinalRitual(ritualist);
+            TellStory(ritualist); // 머무는 기간이 짧아 아직 못 들려줬을 때
+            finale = story?.Final == true;
+            finaleTicks = 0;
+            finaleRaid = false;
+            finaleRaidTick = omenTick < 0 ? -1 : Mathf.Max(omenTick + OmenRaidTicks, Now + FinaleRaidTicks);
+            if (finale)
+            {
+                Find.LetterStack.ReceiveLetter("AnimaPilgrims_FinaleStartLabel".Translate(), "AnimaPilgrims_FinaleStartText".Translate(ritualist.LabelShort),
+                    LetterDefOf.NeutralEvent, ritualist, faction);
+            }
+            else
+            {
+                Messages.Message("AnimaPilgrims_RitualStarted".Translate(), tree, MessageTypeDefOf.NeutralEvent);
+            }
+
+            SetPhase(PilgrimPhase.Ritual, true);
+        }
+
+        // 개발자 모드: 이야기 단계와 시각에 상관없이 마지막 의식을 바로 시작합니다.
+        public bool StartFinaleNow()
+        {
+            if (!(lord.CurLordToil is LordToil_PilgrimCamp) || phase == PilgrimPhase.Ritual || !TreeAlive || PilgrimStory.Current == null
+                || !PickRitualist())
+            {
+                return false;
+            }
+
+            PilgrimStory.Current.SkipToFinal();
+            StartRitual();
+            return true;
+        }
+
+        // 개발자 모드: 예고부터 시작합니다. 의식은 2시간 30분 뒤, 해적은 3시간 뒤입니다.
+        public bool StartOmenNow()
+        {
+            if (!(lord.CurLordToil is LordToil_PilgrimCamp) || phase == PilgrimPhase.Ritual || !TreeAlive || PilgrimStory.Current?.Hunters() == null
+                || !PickRitualist())
+            {
+                return false;
+            }
+
+            PilgrimStory.Current.SkipToFinal();
+            finale = false;
+            omenForced = true;
+            SetPhase(PilgrimPhase.Worship, true);
+            SendOmen();
+            return true;
+        }
+
         private void GiveUp()
         {
-            Messages.Message("AnimaPilgrims_LeaveNoRitual".Translate(), new LookTargets(People), MessageTypeDefOf.NeutralEvent);
+            Messages.Message((finale ? "AnimaPilgrims_FinaleFailed" : "AnimaPilgrims_LeaveNoRitual").Translate(), new LookTargets(People),
+                finale ? MessageTypeDefOf.NegativeEvent : MessageTypeDefOf.NeutralEvent);
+            finale = false;
             SetPhase(PilgrimPhase.Pack, true);
+        }
+
+        // ---- 이야기 ----
+
+        // 도착 2~4일 뒤, 장로가 기도하고 있을 때 들려줍니다. 장로가 하루 넘게 기도하지 못하면 다른 사람이 대신합니다.
+        private void StoryTick(List<Pawn> praying)
+        {
+            if (storyTold || alarm || phase != PilgrimPhase.Worship)
+            {
+                return;
+            }
+
+            if (storyTick < 0)
+            {
+                int latest = Mathf.Clamp(stayTicks - GenDate.TicksPerDay * 2, GenDate.TicksPerDay * 2, GenDate.TicksPerDay * 4);
+                storyTick = Mathf.Max(Now, arriveTick + Rand.Range(GenDate.TicksPerDay * 2, latest + 1));
+            }
+
+            Pawn elder = PilgrimStory.Current?.Elder;
+            if (Now >= storyTick && (praying.Contains(elder) || Now > storyTick + GenDate.TicksPerDay))
+            {
+                TellStory(praying.Contains(elder) ? elder : praying[0]);
+            }
+        }
+
+        private void TellStory(Pawn speaker)
+        {
+            PilgrimStory story = PilgrimStory.Current;
+            if (!storyTold && story != null)
+            {
+                if (story.Chapter == 3)
+                {
+                    // 세 명에 한 명꼴로 이번 방문이 끝날 때까지 기도하지 않습니다.
+                    List<Pawn> others = People.Where(p => p != speaker && p != story.Elder && p != ritualist).InRandomOrder().ToList();
+                    doubters = others.Take(Mathf.Max(1, others.Count / 3)).ToList();
+                    foreach (Pawn pawn in doubters.Where(p => p.CurJobDef == PilgrimDefOf.AnimaPilgrims_Pray))
+                    {
+                        StopJob(pawn);
+                    }
+                }
+
+                story.Tell(speaker);
+            }
+
+            storyTold = true;
+        }
+
+        public bool Doubts(Pawn pawn)
+        {
+            return doubters.Contains(pawn);
+        }
+
+        // 의식 작업이 끝난 다음 틱에 사라지게 합니다(자기 작업 도중에 없애지 않도록).
+        public void VanishSoon(Pawn pawn)
+        {
+            vanishing = pawn;
+        }
+
+        private void Vanish()
+        {
+            Pawn pawn = vanishing;
+            vanishing = null;
+            ritualist = null;
+            if (pawn.Spawned && !pawn.Dead)
+            {
+                ceremony.Vanish(pawn);
+                pawn.Destroy(DestroyMode.Vanish);
+            }
+        }
+
+        // ---- 쫓기는 순례자 ----
+
+        // 방문마다 한 번 50%로 정합니다. 걸리면 도착 5~7일차 중 기도하는 때에 나타납니다. 짧게 머물면 의식(떠나기 하루 전) 전에 오도록 앞당깁니다.
+        // 다른 적과 싸우는 중이면 끝날 때까지 미루고, 기한이 지나면 오지 않습니다.
+        private void HuntTick()
+        {
+            if (PilgrimStory.Current?.Final == true)
+            {
+                return; // 마지막 방문에는 의식 중에 옵니다(CampTick).
+            }
+
+            int end = arriveTick + Mathf.Clamp(stayTicks - GenDate.TicksPerDay, GenDate.TicksPerDay * 2, GenDate.TicksPerDay * 7);
+            int start = Mathf.Min(arriveTick + GenDate.TicksPerDay * 4, end - GenDate.TicksPerDay);
+            if (!huntRolled)
+            {
+                huntRolled = true;
+                if (Now < end && Rand.Chance(0.5f))
+                {
+                    huntTick = Rand.Range(Mathf.Max(Now, start), end);
+                }
+            }
+
+            if (huntTick < 0 || Now < huntTick || (Now < end && (alarm || phase != PilgrimPhase.Worship)))
+            {
+                return;
+            }
+
+            huntTick = -1;
+            if (phase == PilgrimPhase.Worship && !alarm)
+            {
+                PilgrimHunters.TryArrive(this);
+            }
         }
 
         // ---- 영혼잔디와 의식 ----
@@ -685,15 +1088,38 @@ namespace AnimaPilgrims
             return pawn != null && pawn.Spawned && !pawn.Downed && !pawn.InMentalState && pawn.GetPsylinkLevel() < pawn.GetMaxPsylinkLevel();
         }
 
+        // 의식은 장로만 치러, 초능력 단계가 방문마다 장로에게 쌓입니다.
         private Pawn BestRitualist()
         {
-            return People.Where(RitualistUsable).OrderBy(p => p.GetPsylinkLevel()).ThenByDescending(p => p.ageTracker.AgeBiologicalYears).FirstOrDefault();
+            Pawn elder = PilgrimStory.Current?.Elder;
+            return RitualistUsable(elder) && People.Contains(elder) ? elder : null;
         }
 
+        // 장로가 죽거나 무리를 떠났으면 의식 전에 다른 사람이 장로를 이어받습니다. 쓰러졌을 뿐이면 회복을 기다립니다.
         private bool PickRitualist()
         {
+            PilgrimStory story = PilgrimStory.Current;
+            Pawn elder = story?.Elder;
+            if (story != null && (elder == null || elder.Dead || elder.Faction != faction || elder.HostFaction != null || elder.MapHeld != Map))
+            {
+                List<Pawn> heirs = People.Where(RitualistUsable).ToList();
+                story.Succeed(heirs.Any(p => !Doubts(p)) ? heirs.Where(p => !Doubts(p)).ToList() : heirs);
+            }
+
             ritualist = BestRitualist();
             return ritualist != null;
+        }
+
+        // 도착한 뒤 장로의 첫 기도 전에 한 번, 나무 곁에 빛의 바늘구멍을 띄웁니다.
+        public bool NeedsLight(Pawn pawn)
+        {
+            return !lit && TreeAlive && pawn == PilgrimStory.Current?.Elder && pawn.GetPsylinkLevel() > 0;
+        }
+
+        public void CastLight(Pawn pawn, IntVec3 cell)
+        {
+            lit = true;
+            PilgrimGear.GivePinhole(pawn)?.Activate(cell, cell);
         }
 
         // 의식에 오는 순례자가 모두 자리에 섰거나, 기다릴 만큼 기다렸으면 시작합니다.
@@ -703,19 +1129,59 @@ namespace AnimaPilgrims
         public void CompleteRitual(Pawn pawn)
         {
             CompPsylinkable link = tree.TryGetComp<CompPsylinkable>();
-            if (phase != PilgrimPhase.Ritual || link == null || !RitualReady())
+            if (phase != PilgrimPhase.Ritual || link == null || !(finale ? TreeAlive : RitualReady()))
             {
                 return;
             }
 
             // 게임의 의식 마무리: 영혼잔디를 쓰고 초능력을 1단계 올립니다.
-            link.FinishLinkingRitual(pawn, 0);
+            // 마지막 의식에서 영혼잔디가 모자라면 건너뜁니다(장로는 곧 사라짐).
+            if (RitualReady())
+            {
+                if (pawn.GetPsylinkLevel() == 0)
+                {
+                    PilgrimGear.GivePinhole(pawn); // 1단계 초능력이 이미 있으면 게임이 무작위로 주지 않습니다.
+                }
+
+                link.FinishLinkingRitual(pawn, 0);
+            }
+
             PilgrimCeremony.Finish(tree);
-            Thing gift = ThingMaker.MakeThing(ThingDefOf.PsychicAmplifier);
-            GenPlace.TryPlaceThing(gift, pawn.Position, Map, ThingPlaceMode.Near);
-            Find.LetterStack.ReceiveLetter("AnimaPilgrims_RitualDoneLabel".Translate(), "AnimaPilgrims_RitualDoneText".Translate(pawn.LabelShort),
-                LetterDefOf.PositiveEvent, gift, faction);
+            Thing gift = PilgrimStory.MakeBaseGift();
+            List<Thing> gifts = new List<Thing> { gift };
+            string storyText = PilgrimStory.Current?.CompleteChapter(this, pawn, gifts) ?? "";
+            foreach (Thing thing in gifts)
+            {
+                GenPlace.TryPlaceThing(thing, pawn.Position, Map, ThingPlaceMode.Near);
+            }
+
+            if (finale)
+            {
+                GiveWitnessThoughts(pawn.Position);
+                Find.LetterStack.ReceiveLetter("AnimaPilgrims_FinaleDoneLabel".Translate(),
+                    "AnimaPilgrims_FinaleDoneText".Translate(pawn.LabelShort) + storyText + "\n\n" + "AnimaPilgrims_FinaleGift".Translate(),
+                    LetterDefOf.PositiveEvent, gifts, faction);
+                SetPhase(PilgrimPhase.Pack, false); // 모인 사람들은 그 자리에 남습니다.
+                phaseTick = Now + MournTicks;
+                return;
+            }
+
+            Find.LetterStack.ReceiveLetter("AnimaPilgrims_RitualDoneLabel".Translate(), "AnimaPilgrims_RitualDoneText".Translate(pawn.LabelShort) + storyText,
+                LetterDefOf.PositiveEvent, gifts, faction);
             SetPhase(PilgrimPhase.Pack, true, pawn); // 의식을 마친 본인의 작업은 스스로 끝납니다.
+        }
+
+        // 장로가 사라지는 것을 본 정착민: 깨어 있고, 가까이에서 지붕 없는 곳에 있던 사람.
+        private void GiveWitnessThoughts(IntVec3 at)
+        {
+            foreach (Pawn colonist in Map.mapPawns.FreeColonistsSpawned)
+            {
+                if (colonist.Awake() && !colonist.Downed && colonist.needs?.mood != null && colonist.Position.InHorDistOf(at, WitnessRadius)
+                    && !colonist.Position.Roofed(Map))
+                {
+                    colonist.needs.mood.thoughts.memories.TryGainMemory(PilgrimDefOf.AnimaPilgrims_WitnessedAscension);
+                }
+            }
         }
 
         private void GiveWatchedThoughts(List<Pawn> praying)
@@ -760,14 +1226,19 @@ namespace AnimaPilgrims
 
         public Thing WoodFor(Pawn pawn, int count)
         {
-            List<Thing> stacks = OwnWood().Where(t => pawn.CanReserveAndReach(t, PathEndMode.ClosestTouch, Danger.Some)).ToList();
+            return StackOf(pawn, OwnWood(), count);
+        }
+
+        private static Thing StackOf(Pawn pawn, IEnumerable<Thing> materials, int count)
+        {
+            List<Thing> stacks = materials.Where(t => pawn.CanReserveAndReach(t, PathEndMode.ClosestTouch, Danger.Some)).ToList();
             Thing enough = stacks.Where(t => t.stackCount >= count).OrderBy(t => t.Position.DistanceToSquared(pawn.Position)).FirstOrDefault();
             if (enough != null || stacks.Count == 0 || stacks.Sum(t => t.stackCount) < count)
             {
                 return enough;
             }
 
-            // 자투리 나무를 한 더미로 모읍니다.
+            // 자투리를 한 더미로 모읍니다.
             Thing pile = stacks[0];
             for (int i = 1; i < stacks.Count && pile.stackCount < count; i++)
             {
@@ -781,7 +1252,16 @@ namespace AnimaPilgrims
         {
             if (item.remove)
             {
-                item.cell.GetThingList(Map).FirstOrDefault(t => t.def == item.def && t.Position == item.cell)?.Destroy();
+                if (!house.Contains(item.cell))
+                {
+                    // 새 집 밖이 된 옛 부분: 받쳐 줄 벽이 없어지므로 지붕도 함께 걷습니다.
+                    foreach (IntVec3 c in oldHouse.Cells.Where(c => !house.Contains(c) && c.Roofed(Map)))
+                    {
+                        Map.roofGrid.SetRoof(c, null);
+                    }
+                }
+
+                item.cell.GetThingList(Map).FirstOrDefault(t => t.def == item.def && t.Position == item.cell && t.Faction != Faction.OfPlayer)?.Destroy();
                 item.done = true;
                 return;
             }
@@ -791,6 +1271,94 @@ namespace AnimaPilgrims
             thing.SetFactionDirect(faction);
             GenSpawn.Spawn(thing, item.cell, Map, WipeMode.VanishOrMoveAside);
             item.done = true;
+            if (phase == PilgrimPhase.Worship && plan.All(p => p.done || p.remove))
+            {
+                RoofHouse(); // 벽이 부서지며 무너진 지붕
+            }
+        }
+
+        // ---- 집 수리와 재건설 (기도하며 지내는 동안) ----
+
+        private static List<ThingDef> leathers;
+
+        private static List<ThingDef> Leathers => leathers ?? (leathers = DefDatabase<ThingDef>.AllDefs.Where(d => d.IsLeather).ToList());
+
+        // 부서진 부분을 다시 지을 것으로 표시합니다.
+        private void CheckHouse()
+        {
+            foreach (PlanItem item in plan.Where(p => !p.remove))
+            {
+                item.done = item.cell.GetThingList(Map).Any(t => t.def == item.def && t.Position == item.cell);
+            }
+        }
+
+        // 그 자리에 다른 건물이나 건설 예정인 것이 없는지. 플레이어가 지은 것을 밀어내지 않습니다.
+        public bool SpotFree(ThingDef def, IntVec3 cell)
+        {
+            return GenAdj.OccupiedRect(cell, Rot4.North, def.size).Cells.All(c => !c.GetThingList(Map).Any(t => t is Building || t is Blueprint));
+        }
+
+        public List<Thing> DamagedParts(Pawn pawn)
+        {
+            return house.Cells.SelectMany(c => c.GetThingList(Map)).OfType<Building>().Distinct()
+                .Where(b => b.HitPoints < b.MaxHitPoints && RepairUtility.PawnCanRepairEver(pawn, b)).Cast<Thing>().ToList();
+        }
+
+        // 침낭이 없어진 자리. 살아 있는 순례자 수만큼만 다시 만듭니다.
+        public List<IntVec3> MissingBeds()
+        {
+            List<IntVec3> empty = beds.Where(c => BedAt(c) == null).ToList();
+            int needed = Comrades().Count(p => p.RaceProps.Humanlike) - (beds.Count - empty.Count);
+            return empty.Where(c => SpotFree(ThingDefOf.Bedroll, c)).Take(Mathf.Max(0, needed)).ToList();
+        }
+
+        // 집 둘레 12칸의 재료. 생활 구역과 저장·재배 구역 안의 것은 건드리지 않습니다(FoodOnGround와 같은 기준).
+        private IEnumerable<Thing> NearHouse(ThingDef def)
+        {
+            CellRect area = house.ExpandedBy(12);
+            return Map.listerThings.ThingsOfDef(def).Where(t => t.Spawned && area.Contains(t.Position)
+                && !Map.areaManager.Home[t.Position] && Map.zoneManager.ZoneAt(t.Position) == null);
+        }
+
+        private IEnumerable<Thing> RepairWood()
+        {
+            return OwnWood().Union(NearHouse(ThingDefOf.WoodLog));
+        }
+
+        // 나무와 가죽이 둘 다 집 근처에 있어야 수리와 재건설을 합니다.
+        public bool HasRepairMaterials(Pawn pawn)
+        {
+            return RepairWood().Any(t => pawn.CanReach(t, PathEndMode.ClosestTouch, Danger.Some))
+                && Leathers.SelectMany(NearHouse).Any(t => pawn.CanReach(t, PathEndMode.ClosestTouch, Danger.Some));
+        }
+
+        public Thing RepairWoodFor(Pawn pawn, int count)
+        {
+            return StackOf(pawn, RepairWood(), count);
+        }
+
+        public Thing LeatherFor(Pawn pawn, int count)
+        {
+            return Leathers.Select(d => StackOf(pawn, NearHouse(d), count)).FirstOrDefault(t => t != null);
+        }
+
+        // 집 안의 오물과 바닥에 자란 풀.
+        public List<Thing> Dirt()
+        {
+            CellRect inside = house.ContractedBy(1);
+            return house.Cells.SelectMany(c => c.GetThingList(Map)).Where(t => t is Filth || (t is Plant && inside.Contains(t.Position))).ToList();
+        }
+
+        public void MakeBed(IntVec3 cell, ThingDef leather)
+        {
+            ClearPlants(ThingDefOf.Bedroll, cell);
+            Thing bed = ThingMaker.MakeThing(ThingDefOf.Bedroll, leather);
+            bed.SetFactionDirect(faction);
+            GenSpawn.Spawn(bed, cell, Map, Rot4.North, WipeMode.VanishOrMoveAside);
+            if (!bedsPlaced.Contains(cell))
+            {
+                bedsPlaced.Add(cell);
+            }
         }
 
         private void ClearPlants(ThingDef def, IntVec3 cell)
@@ -832,7 +1400,7 @@ namespace AnimaPilgrims
                     && t.Position.InHorDistOf(Center, 25f) && t.IsForbidden(Faction.OfPlayer));
         }
 
-        private bool AnyBedLeftToPlace()
+        public bool AnyBedLeftToPlace()
         {
             return PackedBedSource() != null || People.Any(p => PackedBedIn(p) != null);
         }
@@ -840,7 +1408,7 @@ namespace AnimaPilgrims
         public void PlaceBed(Pawn pawn, IntVec3 cell)
         {
             MinifiedThing packed = PackedBedIn(pawn);
-            if (packed == null || bedsPlaced.Contains(cell))
+            if (packed == null || !NeedsBed(cell))
             {
                 return;
             }
@@ -851,7 +1419,46 @@ namespace AnimaPilgrims
             ClearPlants(bed.def, cell);
             bed.SetFactionDirect(faction);
             GenSpawn.Spawn(bed, cell, Map, Rot4.North, WipeMode.VanishOrMoveAside);
-            bedsPlaced.Add(cell);
+            if (!bedsPlaced.Contains(cell))
+            {
+                bedsPlaced.Add(cell);
+            }
+        }
+
+        // 자리를 잡고 처음 한 번, 짐에 남은 것까지 세어도 침낭이 모자라면 짐에서 채웁니다. 이후에 부서진 것은 가죽으로 만듭니다.
+        private void FillBeds()
+        {
+            if (bedsFilled || phase != PilgrimPhase.Worship)
+            {
+                return;
+            }
+
+            bedsFilled = true;
+            Pawn holder = Carriers.FirstOrDefault() ?? People.FirstOrDefault(p => !p.Downed);
+            int packed = lord.ownedPawns.Sum(p => p.inventory.innerContainer.OfType<MinifiedThing>().Count(m => m.InnerThing?.def == ThingDefOf.Bedroll));
+            for (int i = MissingBeds().Count - packed; i > 0 && holder != null; i--)
+            {
+                holder.inventory.innerContainer.TryAdd(PilgrimUtility.MakePackedBed(), false);
+            }
+        }
+
+        // 침낭이 아직 없거나 없어진 자리.
+        public bool NeedsBed(IntVec3 cell)
+        {
+            return BedAt(cell) == null && SpotFree(ThingDefOf.Bedroll, cell);
+        }
+
+        // 침낭이 모자랄 때 잘 집 안 바닥. 침낭을 펼 자리는 되도록 비워 둡니다. 집을 짓는 중이거나 자리가 없으면 Invalid.
+        public IntVec3 FloorSpot(Pawn pawn)
+        {
+            if (phase < PilgrimPhase.Furnish)
+            {
+                return IntVec3.Invalid;
+            }
+
+            return house.ContractedBy(1).Cells.Where(c => c.Standable(Map) && !c.GetThingList(Map).Any(t => t is Building))
+                .OrderBy(c => beds.Contains(c)).ThenBy(c => c.DistanceToSquared(pawn.Position))
+                .Where(c => pawn.CanReserveAndReach(c, PathEndMode.OnCell, Danger.Some)).DefaultIfEmpty(IntVec3.Invalid).First();
         }
 
         public Thing BedToPack(Pawn pawn)
@@ -907,7 +1514,7 @@ namespace AnimaPilgrims
 
         public Thing Campfire()
         {
-            PlanItem item = plan.FirstOrDefault(p => p.done && p.def == ThingDefOf.Campfire);
+            PlanItem item = plan.FirstOrDefault(p => p.done && !p.remove && p.def == ThingDefOf.Campfire); // 치운 옛 모닥불은 제외
             return item?.cell.GetFirstThing(Map, ThingDefOf.Campfire);
         }
 
@@ -916,6 +1523,7 @@ namespace AnimaPilgrims
             Scribe_References.Look(ref faction, "faction");
             Scribe_References.Look(ref tree, "tree");
             Scribe_Values.Look(ref house, "house");
+            Scribe_Values.Look(ref oldHouse, "oldHouse", house);
             Scribe_Collections.Look(ref plan, "plan", LookMode.Deep);
             Scribe_Collections.Look(ref beds, "beds", LookMode.Value);
             Scribe_Collections.Look(ref bedsPlaced, "bedsPlaced", LookMode.Value);
@@ -923,8 +1531,39 @@ namespace AnimaPilgrims
             Scribe_Values.Look(ref stayTicks, "stayTicks");
             Scribe_Values.Look(ref arriveTick, "arriveTick", -1);
             Scribe_Values.Look(ref phaseTick, "phaseTick");
+            Scribe_Values.Look(ref bedsFilled, "bedsFilled");
             Scribe_Values.Look(ref grassAdded, "grassAdded");
             Scribe_Values.Look(ref phase, "phase");
+            Scribe_Values.Look(ref storyTick, "storyTick", -1);
+            Scribe_Values.Look(ref storyTold, "storyTold");
+            if (Scribe.mode == LoadSaveMode.Saving)
+            {
+                doubters.RemoveAll(p => p == null || p.Dead || p.Destroyed);
+                blastHurt.RemoveAll(p => p == null || p.Dead || p.Destroyed);
+                kept.RemoveAll(t => t == null || !t.Spawned);
+            }
+
+            Scribe_Collections.Look(ref kept, "kept", LookMode.Reference);
+
+            Scribe_Collections.Look(ref doubters, "doubters", LookMode.Reference);
+            Scribe_References.Look(ref vanishing, "vanishing");
+            Scribe_Values.Look(ref huntRolled, "huntRolled");
+            Scribe_Values.Look(ref huntTick, "huntTick", -1);
+            Scribe_Values.Look(ref finale, "finale");
+            Scribe_Values.Look(ref finaleTicks, "finaleTicks");
+            Scribe_Values.Look(ref finaleRaid, "finaleRaid");
+            Scribe_Values.Look(ref finaleRaidTick, "finaleRaidTick", -1);
+            Scribe_Values.Look(ref omenTick, "omenTick", -1);
+            Scribe_Values.Look(ref omenForced, "omenForced");
+            Scribe_Values.Look(ref blastDeaths, "blastDeaths");
+            Scribe_Values.Look(ref lit, "lit");
+            Scribe_Collections.Look(ref blastHurt, "blastHurt", LookMode.Reference);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                doubters = doubters ?? new List<Pawn>();
+                blastHurt = blastHurt ?? new List<Pawn>();
+                kept = kept ?? new List<Thing>();
+            }
         }
     }
 
@@ -1033,6 +1672,73 @@ namespace AnimaPilgrims
                 {
                     pawn.mindState.duty = new PawnDuty(DutyDefOf.ExitMapBest) { locomotion = LocomotionUrgency.Jog };
                 }
+            }
+        }
+    }
+
+    // 플레이어가 순례자 쪽(순례자·머팔로·집)을 직접 겨눈 공격만 셉니다. 다른 적을 겨눈 총알이나 폭발에 잘못 맞은 것은 넘어갑니다.
+    public class Trigger_PilgrimTargeted : Trigger_PawnHarmed
+    {
+        public Trigger_PilgrimTargeted() : base(1f, true, Faction.OfPlayer)
+        {
+        }
+
+        public override bool ActivateOn(Lord lord, TriggerSignal signal)
+        {
+            return base.ActivateOn(lord, signal) && signal.dinfo.IntendedTarget?.Faction == lord.faction;
+        }
+    }
+
+    // 정착민의 폭발물에 다친 순례자를 기억합니다.
+    [HarmonyPatch(typeof(Pawn), nameof(Pawn.PostApplyDamage))]
+    public static class Patch_Pawn_PostApplyDamage
+    {
+        public static void Postfix(Pawn __instance, DamageInfo dinfo)
+        {
+            if (!__instance.Dead)
+            {
+                LordJob_AnimaPilgrims.VisitOf(__instance)?.Notify_BlastCheck(__instance, dinfo);
+            }
+        }
+    }
+
+    // 폭발로 바로 죽거나 그 상처의 출혈로 죽은 순례자를 셉니다. 죽은 뒤에는 맵을 알 수 없어 방문을 먼저 찾아 둡니다.
+    [HarmonyPatch(typeof(Pawn), nameof(Pawn.Kill))]
+    public static class Patch_Pawn_Kill
+    {
+        public static void Prefix(Pawn __instance, out LordJob_AnimaPilgrims __state)
+        {
+            __state = __instance.Dead ? null : LordJob_AnimaPilgrims.VisitOf(__instance);
+        }
+
+        public static void Postfix(Pawn __instance, DamageInfo? dinfo, Hediff exactCulprit, LordJob_AnimaPilgrims __state)
+        {
+            if (__state != null && __instance.Dead)
+            {
+                __state.Notify_PilgrimDied(__instance, dinfo, exactCulprit);
+            }
+        }
+    }
+
+    // 맵을 떠나는 순례자(출발·후퇴·도망)는 쓰러진 동료가 있으면 업고 나갑니다. 머무는 중에 혼자 나가던 사람은 제외합니다.
+    [HarmonyPatch(typeof(JobGiver_ExitMap), "TryGiveJob")]
+    public static class Patch_JobGiver_ExitMap
+    {
+        public static void Postfix(Pawn pawn, ref Job __result)
+        {
+            if (__result == null || !__result.exitMapOnArrival || !pawn.RaceProps.Humanlike || pawn.Faction?.def != PilgrimDefOf.AnimaPilgrims_Faction
+                || LordJob_AnimaPilgrims.VisitOf(pawn)?.Retreating == false)
+            {
+                return;
+            }
+
+            Pawn fallen = LordJob_AnimaPilgrims.FallenFor(pawn);
+            if (fallen != null)
+            {
+                Job carry = JobMaker.MakeJob(JobDefOf.Kidnap, fallen, __result.targetA.Cell); // 같은 편이면 게임이 구조로 다룹니다.
+                carry.count = 1;
+                carry.locomotionUrgency = LocomotionUrgency.Jog;
+                __result = carry;
             }
         }
     }

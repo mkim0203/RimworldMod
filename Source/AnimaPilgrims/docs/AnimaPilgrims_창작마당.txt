@@ -1,0 +1,68 @@
+[제목]
+Anima Pilgrims
+
+[설명 - 스팀에 그대로 붙여넣기 (BBCode)]
+[h1]Anima Pilgrims[/h1]
+정착지의 영혼나무를 찾아오는 사람들이 있다면 어떨까요?
+Anima Pilgrims는 영혼나무를 숭배하는 부족 순례자들이 정착지를 방문하는 모드입니다. 순례자들은 나무 곁에 머물며 기도하고, 때가 되면 다시 길을 떠납니다.
+그들이 누구인지, 어떤 일이 벌어지는지는 직접 지켜봐 주세요.
+
+[b]순례자는 중립이지만, 어떻게 대하느냐에 따라 달라질 수 있습니다.[/b]
+
+[h2]주요 내용[/h2]
+[list]
+[*]영혼나무를 찾아오는 순례자 방문 이벤트
+[*]나무 곁에서 지내는 순례자들의 생활과 의식
+[*]방문이 거듭되며 이어지는 이야기
+[/list]
+
+[h2]설정[/h2]
+[list]
+[*]방문 켜기/끄기
+[*]방문 빈도와 머무는 기간 조절
+[*]수동 발생 버튼
+[/list]
+
+[h2]요구 사항[/h2]
+[list]
+[*]RimWorld 1.7
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url]
+[*]Royalty DLC (필수)
+[*]Ideology DLC는 선택입니다. 있으면 의식 연출이 더해집니다.
+[/list]
+
+[i]번역 및 코드는 AI로 진행되었습니다.[/i]
+
+==================================================
+[English description - paste below the Korean text (BBCode)]
+
+[h1]Anima Pilgrims (English)[/h1]
+What if someone came looking for the anima tree in your colony?
+Anima Pilgrims adds visits from tribal pilgrims who worship the anima tree. They stay near the tree, pray, and move on when the time comes.
+Who they are and what happens is up to you to find out.
+
+[b]Pilgrims are neutral, but that can change depending on how you treat them.[/b]
+
+[h2]Features[/h2]
+[list]
+[*]Visits from pilgrims seeking the anima tree
+[*]Pilgrims living and holding rituals near the tree
+[*]A story that continues over repeated visits
+[/list]
+
+[h2]Settings[/h2]
+[list]
+[*]Turn visits on or off
+[*]Adjust visit frequency and length of stay
+[*]Button to trigger a visit manually
+[/list]
+
+[h2]Requirements[/h2]
+[list]
+[*]RimWorld 1.7
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url]
+[*]Royalty DLC (required)
+[*]Ideology DLC is optional. It adds extra ritual effects.
+[/list]
+
+[i]Translation and code were made with AI.[/i]

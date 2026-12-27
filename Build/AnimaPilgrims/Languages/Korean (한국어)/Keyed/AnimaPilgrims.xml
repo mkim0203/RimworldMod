@@ -4,21 +4,64 @@
   <AnimaPilgrims_LetterText>떠돌이 부족 순례자 {0}명이 영혼나무를 숭배하러 찾아왔습니다.\n\n근처에 작은 집을 짓고 약 {1}일 동안 머물며 나무에 기도합니다.</AnimaPilgrims_LetterText>
   <AnimaPilgrims_RitualStarted>순례자들이 영혼나무에서 초능력 부여 의식을 시작했습니다.</AnimaPilgrims_RitualStarted>
   <AnimaPilgrims_RitualDoneLabel>순례자 의식 완료</AnimaPilgrims_RitualDoneLabel>
-  <AnimaPilgrims_RitualDoneText>{0}이(가) 영혼나무와의 의식을 마치고 초능력 단계가 1 올랐습니다.\n\n순례자들이 감사의 뜻으로 나무 옆에 초능력 증폭기를 남겼습니다. 이제 짐을 챙겨 떠납니다.</AnimaPilgrims_RitualDoneText>
+  <AnimaPilgrims_RitualDoneText>{0}(이)가 영혼나무와의 의식을 마치고 초능력 단계가 1 올랐습니다.\n\n순례자들이 감사의 뜻으로 나무 옆에 나무 소형 조각상을 남겼습니다. 이제 짐을 챙겨 떠납니다.</AnimaPilgrims_RitualDoneText>
   <AnimaPilgrims_LeaveNoRitual>순례자들이 의식을 치르지 못하고 떠날 준비를 합니다.</AnimaPilgrims_LeaveNoRitual>
   <AnimaPilgrims_Leaving>영혼나무 순례자들이 떠납니다.</AnimaPilgrims_Leaving>
   <AnimaPilgrims_RetaliateLabel>순례자의 반격</AnimaPilgrims_RetaliateLabel>
   <AnimaPilgrims_RetaliateText>해를 입은 영혼나무 순례자들이 정착지를 공격합니다!</AnimaPilgrims_RetaliateText>
+  <AnimaPilgrims_BlastRetreat>정착민의 폭발물에 동료를 잃은 순례자들이 물러갑니다.</AnimaPilgrims_BlastRetreat>
   <AnimaPilgrims_HouseInUse>영혼나무 순례자가 머무르고 있는 집입니다.</AnimaPilgrims_HouseInUse>
   <AnimaPilgrims_SettingEnabled>순례자 방문 켜기</AnimaPilgrims_SettingEnabled>
   <AnimaPilgrims_SettingInterval>{0}일마다 한 번 방문 (60일 = 1년)</AnimaPilgrims_SettingInterval>
-  <AnimaPilgrims_SettingPeople>기본 인원: {0} ~ {1}명</AnimaPilgrims_SettingPeople>
-  <AnimaPilgrims_SettingPoints>습격 점수 {0}점마다 1명 추가</AnimaPilgrims_SettingPoints>
-  <AnimaPilgrims_SettingMax>최대 인원: {0}명</AnimaPilgrims_SettingMax>
   <AnimaPilgrims_SettingStay>머무는 기간: {0} ~ {1}일</AnimaPilgrims_SettingStay>
   <AnimaPilgrims_SettingReset>기본값으로 되돌리기</AnimaPilgrims_SettingReset>
   <AnimaPilgrims_FireNow>지금 방문 발생</AnimaPilgrims_FireNow>
   <AnimaPilgrims_Fired>순례자들이 도착했습니다.</AnimaPilgrims_Fired>
   <AnimaPilgrims_FireFailed>이 맵에는 순례자가 올 수 없습니다. 영혼나무와 집을 지을 빈 땅이 있어야 하고, 이미 온 순례자가 없어야 합니다.</AnimaPilgrims_FireFailed>
   <AnimaPilgrims_NotInGame>(게임을 불러온 뒤 발생시킬 수 있습니다.)</AnimaPilgrims_NotInGame>
+<AnimaPilgrims_ReturnText>순례자 {0}명이 영혼나무를 숭배하러 찾아왔습니다. 그중 {2}명은 전에도 왔던 사람입니다.\n\n근처에서 약 {1}일 동안 머물며 나무에 기도합니다.</AnimaPilgrims_ReturnText>
+  <AnimaPilgrims_ReturnElder>이번에도 장로 {0}(이)가 무리를 이끕니다.</AnimaPilgrims_ReturnElder>
+  <AnimaPilgrims_ReturnNewElder>이제 {0}(이)가 새 장로로 무리를 이끕니다.</AnimaPilgrims_ReturnNewElder>
+  <AnimaPilgrims_ElderName>장로 {0}</AnimaPilgrims_ElderName>
+  <AnimaPilgrims_Story1Label>나무의 목소리</AnimaPilgrims_Story1Label>
+  <AnimaPilgrims_Story1Text>기도하던 {0}(이)가 갑자기 고개를 들었습니다. 나무에서 목소리가 들렸다고 합니다.\n\n"제 이름을 알고 있었습니다. 세계의 혼이 우리를 축복하셨습니다."\n\n순례자들이 눈물을 흘리며 기뻐합니다.</AnimaPilgrims_Story1Text>
+  <AnimaPilgrims_Story2Label>이상한 꿈</AnimaPilgrims_Story2Label>
+  <AnimaPilgrims_Story2Text>{0}(이)가 나무에 손을 얹고 망설이다 조용히 말합니다.\n\n"꿈에서 그 목소리를 또 들었습니다. 그런데 숲이 아니었습니다. 끝없는 기계와 별뿐이었습니다. 그것도 세계의 혼일까요?"\n\n순례자들은 아무도 대답하지 못했습니다.</AnimaPilgrims_Story2Text>
+  <AnimaPilgrims_Reward1>{0}(이)가 약초 꾸러미도 함께 남겼습니다. "다시 오겠습니다."</AnimaPilgrims_Reward1>
+  <AnimaPilgrims_Reward2>{0}(이)가 정착민들을 한참 바라보다 돌아섰습니다. "목소리가 당신들도 보았습니다. 꿈을 꾸게 될지도 모릅니다."</AnimaPilgrims_Reward2>
+  <AnimaPilgrims_ForesightLabel>예지몽</AnimaPilgrims_ForesightLabel>
+  <AnimaPilgrims_ForesightText>{0}(이)가 생생한 꿈을 꾸었습니다. 영혼나무의 목소리, 그리고 무기를 들고 정착지로 걸어오는 사람들.\n\n내일 일어날 일처럼 느껴졌습니다.</AnimaPilgrims_ForesightText>
+<AnimaPilgrims_HuntersLabel>쫓기는 순례자</AnimaPilgrims_HuntersLabel>
+  <AnimaPilgrims_HuntersText>해적 {0}의 무리가 순례자를 쫓아 이곳까지 왔습니다.\n\n순례자들이 무기를 듭니다. "그들이 우리를 찾아냈습니다."</AnimaPilgrims_HuntersText>
+  <AnimaPilgrims_HuntersFlee>순례자를 쫓던 해적들이 달아납니다.</AnimaPilgrims_HuntersFlee>
+  <AnimaPilgrims_HuntersFailed>쫓는 무리가 올 수 없습니다. 이 맵에 순례자가 있고, 적대하는 해적 세력이 있어야 합니다.</AnimaPilgrims_HuntersFailed>
+  <AnimaPilgrims_Story1TextAgain>기도하던 {0}(이)가 갑자기 고개를 들었습니다. 나무에서 목소리가 들렸다고 합니다.\n\n"{1}(이)라는 사람 이야기를 했습니다. 잘 지내고 있다고요. 그게 누구입니까?"\n\n순례자들은 축복이라며 기뻐합니다.</AnimaPilgrims_Story1TextAgain>
+  <AnimaPilgrims_Story2TextAgain>{0}(이)가 나무에 손을 얹고 망설이다 조용히 말합니다.\n\n"꿈에서 기계와 별을 보았습니다. 그 사이에 선 사람이 자기 이름을 {1}(이)라고 했습니다. 웃고 있었지만 눈이 빛으로 되어 있었습니다."\n\n순례자들은 아무도 대답하지 못했습니다.</AnimaPilgrims_Story2TextAgain>
+  <AnimaPilgrims_Story3Label>갈라진 믿음</AnimaPilgrims_Story3Label>
+  <AnimaPilgrims_Story3Text>순례자들 사이에서 큰 소리가 납니다. {0}(이)가 말려 보지만 몇 명은 나무를 등지고 섰습니다.\n\n"세계의 혼이 아니라면요? 우리는 지금까지 무엇에게 기도한 겁니까?"\n\n그들은 기도를 거부합니다.</AnimaPilgrims_Story3Text>
+  <AnimaPilgrims_Story3TextAgain>순례자들 사이에서 큰 소리가 납니다. {0}(이)가 말려 보지만 몇 명은 나무를 등지고 섰습니다.\n\n"{1}도 여기서 기도하다 사라졌습니다. 그게 정말 축복이었습니까?"\n\n그들은 기도를 거부합니다.</AnimaPilgrims_Story3TextAgain>
+  <AnimaPilgrims_Story4Label>닿은 목소리</AnimaPilgrims_Story4Label>
+  <AnimaPilgrims_Story4Text>{0}(이)가 걸음을 멈추고 영혼나무 쪽을 바라봅니다. 아무도 없는 곳에서 누군가 또렷하게 불렀습니다.\n\n다정한 목소리였고, 이곳의 모든 것을 알고 있었습니다. 그리고 하나만 물었습니다.\n\n"그곳에서 행복합니까?"</AnimaPilgrims_Story4Text>
+  <AnimaPilgrims_Story4TextAgain>{0}(이)가 걸음을 멈추고 영혼나무 쪽을 바라봅니다. 아무도 없는 곳에서 누군가 또렷하게 불렀습니다.\n\n나무 앞에서 사라진 {1}의 목소리였습니다. 아니면 {1}처럼 말하는 법을 배운 무언가였습니다.\n\n"그곳에서 행복합니까?"</AnimaPilgrims_Story4TextAgain>
+  <AnimaPilgrims_Story5Label>마지막 꿈</AnimaPilgrims_Story5Label>
+  <AnimaPilgrims_Story5Text>{0}(이)가 새벽에 깨어난 뒤로 나무 곁을 떠나지 않습니다.\n\n"함께 가겠느냐고 물었습니다. 아직도 그것이 무엇인지 모르겠습니다. 세계의 혼인지, 별 사이에서 생각하는 무언가인지. 하지만 이제 두렵지 않습니다."</AnimaPilgrims_Story5Text>
+  <AnimaPilgrims_Story5TextAgain>{0}(이)가 새벽에 깨어난 뒤로 나무 곁을 떠나지 않습니다.\n\n"꿈 끝에서 {1}(이)가 기다리고 있었습니다. 그곳이 세계의 혼이냐고 물었지만, {1}(은)는 손을 내밀 뿐이었습니다."</AnimaPilgrims_Story5TextAgain>
+  <AnimaPilgrims_Story5Archonexus>꿈속에는 검은 금속으로 된 거대한 구조물이 있었다고 합니다. 생각하듯 낮게 울리며, 누군가 찾아오기를 기다리는 것 같았습니다.</AnimaPilgrims_Story5Archonexus>
+  <AnimaPilgrims_JoinLabel>남고 싶은 순례자</AnimaPilgrims_JoinLabel>
+  <AnimaPilgrims_JoinText>{0}(이)가 짐을 싸다 말고 찾아왔습니다.\n\n"저는 이제 저 나무에 기도할 수 없습니다. 받아 주신다면 이곳에서 살고 싶습니다."\n\n순례자들이 떠날 때까지 답하지 않으면 {0}도 함께 떠납니다.</AnimaPilgrims_JoinText>
+  <AnimaPilgrims_JoinAccept>받아들인다</AnimaPilgrims_JoinAccept>
+  <AnimaPilgrims_Reward4>{0}(이)가 초능력 증폭기도 함께 남겼습니다. "목소리를 듣는 사람에게 주십시오."</AnimaPilgrims_Reward4>
+  <AnimaPilgrims_Reward5>그리고 {0}(이)가 미소를 지으며 빛 속으로 사라졌습니다. 서 있던 자리에는 사람의 손으로 만들 수 없는 물건이 놓여 있었습니다. {1}입니다.\n\n순례자들은 고개를 숙였습니다. {0}(이)가 어디로 갔는지 아무도 말하지 못했습니다.</AnimaPilgrims_Reward5>
+  <AnimaPilgrims_FinaleOmenLabel>영혼나무의 떨림</AnimaPilgrims_FinaleOmenLabel>
+  <AnimaPilgrims_FinaleOmenText>바람이 없는데도 영혼나무가 떨립니다. 장로 {0}(이)가 나무껍질에 손을 얹고 조용히 말합니다.\n\n"우리를 쫓는 자들이 가까이 왔습니다. 나무가 그 발소리를 듣고 있습니다."\n\n약 3시간 뒤 해적이 오늘 밤의 의식을 막으러 옵니다. 지금 사람을 모으고 지원을 부르세요.</AnimaPilgrims_FinaleOmenText>
+  <AnimaPilgrims_FinaleOmenFailed>예고를 시작할 수 없습니다. 이 맵에 순례자가 머물고 의식을 이끌 사람이 있어야 하며, 적대 해적 세력이 있어야 합니다.</AnimaPilgrims_FinaleOmenFailed>
+  <AnimaPilgrims_FinaleStartLabel>마지막 의식</AnimaPilgrims_FinaleStartLabel>
+  <AnimaPilgrims_FinaleStartText>밤이 깊어지자 순례자들이 말없이 영혼나무 곁에 모입니다. 장로 {0}(이)가 나무 앞으로 걸어가며 뒤를 돌아보지 않습니다.\n\n"오늘 밤, 대답하겠습니다."</AnimaPilgrims_FinaleStartText>
+  <AnimaPilgrims_FinaleRaidLabel>위협받는 의식</AnimaPilgrims_FinaleRaidLabel>
+  <AnimaPilgrims_FinaleRaidText>해적 {0}의 무리가 의식을 막으러 대거 몰려왔습니다.\n\n장로 {1}(은)는 기도를 멈추지 않습니다. 장로가 쓰러지거나 나무가 불타면 의식은 실패합니다.</AnimaPilgrims_FinaleRaidText>
+  <AnimaPilgrims_FinaleDoneLabel>빛 속으로</AnimaPilgrims_FinaleDoneLabel>
+  <AnimaPilgrims_FinaleDoneText>어두운 하늘에서 빛기둥이 내려오고, 장로 {0}의 발이 천천히 땅에서 떨어졌습니다.</AnimaPilgrims_FinaleDoneText>
+  <AnimaPilgrims_FinaleGift>순례자들이 나무 옆에 나무 소형 조각상을 남겼습니다. 한동안 그 곁을 지킨 뒤 떠납니다.</AnimaPilgrims_FinaleGift>
+  <AnimaPilgrims_FinaleFailed>마지막 의식이 끊겼습니다. 순례자들이 떠날 준비를 합니다.</AnimaPilgrims_FinaleFailed>
+  <AnimaPilgrims_FinaleNowFailed>마지막 의식을 시작할 수 없습니다. 이 맵에 순례자가 머물고 있고, 의식을 이끌 사람이 있어야 합니다.</AnimaPilgrims_FinaleNowFailed>
 </LanguageData>

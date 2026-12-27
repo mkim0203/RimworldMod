@@ -19,29 +19,20 @@ namespace AnimaPilgrims
     {
         public bool enabled = true;
         public int intervalDays = 60;
-        public IntRange people = new IntRange(4, 8);
-        public int pointsPerExtra = 100;
-        public int maxPeople = 20;
-        public IntRange stayDays = new IntRange(10, 15);
+        public IntRange stayDays = new IntRange(5, 7);
 
         public void Reset()
         {
             enabled = true;
             intervalDays = 60;
-            people = new IntRange(4, 8);
-            pointsPerExtra = 100;
-            maxPeople = 20;
-            stayDays = new IntRange(10, 15);
+            stayDays = new IntRange(5, 7);
         }
 
         public override void ExposeData()
         {
             Scribe_Values.Look(ref enabled, "enabled", true);
             Scribe_Values.Look(ref intervalDays, "intervalDays", 60);
-            Scribe_Values.Look(ref people, "people", new IntRange(4, 8));
-            Scribe_Values.Look(ref pointsPerExtra, "pointsPerExtra", 100);
-            Scribe_Values.Look(ref maxPeople, "maxPeople", 20);
-            Scribe_Values.Look(ref stayDays, "stayDays", new IntRange(10, 15));
+            Scribe_Values.Look(ref stayDays, "stayDays", new IntRange(5, 7));
         }
     }
 
@@ -68,16 +59,6 @@ namespace AnimaPilgrims
 
             listing.Label("AnimaPilgrims_SettingInterval".Translate(Settings.intervalDays));
             Settings.intervalDays = Mathf.RoundToInt(listing.Slider(Settings.intervalDays, 20f, 180f) / 5f) * 5;
-
-            listing.Label("AnimaPilgrims_SettingPeople".Translate(Settings.people.min, Settings.people.max));
-            Settings.people.min = Mathf.RoundToInt(listing.Slider(Settings.people.min, 2f, 12f));
-            Settings.people.max = Mathf.Max(Settings.people.min, Mathf.RoundToInt(listing.Slider(Settings.people.max, 2f, 12f)));
-
-            listing.Label("AnimaPilgrims_SettingPoints".Translate(Settings.pointsPerExtra));
-            Settings.pointsPerExtra = Mathf.RoundToInt(listing.Slider(Settings.pointsPerExtra, 25f, 500f) / 25f) * 25;
-
-            listing.Label("AnimaPilgrims_SettingMax".Translate(Settings.maxPeople));
-            Settings.maxPeople = Mathf.Max(Settings.people.max, Mathf.RoundToInt(listing.Slider(Settings.maxPeople, 2f, 20f)));
 
             listing.Label("AnimaPilgrims_SettingStay".Translate(Settings.stayDays.min, Settings.stayDays.max));
             Settings.stayDays.min = Mathf.RoundToInt(listing.Slider(Settings.stayDays.min, 5f, 25f));
@@ -109,6 +90,7 @@ namespace AnimaPilgrims
         private int periodEndTick = -1;
         private int visitTick = -1;
         private bool visited;
+        public PilgrimStory story = new PilgrimStory();
 
         public GameComponent_AnimaPilgrims(Game game)
         {
@@ -116,17 +98,26 @@ namespace AnimaPilgrims
 
         public override void LoadedGame()
         {
+            PilgrimStory.RepairLetters();
             Faction faction = Find.FactionManager.FirstFactionOfDef(PilgrimDefOf.AnimaPilgrims_Faction);
             if (faction != null)
             {
                 PilgrimUtility.EnsureIdeo(faction);
+                story.AdoptPresent();
             }
         }
 
         public override void GameComponentTick()
         {
             int now = Find.TickManager.TicksGame;
-            if (now % 2500 != 0 || !AnimaPilgrimsMod.Settings.enabled)
+            if (now % 2500 != 0)
+            {
+                return;
+            }
+
+            story.Refresh();
+            story.DressPresent();
+            if (!AnimaPilgrimsMod.Settings.enabled)
             {
                 return;
             }
@@ -161,6 +152,11 @@ namespace AnimaPilgrims
             Scribe_Values.Look(ref periodEndTick, "periodEndTick", -1);
             Scribe_Values.Look(ref visitTick, "visitTick", -1);
             Scribe_Values.Look(ref visited, "visited");
+            Scribe_Deep.Look(ref story, "story");
+            if (story == null)
+            {
+                story = new PilgrimStory(); // 이야기 기능이 없던 저장파일
+            }
         }
     }
 }

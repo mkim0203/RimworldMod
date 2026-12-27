@@ -4,21 +4,64 @@
   <AnimaPilgrims_LetterText>A group of {0} tribal pilgrims has arrived to worship the anima tree.\n\nThey will build a small house nearby and stay for about {1} days, praying to the tree.</AnimaPilgrims_LetterText>
   <AnimaPilgrims_RitualStarted>The pilgrims have begun their linking ritual at the anima tree.</AnimaPilgrims_RitualStarted>
   <AnimaPilgrims_RitualDoneLabel>Pilgrim ritual complete</AnimaPilgrims_RitualDoneLabel>
-  <AnimaPilgrims_RitualDoneText>{0} has completed the linking ritual with the anima tree and gained a level of psylink.\n\nAs thanks, the pilgrims have left a psylink neuroformer beside the tree. They will now pack their things and leave.</AnimaPilgrims_RitualDoneText>
+  <AnimaPilgrims_RitualDoneText>{0} has completed the linking ritual with the anima tree and gained a level of psylink.\n\nAs thanks, the pilgrims have left a small wooden sculpture beside the tree. They will now pack their things and leave.</AnimaPilgrims_RitualDoneText>
   <AnimaPilgrims_LeaveNoRitual>The pilgrims could not complete their ritual and are preparing to leave.</AnimaPilgrims_LeaveNoRitual>
   <AnimaPilgrims_Leaving>The anima pilgrims are leaving.</AnimaPilgrims_Leaving>
   <AnimaPilgrims_RetaliateLabel>Pilgrims attack</AnimaPilgrims_RetaliateLabel>
   <AnimaPilgrims_RetaliateText>The anima pilgrims have been wronged and are attacking your colony!</AnimaPilgrims_RetaliateText>
+  <AnimaPilgrims_BlastRetreat>The pilgrims have lost companions to your explosives and are retreating.</AnimaPilgrims_BlastRetreat>
   <AnimaPilgrims_HouseInUse>The anima pilgrims are living in this house.</AnimaPilgrims_HouseInUse>
   <AnimaPilgrims_SettingEnabled>Enable pilgrim visits</AnimaPilgrims_SettingEnabled>
   <AnimaPilgrims_SettingInterval>One visit every {0} days (60 days = 1 year)</AnimaPilgrims_SettingInterval>
-  <AnimaPilgrims_SettingPeople>Base number of pilgrims: {0} - {1}</AnimaPilgrims_SettingPeople>
-  <AnimaPilgrims_SettingPoints>One extra pilgrim per {0} raid points</AnimaPilgrims_SettingPoints>
-  <AnimaPilgrims_SettingMax>Maximum number of pilgrims: {0}</AnimaPilgrims_SettingMax>
   <AnimaPilgrims_SettingStay>Length of stay: {0} - {1} days</AnimaPilgrims_SettingStay>
   <AnimaPilgrims_SettingReset>Reset to defaults</AnimaPilgrims_SettingReset>
   <AnimaPilgrims_FireNow>Trigger a visit now</AnimaPilgrims_FireNow>
   <AnimaPilgrims_Fired>The pilgrims are on their way.</AnimaPilgrims_Fired>
   <AnimaPilgrims_FireFailed>Pilgrims cannot visit this map. It needs an anima tree, open ground for a house, and no pilgrims already present.</AnimaPilgrims_FireFailed>
   <AnimaPilgrims_NotInGame>(Load a game to trigger a visit.)</AnimaPilgrims_NotInGame>
+<AnimaPilgrims_ReturnText>A group of {0} tribal pilgrims has come to worship the anima tree. {2} of them have been here before.\n\nThey will stay nearby for about {1} days, praying to the tree.</AnimaPilgrims_ReturnText>
+  <AnimaPilgrims_ReturnElder>Elder {0} leads them, as before.</AnimaPilgrims_ReturnElder>
+  <AnimaPilgrims_ReturnNewElder>{0} now leads them as elder.</AnimaPilgrims_ReturnNewElder>
+  <AnimaPilgrims_ElderName>Elder {0}</AnimaPilgrims_ElderName>
+  <AnimaPilgrims_Story1Label>A voice in the tree</AnimaPilgrims_Story1Label>
+  <AnimaPilgrims_Story1Text>{0} suddenly looked up in the middle of prayer. A voice had come from the tree.\n\n"It knew my name. The soul of the world has blessed us."\n\nThe pilgrims are weeping with joy.</AnimaPilgrims_Story1Text>
+  <AnimaPilgrims_Story2Label>A strange dream</AnimaPilgrims_Story2Label>
+  <AnimaPilgrims_Story2Text>{0} touches the tree, hesitating, then speaks quietly.\n\n"The voice came again in my dream. But there was no forest there. Only endless machines, and stars. Is that also the soul of the world?"\n\nNone of the pilgrims could answer.</AnimaPilgrims_Story2Text>
+  <AnimaPilgrims_Reward1>{0} also left a bundle of healing herbs. "We will come again."</AnimaPilgrims_Reward1>
+  <AnimaPilgrims_Reward2>{0} looked at your people for a long time before turning away. "The voice has seen you too. You may dream."</AnimaPilgrims_Reward2>
+  <AnimaPilgrims_ForesightLabel>A dream of warning</AnimaPilgrims_ForesightLabel>
+  <AnimaPilgrims_ForesightText>{0} had a vivid dream. A voice from the anima tree, and armed people walking toward the colony.\n\nIt felt like something that will happen tomorrow.</AnimaPilgrims_ForesightText>
+<AnimaPilgrims_HuntersLabel>Hunted pilgrims</AnimaPilgrims_HuntersLabel>
+  <AnimaPilgrims_HuntersText>Pirates of {0} have followed the pilgrims here.\n\nThe pilgrims take up their weapons. "They have found us."</AnimaPilgrims_HuntersText>
+  <AnimaPilgrims_HuntersFlee>The pirates hunting the pilgrims are fleeing.</AnimaPilgrims_HuntersFlee>
+  <AnimaPilgrims_HuntersFailed>The hunters cannot come. There must be pilgrims on this map and a hostile pirate faction in the world.</AnimaPilgrims_HuntersFailed>
+  <AnimaPilgrims_Story1TextAgain>{0} suddenly looked up in the middle of prayer. A voice had come from the tree.\n\n"It spoke of someone named {1}. It said {1} is well. Who is that?"\n\nThe pilgrims call it a blessing and rejoice.</AnimaPilgrims_Story1TextAgain>
+  <AnimaPilgrims_Story2TextAgain>{0} touches the tree, hesitating, then speaks quietly.\n\n"I saw machines and stars in my dream. Someone stood among them and said their name was {1}. They were smiling, but their eyes were made of light."\n\nNone of the pilgrims could answer.</AnimaPilgrims_Story2TextAgain>
+  <AnimaPilgrims_Story3Label>Divided faith</AnimaPilgrims_Story3Label>
+  <AnimaPilgrims_Story3Text>Voices are raised among the pilgrims. {0} tries to calm them, but some have turned their backs on the tree.\n\n"What if it is not the soul of the world? What have we been praying to all this time?"\n\nThey refuse to pray.</AnimaPilgrims_Story3Text>
+  <AnimaPilgrims_Story3TextAgain>Voices are raised among the pilgrims. {0} tries to calm them, but some have turned their backs on the tree.\n\n"{1} prayed here too, and was never seen again. Was that truly a blessing?"\n\nThey refuse to pray.</AnimaPilgrims_Story3TextAgain>
+  <AnimaPilgrims_Story4Label>The voice arrives</AnimaPilgrims_Story4Label>
+  <AnimaPilgrims_Story4Text>{0} stopped and looked toward the anima tree. Someone had called, clearly, from nowhere.\n\nIt was gentle, and it knew everything about this place. It asked only one question.\n\n"Are you happy there?"</AnimaPilgrims_Story4Text>
+  <AnimaPilgrims_Story4TextAgain>{0} stopped and looked toward the anima tree. Someone had called, clearly, from nowhere.\n\nIt was the voice of {1}, who vanished at the tree. Or something that had learned to speak like {1}.\n\n"Are you happy there?"</AnimaPilgrims_Story4TextAgain>
+  <AnimaPilgrims_Story5Label>The last dream</AnimaPilgrims_Story5Label>
+  <AnimaPilgrims_Story5Text>{0} woke before dawn and has not left the tree since.\n\n"It asked if I wanted to come. I still do not know what it is. The soul of the world, or something that thinks between the stars. But I am no longer afraid."</AnimaPilgrims_Story5Text>
+  <AnimaPilgrims_Story5TextAgain>{0} woke before dawn and has not left the tree since.\n\n"{1} was waiting at the end of the dream. I asked if that place was the soul of the world. {1} only held out a hand."</AnimaPilgrims_Story5TextAgain>
+  <AnimaPilgrims_Story5Archonexus>In the dream stood a vast structure of dark metal, humming with thought. It seemed to be waiting for someone to find it.</AnimaPilgrims_Story5Archonexus>
+  <AnimaPilgrims_JoinLabel>A pilgrim asks to stay</AnimaPilgrims_JoinLabel>
+  <AnimaPilgrims_JoinText>{0} has stopped packing and come to you.\n\n"I can no longer pray to that tree. If you will have me, I want to live here."\n\nIf you do not answer before the pilgrims leave, {0} will go with them.</AnimaPilgrims_JoinText>
+  <AnimaPilgrims_JoinAccept>Welcome them</AnimaPilgrims_JoinAccept>
+  <AnimaPilgrims_Reward4>{0} also left a psylink neuroformer. "For the one who hears the voice."</AnimaPilgrims_Reward4>
+  <AnimaPilgrims_Reward5>Then {0} smiled and vanished in the light. Where {0} had stood lay something no human hand could have made: {1}.\n\nThe pilgrims bowed their heads. None of them could say where {0} had gone.</AnimaPilgrims_Reward5>
+  <AnimaPilgrims_FinaleOmenLabel>The anima tree trembles</AnimaPilgrims_FinaleOmenLabel>
+  <AnimaPilgrims_FinaleOmenText>The anima tree shivers though there is no wind. Elder {0} lays a hand on the bark and speaks quietly.\n\n"Those who hunt us are close. The tree feels their steps."\n\nPirates will arrive in about 3 hours to stop tonight's ritual. Now is the time to gather your people and call for help.</AnimaPilgrims_FinaleOmenText>
+  <AnimaPilgrims_FinaleOmenFailed>The warning cannot start. Pilgrims must be staying on this map with someone able to lead the ritual, and there must be a hostile pirate faction.</AnimaPilgrims_FinaleOmenFailed>
+  <AnimaPilgrims_FinaleStartLabel>The last ritual</AnimaPilgrims_FinaleStartLabel>
+  <AnimaPilgrims_FinaleStartText>Night has fallen, and the pilgrims gather in silence around the anima tree. Elder {0} walks to the tree and does not look back.\n\n"Tonight I will answer."</AnimaPilgrims_FinaleStartText>
+  <AnimaPilgrims_FinaleRaidLabel>Ritual under attack</AnimaPilgrims_FinaleRaidLabel>
+  <AnimaPilgrims_FinaleRaidText>The pirates of {0} have come in force to stop the ritual.\n\nElder {1} does not stop praying. If the elder falls or the tree burns, the ritual is lost.</AnimaPilgrims_FinaleRaidText>
+  <AnimaPilgrims_FinaleDoneLabel>Into the light</AnimaPilgrims_FinaleDoneLabel>
+  <AnimaPilgrims_FinaleDoneText>A pillar of light came down from the dark sky, and elder {0} slowly rose from the ground.</AnimaPilgrims_FinaleDoneText>
+  <AnimaPilgrims_FinaleGift>The pilgrims have left a small wooden sculpture beside the tree. They will keep watch there for a while before they leave.</AnimaPilgrims_FinaleGift>
+  <AnimaPilgrims_FinaleFailed>The last ritual was broken. The pilgrims are preparing to leave.</AnimaPilgrims_FinaleFailed>
+  <AnimaPilgrims_FinaleNowFailed>The last ritual cannot start. Pilgrims must be staying on this map, with someone able to lead the ritual.</AnimaPilgrims_FinaleNowFailed>
 </LanguageData>

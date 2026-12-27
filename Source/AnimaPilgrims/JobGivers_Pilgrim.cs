@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
 using UnityEngine;
@@ -6,6 +7,17 @@ using Verse.AI;
 
 namespace AnimaPilgrims
 {
+    // 마지막 의식을 이끄는 장로: 싸움보다도 먼저.
+    public class JobGiver_PilgrimFinale : ThinkNode_JobGiver
+    {
+        protected override Job TryGiveJob(Pawn pawn)
+        {
+            LordJob_AnimaPilgrims camp = PilgrimUtility.JobOf(pawn);
+            return camp != null && camp.FinaleLeader == pawn && camp.TreeAlive && pawn.CanReach(camp.tree, PathEndMode.Touch, Danger.Deadly)
+                ? JobMaker.MakeJob(PilgrimDefOf.AnimaPilgrims_Finale, camp.tree, PilgrimCeremony.SpeakerSpot(pawn, camp.tree)) : null;
+        }
+    }
+
     // 의식과 짐 싸기: 식사·잠보다 먼저.
     public class JobGiver_PilgrimUrgent : ThinkNode_JobGiver
     {
@@ -17,14 +29,14 @@ namespace AnimaPilgrims
                 return null;
             }
 
-            if (camp.Phase == PilgrimPhase.Ritual)
+            if (camp.Phase == PilgrimPhase.Ritual || camp.Mourning)
             {
-                if (camp.Alarm)
+                if (camp.Alarm || (camp.Doubts(pawn) && pawn != camp.ritualist))
                 {
                     return null;
                 }
 
-                if (pawn == camp.ritualist && camp.TreeAlive && pawn.CanReach(camp.tree, PathEndMode.Touch, Danger.Some))
+                if (camp.Phase == PilgrimPhase.Ritual && pawn == camp.ritualist && camp.TreeAlive && pawn.CanReach(camp.tree, PathEndMode.Touch, Danger.Some))
                 {
                     return JobMaker.MakeJob(PilgrimDefOf.AnimaPilgrims_Ritual, camp.tree, PilgrimCeremony.SpeakerSpot(pawn, camp.tree));
                 }
@@ -198,6 +210,12 @@ namespace AnimaPilgrims
                 return JobMaker.MakeJob(JobDefOf.LayDown, bed);
             }
 
+            IntVec3 floor = camp.FloorSpot(pawn);
+            if (floor.IsValid)
+            {
+                return JobMaker.MakeJob(JobDefOf.LayDown, floor);
+            }
+
             IntVec3 spot = CellFinder.RandomClosewalkCellNear(camp.Yard, pawn.Map, 6, c => pawn.CanReserveAndReach(c, PathEndMode.OnCell, Danger.Some));
             return JobMaker.MakeJob(JobDefOf.LayDown, spot);
         }
@@ -341,7 +359,7 @@ namespace AnimaPilgrims
         }
     }
 
-    // 짐 풀기, 집 짓기, 침낭 펴기.
+    // 짐 풀기, 집 짓기, 침낭 펴기, 머무는 동안 집 수리·재건설.
     public class JobGiver_PilgrimCamp : ThinkNode_JobGiver
     {
         protected override Job TryGiveJob(Pawn pawn)
@@ -361,6 +379,9 @@ namespace AnimaPilgrims
                     return BuildJob(pawn, camp);
                 case PilgrimPhase.Furnish:
                     return BedJob(pawn, camp);
+                case PilgrimPhase.Worship:
+                    // 침낭을 펴던 사람이 쓰러지거나 시간이 다 되어 남은 침낭도 마저 폅니다.
+                    return (camp.AnyBedLeftToPlace() ? BedJob(pawn, camp) : null) ?? RepairJob(pawn, camp) ?? CleanJob(pawn, camp);
                 default:
                     return null;
             }
@@ -387,8 +408,94 @@ namespace AnimaPilgrims
                 return null;
             }
 
-            Job job = JobMaker.MakeJob(PilgrimDefOf.AnimaPilgrims_Build, item.cell, wood);
-            job.count = cost;
+            return MaterialJob(item.cell, wood, cost);
+        }
+
+        // 수리 → 부서진 부분 다시 짓기(나무) → 없어진 침낭 만들기(가죽). 세 명에 한 명까지만 하고 나머지는 계속 기도합니다.
+        private static Job RepairJob(Pawn pawn, LordJob_AnimaPilgrims camp)
+        {
+            if (camp.Burning)
+            {
+                return null;
+            }
+
+            int workers = camp.People.Count(p => p != pawn && (p.CurJobDef == JobDefOf.Repair || p.CurJobDef == PilgrimDefOf.AnimaPilgrims_Build));
+            if (workers >= Mathf.Max(1, camp.People.Count() / 3))
+            {
+                return null;
+            }
+
+            List<Thing> damaged = StatDefOf.ConstructionSpeed.Worker.IsDisabledFor(pawn) ? new List<Thing>() : camp.DamagedParts(pawn);
+            List<PlanItem> missing = camp.plan.Where(p => !p.remove && !p.done && camp.SpotFree(p.def, p.cell)).ToList();
+            List<IntVec3> beds = camp.MissingBeds();
+            if ((damaged.Count == 0 && missing.Count == 0 && beds.Count == 0) || !camp.HasRepairMaterials(pawn))
+            {
+                return null;
+            }
+
+            Thing part = damaged.FirstOrDefault(t => pawn.CanReserveAndReach(t, PathEndMode.Touch, Danger.Some));
+            if (part != null)
+            {
+                return JobMaker.MakeJob(JobDefOf.Repair, part);
+            }
+
+            int tooMuch = int.MaxValue; // 나무가 모자라면 더 싼 부분만 살펴봅니다.
+            foreach (PlanItem item in missing)
+            {
+                int cost = item.WoodCost;
+                if (cost >= tooMuch || !pawn.CanReserveAndReach(item.cell, PathEndMode.Touch, Danger.Some))
+                {
+                    continue;
+                }
+
+                Thing wood = camp.RepairWoodFor(pawn, cost);
+                if (wood != null)
+                {
+                    return MaterialJob(item.cell, wood, cost);
+                }
+
+                tooMuch = cost;
+            }
+
+            foreach (IntVec3 cell in beds)
+            {
+                if (pawn.CanReserveAndReach(cell, PathEndMode.Touch, Danger.Some))
+                {
+                    int cost = ThingDefOf.Bedroll.CostStuffCount;
+                    Thing leather = camp.LeatherFor(pawn, cost);
+                    return leather == null ? null : MaterialJob(cell, leather, cost);
+                }
+            }
+
+            return null;
+        }
+
+        private const int MaxCleaners = 2;
+        private const int DirtyEnough = 5; // 집 밖에 있던 사람은 이만큼 더러울 때만 청소하러 갑니다.
+
+        private static Job CleanJob(Pawn pawn, LordJob_AnimaPilgrims camp)
+        {
+            if (camp.Burning || pawn.WorkTagIsDisabled(WorkTags.Cleaning)
+                || camp.People.Count(p => p != pawn && p.CurJobDef == PilgrimDefOf.AnimaPilgrims_Clean) >= MaxCleaners)
+            {
+                return null;
+            }
+
+            List<Thing> dirt = camp.Dirt();
+            if (dirt.Count < DirtyEnough && !camp.house.Contains(pawn.Position))
+            {
+                return null;
+            }
+
+            Thing target = dirt.OrderBy(t => t.Position.DistanceToSquared(pawn.Position))
+                .FirstOrDefault(t => pawn.CanReserveAndReach(t, PathEndMode.Touch, Danger.Some));
+            return target == null ? null : JobMaker.MakeJob(PilgrimDefOf.AnimaPilgrims_Clean, target);
+        }
+
+        private static Job MaterialJob(IntVec3 cell, Thing material, int count)
+        {
+            Job job = JobMaker.MakeJob(PilgrimDefOf.AnimaPilgrims_Build, cell, material);
+            job.count = count;
             return job;
         }
 
@@ -396,7 +503,7 @@ namespace AnimaPilgrims
         {
             foreach (IntVec3 cell in camp.beds)
             {
-                if (camp.bedsPlaced.Contains(cell) || !pawn.CanReserveAndReach(cell, PathEndMode.Touch, Danger.Some))
+                if (!camp.NeedsBed(cell) || !pawn.CanReserveAndReach(cell, PathEndMode.Touch, Danger.Some))
                 {
                     continue;
                 }
@@ -421,7 +528,22 @@ namespace AnimaPilgrims
         protected override Job TryGiveJob(Pawn pawn)
         {
             LordJob_AnimaPilgrims camp = PilgrimUtility.JobOf(pawn);
-            return camp == null || camp.Alarm || camp.Phase == PilgrimPhase.Pack ? null : PrayJob(pawn, camp);
+            return camp == null || camp.Alarm || camp.Doubts(pawn) || camp.Phase == PilgrimPhase.Pack ? null : LightJob(pawn, camp) ?? PrayJob(pawn, camp);
+        }
+
+        // 장로의 첫 기도 전: 나무에서 두세 칸 떨어진 빈칸에 빛을 띄웁니다.
+        private static Job LightJob(Pawn pawn, LordJob_AnimaPilgrims camp)
+        {
+            Job pray = camp.NeedsLight(pawn) ? PrayJob(pawn, camp) : null;
+            if (pray == null)
+            {
+                return null;
+            }
+
+            IntVec3 root = camp.tree.Position;
+            IntVec3 light = GenRadial.RadialCellsAround(root, 4.9f, false)
+                .FirstOrDefault(c => c.InBounds(pawn.Map) && !c.InHorDistOf(root, 1.9f) && c.Standable(pawn.Map));
+            return light == default ? null : JobMaker.MakeJob(PilgrimDefOf.AnimaPilgrims_Light, pray.targetA, light);
         }
 
         public static Job PrayJob(Pawn pawn, LordJob_AnimaPilgrims camp)

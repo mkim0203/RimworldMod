@@ -8,11 +8,15 @@
   <AnimaPilgrims_Hunt.reportString>TargetA 사냥 중.</AnimaPilgrims_Hunt.reportString>
   <AnimaPilgrims_Cook.reportString>요리하는 중.</AnimaPilgrims_Cook.reportString>
   <AnimaPilgrims_Pray.reportString>TargetB에 기도하는 중.</AnimaPilgrims_Pray.reportString>
+  <AnimaPilgrims_Light.reportString>영혼나무 곁에 빛을 부르는 중.</AnimaPilgrims_Light.reportString>
   <AnimaPilgrims_Ritual.reportString>TargetA에서 초능력 부여 의식을 치르는 중.</AnimaPilgrims_Ritual.reportString>
   <AnimaPilgrims_Care.reportString>TargetA 치료 중.</AnimaPilgrims_Care.reportString>
-  <AnimaPilgrims_Rescue.reportString>TargetA을(를) 침낭으로 옮기는 중.</AnimaPilgrims_Rescue.reportString>
+  <AnimaPilgrims_Rescue.reportString>TargetA(을)를 침낭으로 옮기는 중.</AnimaPilgrims_Rescue.reportString>
+  <AnimaPilgrims_Finale.reportString>TargetA에서 마지막 의식을 치르는 중.</AnimaPilgrims_Finale.reportString>
   <AnimaPilgrims_Attend.reportString>초능력 부여 의식에 참석 중.</AnimaPilgrims_Attend.reportString>
   <AnimaPilgrims_Butcher.reportString>TargetA 도축 중.</AnimaPilgrims_Butcher.reportString>
   <AnimaPilgrims_PickUp.reportString>TargetA 줍는 중.</AnimaPilgrims_PickUp.reportString>
   <AnimaPilgrims_Store.reportString>집에 식량을 모아 두는 중.</AnimaPilgrims_Store.reportString>
+  <AnimaPilgrims_BurnTree.reportString>TargetA 불태우는 중.</AnimaPilgrims_BurnTree.reportString>
+  <AnimaPilgrims_Clean.reportString>집을 청소하는 중.</AnimaPilgrims_Clean.reportString>
 </LanguageData>
