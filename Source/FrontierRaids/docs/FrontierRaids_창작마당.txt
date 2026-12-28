@@ -31,6 +31,7 @@ Frontier Raids는 습격의 다양성을 위해 만든 모드입니다. 단순�
 [*]군락 여왕 발견 [i](Odyssey)[/i]
 [*]중력부양선 비상 착지 [i](Odyssey)[/i]
 [*]복제술사 습격 [i](Anomaly)[/i]
+[*]고통의 기계인간 [i](Anomaly, Biotech)[/i]
 [/list]
 엔딩 이벤트 중에도 모드 습격이 섞여 나옵니다.
 
@@ -81,6 +82,7 @@ What happens and how to stop it is up to you to find out.
 [*]Hive queen discovered [i](Odyssey)[/i]
 [*]Gravship emergency landing [i](Odyssey)[/i]
 [*]Duplicator raid [i](Anomaly)[/i]
+[*]Tormented cyborg [i](Anomaly, Biotech)[/i]
 [/list]
 Mod raids also appear during ending events.
 

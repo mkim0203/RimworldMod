@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 습격 23: 보스 행동 -->
+  <DutyDef>
+    <defName>FrontierRaids_HumanMechFight</defName>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="FrontierRaids.JobGiver_HumanMech" />
+        <li Class="JobGiver_Idle" />
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+
+  <!-- 습격 23: 외부 세력 = 상자 들고 후퇴 > 15칸 안의 적 또는 보스와 교전 > 보스에게 이동·상자 호위 > 배회 -->
+  <DutyDef>
+    <defName>FrontierRaids_HuntHumanMech</defName>
+    <alwaysShowWeapon>true</alwaysShowWeapon>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="JobGiver_TakeCombatEnhancingDrug">
+          <onlyIfInDanger>true</onlyIfInDanger>
+        </li>
+        <li Class="FrontierRaids.JobGiver_SeizeHumanMechCrate" />
+        <li Class="FrontierRaids.JobGiver_HuntHumanMech">
+          <targetAcquireRadius>15</targetAcquireRadius>
+          <targetKeepRadius>18</targetKeepRadius>
+        </li>
+        <li Class="FrontierRaids.JobGiver_FollowHumanMech" />
+        <li Class="JobGiver_WanderAnywhere">
+          <maxDanger>Deadly</maxDanger>
+          <locomotionUrgency>Walk</locomotionUrgency>
+        </li>
+        <li Class="JobGiver_Idle" />
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+
+  <JobDef>
+    <defName>FrontierRaids_OpenHumanMechCrate</defName>
+    <driverClass>FrontierRaids.JobDriver_OpenHumanMechCrate</driverClass>
+    <reportString>opening TargetA.</reportString>
+  </JobDef>
+</Defs>

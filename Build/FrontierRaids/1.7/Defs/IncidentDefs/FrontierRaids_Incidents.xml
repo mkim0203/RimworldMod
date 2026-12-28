@@ -337,4 +337,24 @@
     </modExtensions>
   </IncidentDef>
 
+  <!-- 습격 23 (2026-12-28): 고통의 기계인간. 기지 가치 10만 이상 -->
+  <IncidentDef ParentName="FrontierRaidBase">
+    <defName>FrontierRaid_HumanMech</defName>
+    <label>tormented cyborg</label>
+    <description>A human rebuilt into a machine and driven by pain appears dormant in the open, away from your colony. It uses the powers of a nociosphere, regenerates rapidly, and overloads for an hour after every two hours of fighting. Three hours later a hostile faction arrives to hunt it. When it dies it leaves a crate of loot, which surviving hunters will grab and carry off the map. It leaves after one day. Requires a colony wealth of 100,000.</description>
+    <workerClass>FrontierRaids.IncidentWorker_RaidHumanMech</workerClass>
+    <modExtensions>
+      <li Class="FrontierRaids.FrontierRaidExtension">
+        <raidNumber>23</raidNumber>
+        <endingDay7Candidate>false</endingDay7Candidate>
+        <allowDuringEnding>false</allowDuringEnding>
+        <requiredPackageIds>
+          <li>Ludeon.RimWorld.Anomaly</li>
+          <li>Ludeon.RimWorld.Biotech</li>
+        </requiredPackageIds>
+        <minColonyWealth>100000</minColonyWealth>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
 </Defs>

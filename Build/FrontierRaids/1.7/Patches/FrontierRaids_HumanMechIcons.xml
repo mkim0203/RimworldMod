@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- 습격 23: 고통구체의 기술 3개는 게임에 아이콘이 없어 보스 정보 창에 X로 표시됨(2026-12-28).
+       게임에 있는 다른 기술 아이콘을 지정합니다. 이미 아이콘이 있으면(다른 모드 등) 건드리지 않습니다. -->
+  <Operation Class="PatchOperationAdd">
+    <success>Always</success>
+    <xpath>Defs/AbilityDef[defName="FleshmelterBolt" and not(iconPath)]</xpath>
+    <value>
+      <iconPath>UI/Abilities/Burner</iconPath>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <success>Always</success>
+    <xpath>Defs/AbilityDef[defName="AgonyPulse" and not(iconPath)]</xpath>
+    <value>
+      <iconPath>UI/Abilities/VoidTerror</iconPath>
+    </value>
+  </Operation>
+  <!-- 이 아이콘은 Biotech에 있음 -->
+  <Operation Class="PatchOperationFindMod">
+    <success>Always</success>
+    <mods>
+      <li>Biotech</li>
+    </mods>
+    <match Class="PatchOperationAdd">
+      <success>Always</success>
+      <xpath>Defs/AbilityDef[defName="Heatspikes" and not(iconPath)]</xpath>
+      <value>
+        <iconPath>UI/Abilities/PiercingSpine</iconPath>
+      </value>
+    </match>
+  </Operation>
+</Patch>

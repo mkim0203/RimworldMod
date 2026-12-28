@@ -380,7 +380,7 @@ namespace FrontierRaids
             return cargo.Count > 0 ? cargo : Metals(value);
         }
 
-        private static List<Thing> Metals(float value)
+        internal static List<Thing> Metals(float value)
         {
             List<Thing> result = new List<Thing>();
             AddStacks(result, ThingDefOf.Silver, Mathf.FloorToInt(value * 0.5f / ThingDefOf.Silver.BaseMarketValue));
@@ -388,7 +388,7 @@ namespace FrontierRaids
             return result;
         }
 
-        private static List<Thing> BodyParts(float value)
+        internal static List<Thing> BodyParts(float value)
         {
             List<ThingDef> archotech = PartsIn("BodyPartsArchotech");
             List<ThingDef> all = archotech.Concat(PartsIn("BodyPartsBionic")).Distinct().ToList();
@@ -434,7 +434,7 @@ namespace FrontierRaids
             return result;
         }
 
-        private static void AddStacks(List<Thing> result, ThingDef def, int count)
+        internal static void AddStacks(List<Thing> result, ThingDef def, int count)
         {
             while (count > 0)
             {

@@ -110,4 +110,29 @@
   <FrontierRaids_DuplicatorRitualStarted>복제술사들이 복제 의식을 시작했습니다.</FrontierRaids_DuplicatorRitualStarted>
   <FrontierRaids_DuplicatorCloned>복제술사가 {0}의 적대적인 복제체를 만들었습니다.</FrontierRaids_DuplicatorCloned>
   <FrontierRaids_DuplicatorAssault>복제술사 무리가 정착지로 돌격합니다!</FrontierRaids_DuplicatorAssault>
+
+  <!-- 습격 23: 고통의 기계인간 -->
+  <FrontierRaids_HumanMechName>알수없음</FrontierRaids_HumanMechName>
+  <FrontierRaids_HumanMechLabel>고통의 기계인간</FrontierRaids_HumanMechLabel>
+  <FrontierRaids_HumanMechText>한때 인간이었던 무언가가 정착지 밖에 나타났습니다. 몸은 기계로 개조되었고 온몸에서 고통이 뿜어져 나옵니다. 지금은 잠들어 있지만 공격받으면 깨어납니다.\n\n깨어나면 고통구체의 힘으로 주변의 모두를 공격하고, 가까이 다가오면 순간이동으로 벗어납니다. 재생량이 다할 때까지 상처가 순식간에 아뭅니다. 2시간 싸우고 나면 1시간 동안 과부하에 빠지고, 이때 방어력이 절반이 됩니다.\n\n이것을 노리는 자들이 더 있습니다. 약 3시간 뒤 적대 세력이 도착할 것입니다. 1일이 지나면 기계인간은 사라집니다.</FrontierRaids_HumanMechText>
+  <FrontierRaids_HumanMechHuntersLabel>사냥꾼 등장: {0}</FrontierRaids_HumanMechHuntersLabel>
+  <FrontierRaids_HumanMechHuntersText>{0}의 전투원들이 고통의 기계인간을 사냥하러 왔습니다. 가까이 다가오는 정착민도 공격합니다.\n\n누가 기계인간을 쓰러뜨리든 이들은 전리품 상자를 들고 맵 밖으로 나가려 할 것입니다. 상자를 든 적을 쓰러뜨리면 되찾을 수 있습니다.</FrontierRaids_HumanMechHuntersText>
+  <FrontierRaids_HumanMechAwake>고통의 기계인간이 깨어났습니다!</FrontierRaids_HumanMechAwake>
+  <FrontierRaids_HumanMechOverload>고통의 기계인간이 과부하에 빠졌습니다. 1시간 동안 움직이지 못하고 방어력이 절반이 됩니다.</FrontierRaids_HumanMechOverload>
+  <FrontierRaids_HumanMechOverloadEnd>고통의 기계인간이 과부하에서 회복했습니다.</FrontierRaids_HumanMechOverloadEnd>
+  <FrontierRaids_HumanMechLeftLabel>고통의 기계인간이 떠남</FrontierRaids_HumanMechLeftLabel>
+  <FrontierRaids_HumanMechLeftText>고통의 기계인간이 사라졌습니다. 사냥하던 자들도 떠납니다.</FrontierRaids_HumanMechLeftText>
+  <FrontierRaids_HumanMechKilledLabel>고통의 기계인간 처치</FrontierRaids_HumanMechKilledLabel>
+  <FrontierRaids_HumanMechKilledText>고통의 기계인간이 쓰러지고 봉인된 상자가 남았습니다. 정착민을 선택하고 상자를 우클릭하면 열 수 있습니다.</FrontierRaids_HumanMechKilledText>
+  <FrontierRaids_HumanMechKilledContestedText>고통의 기계인간이 쓰러지고 봉인된 상자가 남았습니다.\n\n{0}의 전투원들이 상자를 들고 맵 밖으로 나가려 합니다. 상자를 든 적을 쓰러뜨리거나 먼저 상자를 열면 차지할 수 있습니다.</FrontierRaids_HumanMechKilledContestedText>
+  <FrontierRaids_HumanMechCrateStolen>{0}의 전투원이 전리품 상자를 들고 떠났습니다.</FrontierRaids_HumanMechCrateStolen>
+  <FrontierRaids_HumanMechCrateSafe>남은 사냥꾼이 없습니다. 전리품 상자를 차지했습니다.</FrontierRaids_HumanMechCrateSafe>
+  <FrontierRaids_HumanMechOpenCrate>상자 열기</FrontierRaids_HumanMechOpenCrate>
+  <FrontierRaids_HumanMechInspectDormant>잠들어 있음</FrontierRaids_HumanMechInspectDormant>
+  <FrontierRaids_HumanMechInspectAssault>공격 중. 과부하까지: {0}</FrontierRaids_HumanMechInspectAssault>
+  <FrontierRaids_HumanMechInspectOverload>과부하(방어력 절반). 회복까지: {0}</FrontierRaids_HumanMechInspectOverload>
+  <FrontierRaids_HumanMechInspectRegen>남은 재생량: {0}</FrontierRaids_HumanMechInspectRegen>
+  <FrontierRaids_HumanMechInspectLeft>떠날 때까지: {0}</FrontierRaids_HumanMechInspectLeft>
+  <FrontierRaids_HumanMechFailActive>이 맵에 이미 고통의 기계인간이 있습니다.</FrontierRaids_HumanMechFailActive>
+  <FrontierRaids_HumanMechFailNoSpot>정착지 건물에서 35칸 이상 떨어진, 탐험한 야외 빈 땅이 있어야 합니다. 진공에서는 발생하지 않습니다.</FrontierRaids_HumanMechFailNoSpot>
 </LanguageData>

@@ -54,4 +54,6 @@
   <FrontierRaid_Gravship.description>해적이 탄 불법 상단 부양선이 맵 모서리에 비상 착지합니다. 3시간 뒤부터 추진기 3개를 수리합니다. 착지 1일 뒤 남아 있는 추진기가 모두 수리되어 있으면 화물을 싣고 이륙하며 있던 자리는 불탑니다. 하나라도 수리되지 않았거나 전부 부서졌으면 해적이 정착지를 공격합니다. 해적을 모두 쓰러뜨리면 화물(가치 최대 15,000)을 얻습니다. 기지 가치 10만 이상에서 발생합니다.</FrontierRaid_Gravship.description>
   <FrontierRaid_Duplicator.label>복제술사 습격</FrontierRaid_Duplicator.label>
   <FrontierRaid_Duplicator.description>호락스 광신도가 복제술사(최대 5명)와 함께 걸어 들어와 그 자리에서 바로 의식을 시작합니다. 복제술사는 각자 3시간짜리 복제 의식을 2회 치르고, 의식마다 가장 가치가 높은 정착민의 적대적인 복제체가 나와 바닥에 놓인 무기를 듭니다. 의식이 모두 끝나거나 복제술사가 한 명이라도 맞으면 모두 돌격합니다.</FrontierRaid_Duplicator.description>
+  <FrontierRaid_HumanMech.label>고통의 기계인간</FrontierRaid_HumanMech.label>
+  <FrontierRaid_HumanMech.description>고통에 사로잡힌 개조된 인간이 정착지에서 떨어진 야외에 잠든 채 나타납니다. 고통구체의 기술을 쓰고 빠르게 재생하며, 2시간 싸울 때마다 1시간 동안 과부하에 빠집니다. 3시간 뒤 적대 세력이 사냥하러 옵니다. 쓰러지면 전리품 상자를 남기고, 살아 있는 사냥꾼들이 상자를 들고 맵 밖으로 나가려 합니다. 1일이 지나면 떠납니다. 기지 가치 10만 이상에서 발생합니다.</FrontierRaid_HumanMech.description>
 </LanguageData>

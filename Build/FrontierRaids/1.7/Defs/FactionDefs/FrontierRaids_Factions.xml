@@ -181,4 +181,47 @@
     </raidCommonalityFromPointsCurve>
   </FactionDef>
 
+  <!-- 습격 23 전용 숨은 적대 세력(Anomaly 필요, 2026-12-28). 실체 세력은 인간형 폰을 받지 않아 따로 둡니다.
+       모두에게 적대적이며, 게임에 하나만 만들어 재사용합니다. -->
+  <FactionDef ParentName="FactionBase" MayRequire="Ludeon.RimWorld.Anomaly">
+    <defName>FrontierRaids_Tormented</defName>
+    <label>tormented</label>
+    <description>Humans rebuilt into machines and driven by pain. They are hostile to everyone.</description>
+    <fixedName>Tormented</fixedName>
+    <pawnSingular>tormented cyborg</pawnSingular>
+    <pawnsPlural>tormented cyborgs</pawnsPlural>
+    <requiredCountAtGameStart>0</requiredCountAtGameStart>
+    <maxConfigurableAtWorldCreation>0</maxConfigurableAtWorldCreation>
+    <settlementGenerationWeight>0</settlementGenerationWeight>
+    <displayInFactionSelection>false</displayInFactionSelection>
+    <hidden>true</hidden>
+    <humanlikeFaction>true</humanlikeFaction>
+    <permanentEnemy>true</permanentEnemy>
+    <autoFlee>false</autoFlee>
+    <canSiege>false</canSiege>
+    <canStageAttacks>false</canStageAttacks>
+    <techLevel>Spacer</techLevel>
+    <basicMemberKind>Villager</basicMemberKind>
+    <leaderTitle>leader</leaderTitle>
+    <generateNewLeaderFromMapMembersOnly>true</generateNewLeaderFromMapMembersOnly>
+    <backstoryFilters>
+      <li>
+        <categories>
+          <li>Cult</li>
+        </categories>
+      </li>
+    </backstoryFilters>
+    <factionIconPath>World/WorldObjects/Expanding/SettlementTemporary</factionIconPath>
+    <settlementTexturePath>World/WorldObjects/DefaultSettlement</settlementTexturePath>
+    <allowedArrivalTemperatureRange>-200~200</allowedArrivalTemperatureRange>
+    <colorSpectrum>
+      <li>(0.45, 0.2, 0.55)</li>
+    </colorSpectrum>
+    <raidCommonalityFromPointsCurve>
+      <points>
+        <li>(0, 0)</li>
+      </points>
+    </raidCommonalityFromPointsCurve>
+  </FactionDef>
+
 </Defs>

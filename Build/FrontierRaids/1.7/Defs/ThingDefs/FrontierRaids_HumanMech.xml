@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 습격 23: 고통의 기계인간 -->
+
+  <PawnKindDef MayRequire="Ludeon.RimWorld.Anomaly">
+    <defName>FrontierRaids_HumanMech</defName>
+    <label>tormented cyborg</label>
+    <race>Human</race>
+    <defaultFactionDef>FrontierRaids_Tormented</defaultFactionDef>
+    <combatPower>800</combatPower>
+    <isFighter>true</isFighter>
+    <forceDeathOnDowned>true</forceDeathOnDowned>
+    <canStrip>false</canStrip>
+    <allowOldAgeInjuries>false</allowOldAgeInjuries>
+    <preventIdeo>true</preventIdeo>
+    <immuneToGameConditionEffects>true</immuneToGameConditionEffects>
+    <immuneToTraps>true</immuneToTraps>
+    <initialWillRange>0~1</initialWillRange>
+    <initialResistanceRange>55~65</initialResistanceRange>
+    <minGenerationAge>25</minGenerationAge>
+    <maxGenerationAge>50</maxGenerationAge>
+    <backstoryFilters>
+      <li>
+        <categories>
+          <li>Cult</li>
+        </categories>
+      </li>
+    </backstoryFilters>
+    <requiredWorkTags>
+      <li>Violent</li>
+    </requiredWorkTags>
+    <apparelMoney>0</apparelMoney>
+    <weaponMoney>0</weaponMoney>
+    <apparelRequired>
+      <li>FrontierRaids_TormentPlating</li>
+      <li>FrontierRaids_TormentMask</li>
+    </apparelRequired>
+    <abilities>
+      <li>EntitySkip</li>
+      <li>Heatspikes</li>
+      <li>FleshmelterBolt</li>
+      <li>AgonyPulse</li>
+    </abilities>
+  </PawnKindDef>
+
+  <!-- 방어력은 고통구체와 같게(날카로움·둔기 100%, 열 200%). 과부하 단계에서는 절반 -->
+  <HediffDef MayRequire="Ludeon.RimWorld.Anomaly">
+    <defName>FrontierRaids_TormentCore</defName>
+    <label>torment core</label>
+    <description>An unstable core grafted into what used to be a person. It hardens the body against almost any weapon, but it overloads after prolonged use.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <initialSeverity>0.1</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <stages>
+      <li>
+        <painFactor>0</painFactor>
+        <blocksMentalBreaks>true</blocksMentalBreaks>
+        <!-- 자기가 뿌린 화염에 몸이 불붙지 않게(고통구체도 불붙지 않음) -->
+        <statFactors>
+          <Flammability>0</Flammability>
+        </statFactors>
+        <statOffsets>
+          <ArmorRating_Sharp>1</ArmorRating_Sharp>
+          <ArmorRating_Blunt>1</ArmorRating_Blunt>
+          <ArmorRating_Heat>2</ArmorRating_Heat>
+          <ComfyTemperatureMin>-150</ComfyTemperatureMin>
+          <ComfyTemperatureMax>250</ComfyTemperatureMax>
+          <ToxicResistance>1</ToxicResistance>
+        </statOffsets>
+      </li>
+      <li>
+        <label>overloaded</label>
+        <minSeverity>0.9</minSeverity>
+        <painFactor>0</painFactor>
+        <blocksMentalBreaks>true</blocksMentalBreaks>
+        <!-- 자기가 뿌린 화염에 몸이 불붙지 않게(고통구체도 불붙지 않음) -->
+        <statFactors>
+          <Flammability>0</Flammability>
+        </statFactors>
+        <statOffsets>
+          <ArmorRating_Sharp>0.5</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.5</ArmorRating_Blunt>
+          <ArmorRating_Heat>1</ArmorRating_Heat>
+          <ComfyTemperatureMin>-150</ComfyTemperatureMin>
+          <ComfyTemperatureMax>250</ComfyTemperatureMax>
+          <ToxicResistance>1</ToxicResistance>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- 겉모습용 장갑. 게임의 해병 방어구 그림을 쓰고 방어력은 없음(방어력은 위 상태가 정함). 보스가 죽으면 함께 사라짐 -->
+  <ThingDef ParentName="ApparelNoQualityBase">
+    <defName>FrontierRaids_TormentPlating</defName>
+    <label>torment plating</label>
+    <description>Armor plates fused to the body of a tormented cyborg.</description>
+    <techLevel>Spacer</techLevel>
+    <tradeability>None</tradeability>
+    <generateCommonality>0</generateCommonality>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/PowerArmor/PowerArmor</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(0.3, 0.28, 0.34)</color>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>1000</MaxHitPoints>
+      <Mass>5</Mass>
+      <Flammability>0</Flammability>
+    </statBases>
+    <apparel>
+      <countsAsClothingForNudity>true</countsAsClothingForNudity>
+      <careIfDamaged>false</careIfDamaged>
+      <bodyPartGroups>
+        <li>Torso</li>
+        <li>Neck</li>
+        <li>Shoulders</li>
+        <li>Arms</li>
+        <li>Legs</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/PowerArmor/PowerArmor</wornGraphicPath>
+      <layers>
+        <li>Middle</li>
+        <li>Shell</li>
+      </layers>
+    </apparel>
+  </ThingDef>
+
+  <ThingDef ParentName="ApparelNoQualityBase">
+    <defName>FrontierRaids_TormentMask</defName>
+    <label>torment mask</label>
+    <description>A helmet fused to the head of a tormented cyborg.</description>
+    <techLevel>Spacer</techLevel>
+    <tradeability>None</tradeability>
+    <generateCommonality>0</generateCommonality>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/PowerArmorHelmet/PowerArmorHelmet</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(0.3, 0.28, 0.34)</color>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>1000</MaxHitPoints>
+      <Mass>1</Mass>
+      <Flammability>0</Flammability>
+    </statBases>
+    <apparel>
+      <careIfDamaged>false</careIfDamaged>
+      <bodyPartGroups>
+        <li>FullHead</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/PowerArmorHelmet/PowerArmorHelmet</wornGraphicPath>
+      <layers>
+        <li>Overhead</li>
+      </layers>
+    </apparel>
+  </ThingDef>
+
+  <!-- 보상 상자. 쌓이지 않고, 정착민이 우클릭으로 엶 -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>FrontierRaids_HumanMechCrate</defName>
+    <label>sealed loot crate</label>
+    <description>A sealed crate left behind by a tormented cyborg. Select a colonist and right-click it to open it.</description>
+    <thingClass>FrontierRaids.HumanMechCrate</thingClass>
+    <stackLimit>1</stackLimit>
+    <alwaysHaulable>false</alwaysHaulable>
+    <drawGUIOverlay>false</drawGUIOverlay>
+    <tradeability>None</tradeability>
+    <graphicData>
+      <!-- 밀폐 상자의 닫힌 그림 하나로 고정. AncientSpacerCrate는 무작위 그림에 열린 모양이 섞여 있음 -->
+      <texPath>Things/Building/Ruins/AncientHermeticCrate_south</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.65,1.3)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>500</MaxHitPoints>
+      <Mass>20</Mass>
+      <Flammability>0</Flammability>
+      <MarketValue>10</MarketValue>
+      <Beauty>0</Beauty>
+    </statBases>
+  </ThingDef>
+</Defs>

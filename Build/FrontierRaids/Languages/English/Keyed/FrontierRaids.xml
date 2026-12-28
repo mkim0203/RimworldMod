@@ -110,4 +110,29 @@
   <FrontierRaids_DuplicatorRitualStarted>The duplicators have begun their duplication rituals.</FrontierRaids_DuplicatorRitualStarted>
   <FrontierRaids_DuplicatorCloned>A duplicator has created a hostile copy of {0}.</FrontierRaids_DuplicatorCloned>
   <FrontierRaids_DuplicatorAssault>The duplicators and their followers are attacking your colony!</FrontierRaids_DuplicatorAssault>
+
+  <!-- 습격 23: 고통의 기계인간 -->
+  <FrontierRaids_HumanMechName>Unknown</FrontierRaids_HumanMechName>
+  <FrontierRaids_HumanMechLabel>Tormented cyborg</FrontierRaids_HumanMechLabel>
+  <FrontierRaids_HumanMechText>Something that used to be human has appeared outside your colony. Its body has been rebuilt into a machine, and pain radiates from it. It is dormant for now, but it will wake if attacked.\n\nOnce awake it strikes everyone nearby with the powers of a nociosphere, teleporting away from anyone who gets close. Its wounds close almost at once until its regeneration runs out. After every two hours of fighting it overloads for an hour, and its armor is halved.\n\nOthers have noticed it too. A hostile group will arrive in about 3 hours to claim it. If it survives for one day, it will disappear.</FrontierRaids_HumanMechText>
+  <FrontierRaids_HumanMechHuntersLabel>Hunters: {0}</FrontierRaids_HumanMechHuntersLabel>
+  <FrontierRaids_HumanMechHuntersText>Fighters from {0} have arrived to hunt the tormented cyborg. They will also attack any of your people who come close.\n\nWhoever kills it, they will try to carry its loot crate off the map. Bring down the carrier to take the crate back.</FrontierRaids_HumanMechHuntersText>
+  <FrontierRaids_HumanMechAwake>The tormented cyborg has awakened!</FrontierRaids_HumanMechAwake>
+  <FrontierRaids_HumanMechOverload>The tormented cyborg has overloaded. It cannot act for an hour and its armor is halved.</FrontierRaids_HumanMechOverload>
+  <FrontierRaids_HumanMechOverloadEnd>The tormented cyborg has recovered from its overload.</FrontierRaids_HumanMechOverloadEnd>
+  <FrontierRaids_HumanMechLeftLabel>Tormented cyborg left</FrontierRaids_HumanMechLeftLabel>
+  <FrontierRaids_HumanMechLeftText>The tormented cyborg has vanished. Anyone hunting it is leaving too.</FrontierRaids_HumanMechLeftText>
+  <FrontierRaids_HumanMechKilledLabel>Tormented cyborg destroyed</FrontierRaids_HumanMechKilledLabel>
+  <FrontierRaids_HumanMechKilledText>The tormented cyborg has been destroyed, leaving a sealed crate behind. Select a colonist and right-click the crate to open it.</FrontierRaids_HumanMechKilledText>
+  <FrontierRaids_HumanMechKilledContestedText>The tormented cyborg has been destroyed, leaving a sealed crate behind.\n\nFighters from {0} are trying to carry the crate off the map. Bring down the carrier or open the crate first to claim it.</FrontierRaids_HumanMechKilledContestedText>
+  <FrontierRaids_HumanMechCrateStolen>{0} left the area with the loot crate.</FrontierRaids_HumanMechCrateStolen>
+  <FrontierRaids_HumanMechCrateSafe>No hunters are left. The loot crate is yours.</FrontierRaids_HumanMechCrateSafe>
+  <FrontierRaids_HumanMechOpenCrate>Open crate</FrontierRaids_HumanMechOpenCrate>
+  <FrontierRaids_HumanMechInspectDormant>Dormant</FrontierRaids_HumanMechInspectDormant>
+  <FrontierRaids_HumanMechInspectAssault>Attacking. Overloads in: {0}</FrontierRaids_HumanMechInspectAssault>
+  <FrontierRaids_HumanMechInspectOverload>Overloaded (armor halved). Recovers in: {0}</FrontierRaids_HumanMechInspectOverload>
+  <FrontierRaids_HumanMechInspectRegen>Regeneration left: {0}</FrontierRaids_HumanMechInspectRegen>
+  <FrontierRaids_HumanMechInspectLeft>Leaves in: {0}</FrontierRaids_HumanMechInspectLeft>
+  <FrontierRaids_HumanMechFailActive>There is already a tormented cyborg on this map.</FrontierRaids_HumanMechFailActive>
+  <FrontierRaids_HumanMechFailNoSpot>There must be open, explored ground at least 35 tiles from your buildings. This raid cannot happen in a vacuum.</FrontierRaids_HumanMechFailNoSpot>
 </LanguageData>

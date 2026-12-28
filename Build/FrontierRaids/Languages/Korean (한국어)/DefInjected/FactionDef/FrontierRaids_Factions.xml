@@ -22,4 +22,11 @@
   <FrontierRaids_ExtortionEnvoys.pawnSingular>사절</FrontierRaids_ExtortionEnvoys.pawnSingular>
   <FrontierRaids_ExtortionEnvoys.pawnsPlural>사절들</FrontierRaids_ExtortionEnvoys.pawnsPlural>
   <FrontierRaids_ExtortionEnvoys.leaderTitle>우두머리</FrontierRaids_ExtortionEnvoys.leaderTitle>
+
+  <FrontierRaids_Tormented.label>고통에 사로잡힌 자</FrontierRaids_Tormented.label>
+  <FrontierRaids_Tormented.description>기계로 개조되어 고통에 사로잡힌 인간입니다. 모두에게 적대적입니다.</FrontierRaids_Tormented.description>
+  <FrontierRaids_Tormented.fixedName>고통에 사로잡힌 자</FrontierRaids_Tormented.fixedName>
+  <FrontierRaids_Tormented.pawnSingular>고통의 기계인간</FrontierRaids_Tormented.pawnSingular>
+  <FrontierRaids_Tormented.pawnsPlural>고통의 기계인간들</FrontierRaids_Tormented.pawnsPlural>
+  <FrontierRaids_Tormented.leaderTitle>우두머리</FrontierRaids_Tormented.leaderTitle>
 </LanguageData>

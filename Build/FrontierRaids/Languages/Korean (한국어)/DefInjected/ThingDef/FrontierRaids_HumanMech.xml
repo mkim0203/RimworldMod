@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <FrontierRaids_TormentPlating.label>고통의 장갑</FrontierRaids_TormentPlating.label>
+  <FrontierRaids_TormentPlating.description>고통의 기계인간의 몸에 융합된 장갑판입니다.</FrontierRaids_TormentPlating.description>
+  <FrontierRaids_TormentMask.label>고통의 가면</FrontierRaids_TormentMask.label>
+  <FrontierRaids_TormentMask.description>고통의 기계인간의 머리에 융합된 투구입니다.</FrontierRaids_TormentMask.description>
+  <FrontierRaids_HumanMechCrate.label>봉인된 전리품 상자</FrontierRaids_HumanMechCrate.label>
+  <FrontierRaids_HumanMechCrate.description>고통의 기계인간이 남긴 봉인된 상자입니다. 정착민을 선택하고 우클릭하면 열 수 있습니다.</FrontierRaids_HumanMechCrate.description>
+</LanguageData>
