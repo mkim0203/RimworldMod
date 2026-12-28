@@ -12,9 +12,10 @@
   <AnimaPilgrims_HungerLabel>굶주리는 순례자들</AnimaPilgrims_HungerLabel>
   <AnimaPilgrims_HungerText>순례자들이 굶주리고 있습니다. 식량이 바닥났지만, 이 땅에는 사냥할 동물도 채집할 식물도 없습니다. 이대로라면 순례를 마치지 못하고 떠날지도 모릅니다.\n\n순례자들이 정착지에 도움을 청합니다. 순례자의 집에 음식을 가져다 두면 서로 나누어 먹습니다.</AnimaPilgrims_HungerText>
   <AnimaPilgrims_BlastRetreat>정착민의 폭발물에 동료를 잃은 순례자들이 물러갑니다.</AnimaPilgrims_BlastRetreat>
+  <AnimaPilgrims_GravePrayer>순례자들이 순례 중에 세상을 떠난 동료의 무덤 앞에서 기도합니다.</AnimaPilgrims_GravePrayer>
   <AnimaPilgrims_HouseInUse>영혼나무 순례자가 머무르고 있는 집입니다.</AnimaPilgrims_HouseInUse>
   <AnimaPilgrims_SettingEnabled>순례자 방문 켜기</AnimaPilgrims_SettingEnabled>
-  <AnimaPilgrims_SettingInterval>{0}일마다 한 번 방문 (60일 = 1년)</AnimaPilgrims_SettingInterval>
+  <AnimaPilgrims_SettingInterval>평균 {0}일마다 한 번 방문 (60일 = 1년)</AnimaPilgrims_SettingInterval>
   <AnimaPilgrims_SettingStay>머무는 기간: {0} ~ {1}일</AnimaPilgrims_SettingStay>
   <AnimaPilgrims_SettingReset>기본값으로 되돌리기</AnimaPilgrims_SettingReset>
   <AnimaPilgrims_FireNow>지금 방문 발생</AnimaPilgrims_FireNow>

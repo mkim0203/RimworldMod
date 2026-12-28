@@ -337,15 +337,22 @@ namespace AnimaPilgrims
                     return;
                 }
 
+                // 이미 부패했으면 쓸 수 없으므로 그 자리에 둡니다(스카리아에 걸린 동물은 죽자마자 부패합니다).
+                if (corpse.GetRotStage() != RotStage.Fresh)
+                {
+                    EndJobWith(JobCondition.Succeeded);
+                    return;
+                }
+
                 corpse.SetForbidden(true, false);
                 job.SetTarget(TargetIndex.B, corpse);
                 job.SetTarget(TargetIndex.C, CellFinder.RandomClosewalkCellNear(Camp.Yard, Map, 4, c => !Camp.house.Contains(c)));
                 job.count = 1;
                 pawn.Reserve(corpse, job);
             });
-            yield return Toils_Goto.GotoThing(TargetIndex.B, PathEndMode.ClosestTouch).FailOnDespawnedOrNull(TargetIndex.B);
+            yield return Toils_Goto.GotoThing(TargetIndex.B, PathEndMode.ClosestTouch).FailOnDespawnedOrNull(TargetIndex.B).FailOn(GameRotted);
             yield return Toils_Haul.StartCarryThing(TargetIndex.B);
-            yield return Toils_Goto.GotoCell(TargetIndex.C, PathEndMode.Touch);
+            yield return Toils_Goto.GotoCell(TargetIndex.C, PathEndMode.Touch).FailOn(GameRotted);
             yield return Toils_General.Do(() => DropGame(TargetC.Cell));
         }
 
@@ -354,8 +361,24 @@ namespace AnimaPilgrims
             if (pawn.Spawned && pawn.carryTracker?.CarriedThing is Corpse
                 && pawn.carryTracker.TryDropCarriedThing(cell, ThingPlaceMode.Near, out Thing dropped))
             {
-                dropped.SetForbidden(true, false);
+                dropped.SetForbidden(dropped.GetRotStage() == RotStage.Fresh, false);
             }
+        }
+
+        // 가지러 가거나 나르는 사이에 부패하면 그만둡니다. 정착민이 치울 수 있게 금지도 풉니다.
+        private bool GameRotted()
+        {
+            if (!(TargetB.Thing is Corpse corpse) || corpse.GetRotStage() == RotStage.Fresh)
+            {
+                return false;
+            }
+
+            if (corpse.Spawned)
+            {
+                corpse.SetForbidden(false, false);
+            }
+
+            return true;
         }
 
         private bool TooLong()
@@ -579,6 +602,13 @@ namespace AnimaPilgrims
             {
                 pray.defaultCompleteMode = ToilCompleteMode.Never;
                 pray.AddEndCondition(() => Camp?.Phase == PilgrimPhase.Ritual || Camp?.Mourning == true ? JobCondition.Ongoing : JobCondition.Succeeded);
+            }
+            else if (job.def == PilgrimDefOf.AnimaPilgrims_GravePray)
+            {
+                // B = 순례자의 무덤. 모두 함께 마칩니다.
+                pray.defaultCompleteMode = ToilCompleteMode.Never;
+                pray.AddEndCondition(() => Camp?.Graves.Praying == true && TargetThingB is Building_Grave grave && grave.HasCorpse
+                    ? JobCondition.Ongoing : JobCondition.Succeeded);
             }
             else
             {

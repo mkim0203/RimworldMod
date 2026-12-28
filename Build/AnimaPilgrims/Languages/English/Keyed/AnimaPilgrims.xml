@@ -12,9 +12,10 @@
   <AnimaPilgrims_HungerLabel>Pilgrims are starving</AnimaPilgrims_HungerLabel>
   <AnimaPilgrims_HungerText>The anima pilgrims are starving. They are out of food, and there is nothing to hunt or gather in this land. If this goes on, they may have to leave before finishing their pilgrimage.\n\nThey ask your settlement for help. If you bring food to the pilgrims' house, they will share it among themselves.</AnimaPilgrims_HungerText>
   <AnimaPilgrims_BlastRetreat>The pilgrims have lost companions to your explosives and are retreating.</AnimaPilgrims_BlastRetreat>
+  <AnimaPilgrims_GravePrayer>The pilgrims are praying at the graves of those who died on their pilgrimage.</AnimaPilgrims_GravePrayer>
   <AnimaPilgrims_HouseInUse>The anima pilgrims are living in this house.</AnimaPilgrims_HouseInUse>
   <AnimaPilgrims_SettingEnabled>Enable pilgrim visits</AnimaPilgrims_SettingEnabled>
-  <AnimaPilgrims_SettingInterval>One visit every {0} days (60 days = 1 year)</AnimaPilgrims_SettingInterval>
+  <AnimaPilgrims_SettingInterval>One visit every {0} days on average (60 days = 1 year)</AnimaPilgrims_SettingInterval>
   <AnimaPilgrims_SettingStay>Length of stay: {0} - {1} days</AnimaPilgrims_SettingStay>
   <AnimaPilgrims_SettingReset>Reset to defaults</AnimaPilgrims_SettingReset>
   <AnimaPilgrims_FireNow>Trigger a visit now</AnimaPilgrims_FireNow>

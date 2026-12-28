@@ -127,6 +127,7 @@ namespace AnimaPilgrims
             }
 
             LordMaker.MakeNewLord(faction, job, map, all);
+            Current.Game.GetComponent<GameComponent_AnimaPilgrims>().Notify_Visited();
             int days = Mathf.RoundToInt(stayTicks / (float)GenDate.TicksPerDay);
             TaggedString text = returning.Count == 0 ? "AnimaPilgrims_LetterText".Translate(people, days)
                 : "AnimaPilgrims_ReturnText".Translate(people, days, returning.Count);

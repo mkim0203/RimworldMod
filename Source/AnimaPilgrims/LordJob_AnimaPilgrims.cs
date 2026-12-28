@@ -86,6 +86,7 @@ namespace AnimaPilgrims
         private Pawn beast;
         private int beastTick;
         private readonly PilgrimCeremony ceremony = new PilgrimCeremony();
+        private PilgrimGraves graves = new PilgrimGraves(); // 죽은 동료의 매장과 무덤 기도 (저장함)
 
         private bool burning;
         private Pawn front;
@@ -100,6 +101,17 @@ namespace AnimaPilgrims
         // 죽거나 쓰러진 동물은 바로 제외합니다. 아니면 같은 틱에 공격 작업을 끝없이 다시 고릅니다.
         public Pawn Beast => beast != null && beast.Spawned && !beast.Dead && !beast.Downed ? beast : null;
         public PilgrimPhase Phase => phase;
+        public int ArriveTick => arriveTick;
+
+        public PilgrimGraves Graves
+        {
+            get
+            {
+                graves.Bind(this);
+                return graves;
+            }
+        }
+
         public bool Finale => finale;
         // 마지막 의식을 이끄는 장로. 적이 와도 싸우지 않고 의식을 계속합니다.
         public Pawn FinaleLeader => finale && phase == PilgrimPhase.Ritual ? ritualist : null;
@@ -216,6 +228,39 @@ namespace AnimaPilgrims
             {
                 PropDoors(true);
             }
+
+            if (Now % 60 == 0 && lord.CurLordToil is LordToil_PilgrimCamp)
+            {
+                SendCarriersOut();
+            }
+        }
+
+        // ---- 짐 동물은 집 밖에 ----
+
+        // 문이 열린 틈에 집 안으로 들어온 짐 동물을 마당으로 내보냅니다. 문은 Patch_Building_Door_PawnCanOpen이 열게 해 줍니다.
+        private void SendCarriersOut()
+        {
+            foreach (Pawn carrier in Carriers.Where(p => house.Contains(p.Position) && !p.Downed && !p.InMentalState).ToList())
+            {
+                Job job = carrier.CurJob;
+                if (job?.def == JobDefOf.Goto && !house.Contains(job.targetA.Cell))
+                {
+                    continue;
+                }
+
+                if (TryFindSpotOutside(carrier, out IntVec3 spot))
+                {
+                    Job leave = JobMaker.MakeJob(JobDefOf.Goto, spot);
+                    leave.locomotionUrgency = LocomotionUrgency.Walk;
+                    carrier.jobs.StartJob(leave, JobCondition.InterruptForced);
+                }
+            }
+        }
+
+        public bool TryFindSpotOutside(Pawn carrier, out IntVec3 spot)
+        {
+            return CellFinder.TryFindRandomCellNear(Yard, Map, 6, c => !house.Contains(c) && c.Standable(Map)
+                && carrier.CanReach(c, PathEndMode.OnCell, Danger.Deadly), out spot);
         }
 
         // ---- 떠날 때 쓰러진 동료 들쳐메기 ----
@@ -312,7 +357,8 @@ namespace AnimaPilgrims
         {
             foreach (Building_Door door in house.Cells.SelectMany(c => c.GetThingList(Map)).OfType<Building_Door>().Distinct().ToList())
             {
-                if (door.Faction != (open ? null : faction) || HoldOpen(door) == open)
+                // 큰 피해로 도망할 때는 집이 아직 순례자 것이므로, 열 때는 순례자 문도 엽니다.
+                if ((door.Faction != faction && !(open && door.Faction == null)) || HoldOpen(door) == open)
                 {
                     continue;
                 }
@@ -403,6 +449,7 @@ namespace AnimaPilgrims
                 phaseTick = Now;
                 ClaimHouse();
                 RememberHouse();
+                Graves.Update(phaseTick);
             }
         }
 
@@ -634,7 +681,7 @@ namespace AnimaPilgrims
         }
 
         // 먹던 음식은 바닥에 버리지 않고 소지품에 다시 넣습니다.
-        private static void StopJob(Pawn pawn)
+        public static void StopJob(Pawn pawn)
         {
             Thing food = pawn.CurJobDef == JobDefOf.Ingest ? pawn.carryTracker?.CarriedThing : null;
             if (food != null)
@@ -774,7 +821,8 @@ namespace AnimaPilgrims
             if (Now % 250 == 0)
             {
                 RejoinRecovered();
-                List<Pawn> praying = People.Where(p => p.jobs?.curDriver is JobDriver_PilgrimPray driver && driver.Praying).ToList();
+                List<Pawn> praying = People.Where(p => p.jobs?.curDriver is JobDriver_PilgrimPray driver && driver.Praying
+                    && p.CurJobDef != PilgrimDefOf.AnimaPilgrims_GravePray).ToList(); // 무덤 기도는 나무 기도로 세지 않습니다.
                 if (praying.Count > 0)
                 {
                     GrowGrass();
@@ -817,6 +865,7 @@ namespace AnimaPilgrims
         private void UpdatePhase()
         {
             int inPhase = Now - phaseTick;
+            Graves.Update(phaseTick);
             if (!TreeAlive && phase != PilgrimPhase.Pack)
             {
                 GiveUp();
@@ -886,7 +935,7 @@ namespace AnimaPilgrims
                     }
 
                     bool patients = Comrades().Any(p => p.Downed);
-                    if (patients ? inPhase > PatientWaitTimeout : PackingDone() || inPhase > PackTimeout)
+                    if (patients ? inPhase > PatientWaitTimeout : (PackingDone() && !Graves.BurialLeft) || inPhase > PackTimeout)
                     {
                         Messages.Message("AnimaPilgrims_Leaving".Translate(), new LookTargets(People), MessageTypeDefOf.NeutralEvent);
                         lord.ReceiveMemo(LeaveMemo);
@@ -1621,12 +1670,14 @@ namespace AnimaPilgrims
             Scribe_Values.Look(ref blastDeaths, "blastDeaths");
             Scribe_Values.Look(ref lit, "lit");
             Scribe_Values.Look(ref askedFood, "askedFood");
+            Scribe_Deep.Look(ref graves, "graves");
             Scribe_Collections.Look(ref blastHurt, "blastHurt", LookMode.Reference);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 doubters = doubters ?? new List<Pawn>();
                 blastHurt = blastHurt ?? new List<Pawn>();
                 kept = kept ?? new List<Thing>();
+                graves = graves ?? new PilgrimGraves();
             }
         }
     }
@@ -1803,6 +1854,21 @@ namespace AnimaPilgrims
                 carry.count = 1;
                 carry.locomotionUrgency = LocomotionUrgency.Jog;
                 __result = carry;
+            }
+        }
+    }
+
+    // 방목 동물은 문을 열지 못하지만, 집 안에 들어간 순례자의 짐 동물은 나올 수 있게 합니다. 밖에서 들어가지는 못합니다.
+    [HarmonyPatch(typeof(Building_Door), nameof(Building_Door.PawnCanOpen))]
+    public static class Patch_Building_Door_PawnCanOpen
+    {
+        public static void Postfix(Building_Door __instance, Pawn p, ref bool __result)
+        {
+            if (!__result && p != null && p.RaceProps.Animal && p.Faction?.def == PilgrimDefOf.AnimaPilgrims_Faction
+                && (__instance.Faction == null || __instance.Faction == p.Faction))
+            {
+                CellRect? house = PilgrimUtility.JobOf(p)?.house;
+                __result = house != null && house.Value.Contains(p.Position) && house.Value.Contains(__instance.Position);
             }
         }
     }

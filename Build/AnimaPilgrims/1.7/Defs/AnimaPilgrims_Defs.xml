@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Defs>
 
-  <!-- 스토리텔러가 아니라 GameComponent_AnimaPilgrims가 주기마다 한 번 발생시킵니다(baseChance 0). -->
+  <!-- 스토리텔러가 아니라 GameComponent_AnimaPilgrims가 지난 방문 뒤 일정 간격으로 발생시킵니다(baseChance 0). -->
   <IncidentDef>
     <defName>AnimaPilgrims_Visit</defName>
     <label>anima pilgrims</label>
@@ -128,8 +128,8 @@
     <thinkNode Class="ThinkNode_Priority">
       <subNodes>
         <li Class="AnimaPilgrims.JobGiver_CarrierGraze" />
-        <li Class="JobGiver_GetRest" />
-        <li Class="JobGiver_WanderNearDutyLocation">
+        <li Class="AnimaPilgrims.JobGiver_CarrierRest" />
+        <li Class="AnimaPilgrims.JobGiver_CarrierWander">
           <wanderRadius>6</wanderRadius>
         </li>
       </subNodes>
@@ -260,6 +260,17 @@
     <defName>AnimaPilgrims_Rescue</defName>
     <driverClass>AnimaPilgrims.JobDriver_PilgrimRescue</driverClass>
     <reportString>carrying TargetA to a bedroll.</reportString>
+  </JobDef>
+
+  <JobDef>
+    <defName>AnimaPilgrims_Bury</defName>
+    <driverClass>AnimaPilgrims.JobDriver_PilgrimBury</driverClass>
+    <reportString>burying TargetA.</reportString>
+  </JobDef>
+  <JobDef>
+    <defName>AnimaPilgrims_GravePray</defName>
+    <driverClass>AnimaPilgrims.JobDriver_PilgrimPray</driverClass>
+    <reportString>praying at a companion's grave.</reportString>
   </JobDef>
 
   <!-- 순례자와 머팔로만 받는 가호. 다른 세력이 되면 사라집니다(Hediff_AnimaBlessing). -->

@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Reflection;
 using HarmonyLib;
 using RimWorld;
@@ -84,12 +85,14 @@ namespace AnimaPilgrims
         }
     }
 
-    // 주기(기본 60일 = 1년)마다 무작위 시점에 한 번 방문을 일으킵니다. 조건이 안 맞으면 그 주기가 끝날 때까지 하루마다 다시 시도합니다.
+    // 지난 방문에서 설정한 간격(기본 60일 = 1년)의 75~125%가 지나면 방문을 일으킵니다. 조건이 안 맞으면 하루마다 다시 시도합니다.
     public class GameComponent_AnimaPilgrims : GameComponent
     {
-        private int periodEndTick = -1;
-        private int visitTick = -1;
-        private bool visited;
+        // 설정한 간격에 곱하는 범위. 기본 60일이면 다음 방문은 45~75일, 첫 방문은 15~45일.
+        private static readonly FloatRange NextVisitFactor = new FloatRange(0.75f, 1.25f);
+        private static readonly FloatRange FirstVisitFactor = new FloatRange(0.25f, 0.75f);
+
+        private int nextVisitTick = -1;
         public PilgrimStory story = new PilgrimStory();
 
         public GameComponent_AnimaPilgrims(Game game)
@@ -122,15 +125,13 @@ namespace AnimaPilgrims
                 return;
             }
 
-            if (periodEndTick < 0 || now >= periodEndTick)
+            if (nextVisitTick < 0)
             {
-                int length = AnimaPilgrimsMod.Settings.intervalDays * GenDate.TicksPerDay;
-                periodEndTick = now + length;
-                visitTick = now + Rand.Range(0, length);
-                visited = false;
+                int last = LastVisitFromLetters();
+                nextVisitTick = last < 0 ? now + RandomDelay(FirstVisitFactor) : last + RandomDelay(NextVisitFactor);
             }
 
-            if (visited || now < visitTick)
+            if (now < nextVisitTick)
             {
                 return;
             }
@@ -139,19 +140,43 @@ namespace AnimaPilgrims
             {
                 if (map.IsPlayerHome && PilgrimUtility.TryFire(map))
                 {
-                    visited = true;
-                    return;
+                    return; // 다음 방문은 Notify_Visited가 정합니다.
                 }
             }
 
-            visitTick = now + GenDate.TicksPerDay;
+            nextVisitTick = now + GenDate.TicksPerDay;
+        }
+
+        // 순례자가 도착할 때마다(수동 발생 포함) 다음 방문을 정합니다.
+        public void Notify_Visited()
+        {
+            nextVisitTick = Find.TickManager.TicksGame + RandomDelay(NextVisitFactor);
+        }
+
+        private static int RandomDelay(FloatRange factor)
+        {
+            return Mathf.RoundToInt(AnimaPilgrimsMod.Settings.intervalDays * factor.RandomInRange * GenDate.TicksPerDay);
+        }
+
+        // 예전 방식으로 저장된 파일에는 지난 방문 시각이 없어, 남아 있는 도착 편지에서 찾습니다. 없으면 -1.
+        private static int LastVisitFromLetters()
+        {
+            string label = "AnimaPilgrims_LetterLabel".Translate();
+            int last = -1;
+            foreach (Letter letter in Find.Archive.ArchivablesListForReading.OfType<Letter>())
+            {
+                if (letter.arrivalTick > last && letter.Label.ToString() == label)
+                {
+                    last = letter.arrivalTick;
+                }
+            }
+
+            return last;
         }
 
         public override void ExposeData()
         {
-            Scribe_Values.Look(ref periodEndTick, "periodEndTick", -1);
-            Scribe_Values.Look(ref visitTick, "visitTick", -1);
-            Scribe_Values.Look(ref visited, "visited");
+            Scribe_Values.Look(ref nextVisitTick, "nextVisitTick", -1);
             Scribe_Deep.Look(ref story, "story");
             if (story == null)
             {

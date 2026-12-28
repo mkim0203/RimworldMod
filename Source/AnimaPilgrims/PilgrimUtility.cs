@@ -40,6 +40,8 @@ namespace AnimaPilgrims
         public static JobDef AnimaPilgrims_Care;
         public static JobDef AnimaPilgrims_Rescue;
         public static JobDef AnimaPilgrims_BurnTree;
+        public static JobDef AnimaPilgrims_Bury;
+        public static JobDef AnimaPilgrims_GravePray;
         public static LetterDef AnimaPilgrims_JoinLetter;
         public static HediffDef AnimaPilgrims_Blessing;
         public static AbilityDef SolarPinhole;

@@ -19,4 +19,6 @@
   <AnimaPilgrims_Store.reportString>집에 식량을 모아 두는 중.</AnimaPilgrims_Store.reportString>
   <AnimaPilgrims_BurnTree.reportString>TargetA 불태우는 중.</AnimaPilgrims_BurnTree.reportString>
   <AnimaPilgrims_Clean.reportString>집을 청소하는 중.</AnimaPilgrims_Clean.reportString>
+  <AnimaPilgrims_Bury.reportString>TargetA 묻는 중.</AnimaPilgrims_Bury.reportString>
+  <AnimaPilgrims_GravePray.reportString>동료의 무덤 앞에서 기도하는 중.</AnimaPilgrims_GravePray.reportString>
 </LanguageData>

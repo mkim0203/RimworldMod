@@ -57,9 +57,11 @@ namespace AnimaPilgrims
                 {
                     return JobMaker.MakeJob(PilgrimDefOf.AnimaPilgrims_PackBed, LocalTargetInfo.Invalid, carrier);
                 }
+
+                return camp.Graves.BuryJob(pawn); // 아직 묻지 못한 동료를 묻고 떠납니다.
             }
 
-            return null;
+            return camp.Graves.PrayJob(pawn);
         }
     }
 
@@ -400,7 +402,7 @@ namespace AnimaPilgrims
                     return BedJob(pawn, camp);
                 case PilgrimPhase.Worship:
                     // 침낭을 펴던 사람이 쓰러지거나 시간이 다 되어 남은 침낭도 마저 폅니다.
-                    return (camp.AnyBedLeftToPlace() ? BedJob(pawn, camp) : null) ?? RepairJob(pawn, camp) ?? CleanJob(pawn, camp);
+                    return camp.Graves.BuryJob(pawn) ?? (camp.AnyBedLeftToPlace() ? BedJob(pawn, camp) : null) ?? RepairJob(pawn, camp) ?? CleanJob(pawn, camp);
                 default:
                     return null;
             }
@@ -552,7 +554,8 @@ namespace AnimaPilgrims
         protected override Job TryGiveJob(Pawn pawn)
         {
             LordJob_AnimaPilgrims camp = PilgrimUtility.JobOf(pawn);
-            return camp == null || camp.Alarm || camp.Doubts(pawn) || camp.Phase == PilgrimPhase.Pack ? null : LightJob(pawn, camp) ?? PrayJob(pawn, camp);
+            return camp == null || camp.Alarm || camp.Doubts(pawn) || camp.Phase == PilgrimPhase.Pack
+                || camp.Graves.Pending ? null : LightJob(pawn, camp) ?? PrayJob(pawn, camp);
         }
 
         // 장로의 첫 기도 전: 나무에서 두세 칸 떨어진 빈칸에 빛을 띄웁니다.
@@ -597,9 +600,10 @@ namespace AnimaPilgrims
             }
 
             Map map = pawn.Map;
+            CellRect house = PilgrimUtility.JobOf(pawn)?.house ?? CellRect.Empty;
             Thing grass = GenClosest.ClosestThingReachable(pawn.Position, map, ThingRequest.ForGroup(ThingRequestGroup.Plant), PathEndMode.Touch,
                 TraverseParms.For(pawn), 25f, t => t is Plant p && !p.sown && p.IngestibleNow && p.def != ThingDefOf.Plant_GrassAnima
-                    && !p.def.plant.IsTree && !map.areaManager.Home[p.Position] && map.zoneManager.ZoneAt(p.Position) == null
+                    && !house.Contains(p.Position) && !p.def.plant.IsTree && !map.areaManager.Home[p.Position] && map.zoneManager.ZoneAt(p.Position) == null
                     && pawn.WillEat(p) && pawn.CanReserve(p));
             if (grass == null)
             {
@@ -609,6 +613,31 @@ namespace AnimaPilgrims
             Job job = JobMaker.MakeJob(JobDefOf.Ingest, grass);
             job.count = 1;
             return job;
+        }
+    }
+
+    // 짐 동물은 집 안으로 들어가지 않고 마당 근처만 돌아다닙니다.
+    public class JobGiver_CarrierWander : JobGiver_WanderNearDutyLocation
+    {
+        public JobGiver_CarrierWander()
+        {
+            wanderDestValidator = (pawn, cell, root) => PilgrimUtility.JobOf(pawn)?.house.Contains(cell) != true;
+        }
+    }
+
+    // 짐 동물은 집 안에서 자지 않습니다.
+    public class JobGiver_CarrierRest : JobGiver_GetRest
+    {
+        protected override Job TryGiveJob(Pawn pawn)
+        {
+            Job job = base.TryGiveJob(pawn);
+            LordJob_AnimaPilgrims camp = PilgrimUtility.JobOf(pawn);
+            if (job == null || camp == null || !camp.house.Contains(job.targetA.Cell))
+            {
+                return job;
+            }
+
+            return camp.TryFindSpotOutside(pawn, out IntVec3 spot) ? JobMaker.MakeJob(JobDefOf.LayDown, spot) : null;
         }
     }
 }
