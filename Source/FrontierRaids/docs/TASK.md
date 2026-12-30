@@ -32,5 +32,5 @@
 | 20 | [tasks/RAID20.md](tasks/RAID20.md) | [tasks/RAID20_CODE.md](tasks/RAID20_CODE.md) | 완료 | 군락 여왕 발견(곤충 군락 + 붉은 군락, 5일 뒤 여왕 탄생과 총공격, Odyssey) |
 | 21 | [tasks/RAID21.md](tasks/RAID21.md) | [tasks/RAID21_CODE.md](tasks/RAID21_CODE.md) | 완료 | 중력부양선 비상 착지(해적 부양선 수리, 1일 뒤 이륙 또는 총공격, 화물 획득, 기지 가치 10만 이상, Odyssey) |
 | 22 | [tasks/RAID22.md](tasks/RAID22.md) | [tasks/RAID22_CODE.md](tasks/RAID22_CODE.md) | 완료 | 복제술사 습격(술사 최대 5명이 가치 1위 정착민을 각자 2회 복제 후 돌격, Anomaly) |
-| 23 | [tasks/RAID23.md](tasks/RAID23.md) | [tasks/RAID23_CODE.md](tasks/RAID23_CODE.md) | 진행 중 | 고통의 기계인간(고통구체 기술을 쓰는 인간형 보스, 외부 세력이 보상 탈취, 1일 뒤 후퇴, 기지 가치 10만 이상, Anomaly+Biotech) |
+| 23 | [tasks/RAID23.md](tasks/RAID23.md) | [tasks/RAID23_CODE.md](tasks/RAID23_CODE.md) | 완료 | 고통의 기계인간(고통구체 기술을 쓰는 인간형 보스, 외부 세력이 보상 탈취, 1일 뒤 후퇴, 기지 가치 10만 이상, Anomaly+Biotech) |
 | Ending | [tasks/TASK_ENDING.md](tasks/TASK_ENDING.md) | [tasks/TASK_ENDING_CODE.md](tasks/TASK_ENDING_CODE.md) | 완료 | 엔딩 이벤트 동시 습격(코어·Royalty 엔딩, 모드 습격 3개를 한 세력으로) |
