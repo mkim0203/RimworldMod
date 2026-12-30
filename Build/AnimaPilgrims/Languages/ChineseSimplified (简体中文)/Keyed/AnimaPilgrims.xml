@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <AnimaPilgrims_LetterLabel>仙树朝圣者</AnimaPilgrims_LetterLabel>
+  <AnimaPilgrims_LetterText>{0}名部落朝圣者前来朝拜仙树。\n\n他们会在附近建一座小屋，停留大约{1}天，向仙树祈祷。</AnimaPilgrims_LetterText>
+  <AnimaPilgrims_RitualStarted>朝圣者在仙树前开始了共鸣仪式。</AnimaPilgrims_RitualStarted>
+  <AnimaPilgrims_RitualDoneLabel>朝圣者仪式完成</AnimaPilgrims_RitualDoneLabel>
+  <AnimaPilgrims_RitualDoneText>{0}完成了与仙树的共鸣仪式，启灵神经提升了一级。\n\n为表谢意，朝圣者在仙树旁留下了一座木制小雕塑。他们现在将收拾行装离开。</AnimaPilgrims_RitualDoneText>
+  <AnimaPilgrims_LeaveNoRitual>朝圣者未能完成仪式，正准备离开。</AnimaPilgrims_LeaveNoRitual>
+  <AnimaPilgrims_Leaving>仙树朝圣者正在离开。</AnimaPilgrims_Leaving>
+  <AnimaPilgrims_RetaliateLabel>朝圣者反击</AnimaPilgrims_RetaliateLabel>
+  <AnimaPilgrims_RetaliateText>仙树朝圣者受到了伤害，正在攻击你的殖民地！</AnimaPilgrims_RetaliateText>
+  <AnimaPilgrims_HungerLabel>朝圣者正在挨饿</AnimaPilgrims_HungerLabel>
+  <AnimaPilgrims_HungerText>仙树朝圣者正在挨饿。他们的食物已经耗尽，而这片土地上既没有可以狩猎的动物，也没有可以采集的植物。再这样下去，他们可能不得不在完成朝圣之前离开。\n\n他们向你的定居点求助。如果你把食物送到朝圣者的小屋，他们会彼此分食。</AnimaPilgrims_HungerText>
+  <AnimaPilgrims_BlastRetreat>朝圣者因你的爆炸物失去了同伴，正在撤退。</AnimaPilgrims_BlastRetreat>
+  <AnimaPilgrims_GravePrayer>朝圣者正在朝圣途中逝去的同伴墓前祈祷。</AnimaPilgrims_GravePrayer>
+  <AnimaPilgrims_HouseInUse>仙树朝圣者正住在这座小屋里。</AnimaPilgrims_HouseInUse>
+  <AnimaPilgrims_SettingEnabled>启用朝圣者来访</AnimaPilgrims_SettingEnabled>
+  <AnimaPilgrims_SettingInterval>平均每{0}天来访一次（60天 = 1年）</AnimaPilgrims_SettingInterval>
+  <AnimaPilgrims_SettingStay>停留时间：{0} - {1}天</AnimaPilgrims_SettingStay>
+  <AnimaPilgrims_SettingReset>恢复默认设置</AnimaPilgrims_SettingReset>
+  <AnimaPilgrims_FireNow>立即触发来访</AnimaPilgrims_FireNow>
+  <AnimaPilgrims_Fired>朝圣者已经到来。</AnimaPilgrims_Fired>
+  <AnimaPilgrims_FireFailed>朝圣者无法来到这张地图。地图上需要有仙树和可供建屋的空地，并且没有已经到来的朝圣者。</AnimaPilgrims_FireFailed>
+  <AnimaPilgrims_NotInGame>（载入游戏后才能触发来访。）</AnimaPilgrims_NotInGame>
+<AnimaPilgrims_ReturnText>{0}名部落朝圣者前来朝拜仙树。其中{2}人以前来过这里。\n\n他们会在附近停留大约{1}天，向仙树祈祷。</AnimaPilgrims_ReturnText>
+  <AnimaPilgrims_ReturnElder>这次依然由长老{0}带领他们。</AnimaPilgrims_ReturnElder>
+  <AnimaPilgrims_ReturnNewElder>如今，{0}作为新长老带领着他们。</AnimaPilgrims_ReturnNewElder>
+  <AnimaPilgrims_ElderName>长老{0}</AnimaPilgrims_ElderName>
+  <AnimaPilgrims_Story1Label>树中的声音</AnimaPilgrims_Story1Label>
+  <AnimaPilgrims_Story1Text>{0}在祈祷中忽然抬起头。仙树里传来了一个声音。\n\n“它知道我的名字。世界之魂赐福于我们了。”\n\n朝圣者们喜极而泣。</AnimaPilgrims_Story1Text>
+  <AnimaPilgrims_Story2Label>奇怪的梦</AnimaPilgrims_Story2Label>
+  <AnimaPilgrims_Story2Text>{0}把手放在树上，迟疑片刻，轻声说道：\n\n“我在梦里又听见了那个声音。可那里没有森林，只有无尽的机器，还有星辰。那也是世界之魂吗？”\n\n没有一个朝圣者能够回答。</AnimaPilgrims_Story2Text>
+  <AnimaPilgrims_Reward1>{0}还留下了一捆草药。“我们会再来的。”</AnimaPilgrims_Reward1>
+  <AnimaPilgrims_Reward2>{0}久久凝视着你的殖民者，然后转身离去。“那个声音也看见了你们。你们或许会做梦。”</AnimaPilgrims_Reward2>
+  <AnimaPilgrims_ForesightLabel>预警之梦</AnimaPilgrims_ForesightLabel>
+  <AnimaPilgrims_ForesightText>{0}做了一个栩栩如生的梦。仙树中的声音，还有手持武器、走向殖民地的人们。\n\n那感觉就像明天将要发生的事。</AnimaPilgrims_ForesightText>
+<AnimaPilgrims_HuntersLabel>被追猎的朝圣者</AnimaPilgrims_HuntersLabel>
+  <AnimaPilgrims_HuntersText>{0}的海盗一路追踪朝圣者来到了这里。\n\n朝圣者们拿起了武器。“他们找到我们了。”</AnimaPilgrims_HuntersText>
+  <AnimaPilgrims_HuntersFlee>追猎朝圣者的海盗正在逃跑。</AnimaPilgrims_HuntersFlee>
+  <AnimaPilgrims_HuntersFailed>追猎者无法到来。这张地图上必须有朝圣者，并且世界上必须有敌对的海盗派系。</AnimaPilgrims_HuntersFailed>
+  <AnimaPilgrims_Story1TextAgain>{0}在祈祷中忽然抬起头。仙树里传来了一个声音。\n\n“它提到了一个叫{1}的人，说{1}过得很好。那是谁？”\n\n朝圣者们称之为赐福，欢欣不已。</AnimaPilgrims_Story1TextAgain>
+  <AnimaPilgrims_Story2TextAgain>{0}把手放在树上，迟疑片刻，轻声说道：\n\n“我在梦里看见了机器和星辰。有个人站在其中，自称{1}。那人在微笑，可双眼却是由光构成的。”\n\n没有一个朝圣者能够回答。</AnimaPilgrims_Story2TextAgain>
+  <AnimaPilgrims_Story3Label>分裂的信仰</AnimaPilgrims_Story3Label>
+  <AnimaPilgrims_Story3Text>朝圣者之间响起了争吵声。{0}试图安抚他们，但有些人已经背对仙树。\n\n“如果那不是世界之魂呢？我们一直以来究竟在向什么祈祷？”\n\n他们拒绝祈祷。</AnimaPilgrims_Story3Text>
+  <AnimaPilgrims_Story3TextAgain>朝圣者之间响起了争吵声。{0}试图安抚他们，但有些人已经背对仙树。\n\n“{1}也曾在这里祈祷，然后就再也没有出现过。那真的是赐福吗？”\n\n他们拒绝祈祷。</AnimaPilgrims_Story3TextAgain>
+  <AnimaPilgrims_Story4Label>声音降临</AnimaPilgrims_Story4Label>
+  <AnimaPilgrims_Story4Text>{0}停下脚步，望向仙树。空无一人的地方，有谁清晰地呼唤了一声。\n\n那声音很温柔，并且知晓这里的一切。它只问了一个问题。\n\n“你在那里幸福吗？”</AnimaPilgrims_Story4Text>
+  <AnimaPilgrims_Story4TextAgain>{0}停下脚步，望向仙树。空无一人的地方，有谁清晰地呼唤了一声。\n\n那是在仙树前消失的{1}的声音。又或者，是某个学会了像{1}那样说话的东西。\n\n“你在那里幸福吗？”</AnimaPilgrims_Story4TextAgain>
+  <AnimaPilgrims_Story5Label>最后的梦</AnimaPilgrims_Story5Label>
+  <AnimaPilgrims_Story5Text>{0}在黎明前醒来，此后再也没有离开过仙树。\n\n“它问我愿不愿意一起去。我仍然不知道它是什么。是世界之魂，还是在群星之间思考的某种存在。但我不再害怕了。”</AnimaPilgrims_Story5Text>
+  <AnimaPilgrims_Story5TextAgain>{0}在黎明前醒来，此后再也没有离开过仙树。\n\n“{1}在梦的尽头等着我。我问那里是不是世界之魂，{1}只是伸出了手。”</AnimaPilgrims_Story5TextAgain>
+  <AnimaPilgrims_Story5Archonexus>梦中矗立着一座由黑色金属构成的巨大建筑，仿佛在思考般低声嗡鸣。它似乎在等待有人找到它。</AnimaPilgrims_Story5Archonexus>
+  <AnimaPilgrims_JoinLabel>一名朝圣者请求留下</AnimaPilgrims_JoinLabel>
+  <AnimaPilgrims_JoinText>{0}停下收拾行装的手，来到你面前。\n\n“我再也无法向那棵树祈祷了。如果你们愿意收留我，我想在这里生活。”\n\n如果在朝圣者离开之前没有答复，{0}会和他们一起离开。</AnimaPilgrims_JoinText>
+  <AnimaPilgrims_JoinAccept>欢迎加入</AnimaPilgrims_JoinAccept>
+  <AnimaPilgrims_Reward4>{0}还留下了一个启灵装置。“送给能听见那个声音的人。”</AnimaPilgrims_Reward4>
+  <AnimaPilgrims_Reward5>随后，{0}微笑着消失在光芒中。在{0}站立过的地方，留下了一件绝非人手所能造出的物品：{1}。\n\n朝圣者们低下了头。没有人说得出{0}去了哪里。</AnimaPilgrims_Reward5>
+  <AnimaPilgrims_FinaleOmenLabel>仙树在颤抖</AnimaPilgrims_FinaleOmenLabel>
+  <AnimaPilgrims_FinaleOmenText>没有风，仙树却在颤抖。长老{0}把手放在树皮上，轻声说道：\n\n“追猎我们的人已经近了。仙树感觉到了他们的脚步。”\n\n大约3小时后，海盗将前来阻止今晚的仪式。现在正是召集人手、请求支援的时候。</AnimaPilgrims_FinaleOmenText>
+  <AnimaPilgrims_FinaleOmenFailed>无法开始预警。这张地图上必须有停留中的朝圣者和能够主持仪式的人，并且必须有敌对的海盗派系。</AnimaPilgrims_FinaleOmenFailed>
+  <AnimaPilgrims_FinaleStartLabel>最后的仪式</AnimaPilgrims_FinaleStartLabel>
+  <AnimaPilgrims_FinaleStartText>夜幕降临，朝圣者们默默聚集在仙树周围。长老{0}走向仙树，没有回头。\n\n“今晚，我会给出回答。”</AnimaPilgrims_FinaleStartText>
+  <AnimaPilgrims_FinaleRaidLabel>仪式遭到袭击</AnimaPilgrims_FinaleRaidLabel>
+  <AnimaPilgrims_FinaleRaidText>{0}的海盗大举来袭，企图阻止仪式。\n\n长老{1}没有停止祈祷。如果长老倒下，或仙树被烧毁，仪式就会失败。</AnimaPilgrims_FinaleRaidText>
+  <AnimaPilgrims_FinaleDoneLabel>步入光芒</AnimaPilgrims_FinaleDoneLabel>
+  <AnimaPilgrims_FinaleDoneText>一道光柱从漆黑的天空落下，长老{0}缓缓离开了地面。</AnimaPilgrims_FinaleDoneText>
+  <AnimaPilgrims_FinaleGift>朝圣者在仙树旁留下了一座木制小雕塑。他们会在那里守候一段时间，然后离开。</AnimaPilgrims_FinaleGift>
+  <AnimaPilgrims_FinaleFailed>最后的仪式被打断了。朝圣者正准备离开。</AnimaPilgrims_FinaleFailed>
+  <AnimaPilgrims_FinaleNowFailed>无法开始最后的仪式。这张地图上必须有停留中的朝圣者，以及能够主持仪式的人。</AnimaPilgrims_FinaleNowFailed>
+</LanguageData>

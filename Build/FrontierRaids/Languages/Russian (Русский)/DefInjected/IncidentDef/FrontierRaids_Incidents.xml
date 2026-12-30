@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <FrontierRaid_UniqueWeapon.label>налёт с уникальным оружием</FrontierRaid_UniqueWeapon.label>
+  <FrontierRaid_UniqueWeapon.description>Часть налётчиков с дальнобойным оружием прибывает с уникальным оружием. В них вживлены посмертные растворители, поэтому после смерти их снаряжение растворяется.</FrontierRaid_UniqueWeapon.description>
+
+  <FrontierRaid_ShootingSpecialist.label>налёт специалистов по стрельбе</FrontierRaid_ShootingSpecialist.label>
+  <FrontierRaid_ShootingSpecialist.description>Часть налётчиков (5%, не более 10) — специалисты по стрельбе. Через 5 секунд они применяют командование стрелками, повышая точность союзников поблизости.</FrontierRaid_ShootingSpecialist.description>
+
+  <FrontierRaid_MeleeSpecialist.label>налёт специалистов по ближнему бою</FrontierRaid_MeleeSpecialist.label>
+  <FrontierRaid_MeleeSpecialist.description>Часть налётчиков (5%, не более 10) — специалисты по ближнему бою. С началом боя они впадают в транс берсерка.</FrontierRaid_MeleeSpecialist.description>
+
+  <FrontierRaid_DeadlifeDust.label>налёт с порошком мёртвой жизни</FrontierRaid_DeadlifeDust.label>
+  <FrontierRaid_DeadlifeDust.description>Часть налётчиков (5%, не более 10) — жуткие странники, способные распылять порошок мёртвой жизни. Когда рядом есть 3 трупа или больше, они распыляют порошок и поднимают мертвецов в виде шамблеров.</FrontierRaid_DeadlifeDust.description>
+
+  <FrontierRaid_TurretPack.label>налёт с ранцами-турелями</FrontierRaid_TurretPack.label>
+  <FrontierRaid_TurretPack.description>Часть налётчиков (5%, не более 20) прибывает с ранцами с турелью. При нападении на них они устанавливают турель поблизости.</FrontierRaid_TurretPack.description>
+
+  <FrontierRaid_PsychicAnimalPulser.label>налёт с пси-импульсом для животных</FrontierRaid_PsychicAnimalPulser.label>
+  <FrontierRaid_PsychicAnimalPulser.description>Единственный налётчик сразу по прибытии применяет генератор пси-импульса, действующий на животных. Вместе с ним появляется стая агрессивных животных.</FrontierRaid_PsychicAnimalPulser.description>
+
+  <FrontierRaid_BiomutationPulser.label>налёт с генератором биомутаций</FrontierRaid_BiomutationPulser.label>
+  <FrontierRaid_BiomutationPulser.description>Единственный налётчик сразу по прибытии применяет генератор биомутаций. Животные поблизости превращаются в биошматов.</FrontierRaid_BiomutationPulser.description>
+
+  <FrontierRaid_MixedFactions.label>налёт смешанных фракций</FrontierRaid_MixedFactions.label>
+  <FrontierRaid_MixedFactions.description>Налётчики из множества фракций нападают единым отрядом. С ними могут прийти механоиды, другие расы и существа из Anomaly (кроме насекомых).</FrontierRaid_MixedFactions.description>
+
+  <FrontierRaid_TwoFactions.label>налёт двух враждующих фракций</FrontierRaid_TwoFactions.label>
+  <FrontierRaid_TwoFactions.description>Две враждующие между собой фракции нападают одновременно, каждая в половину силы. При встрече они сражаются друг с другом.</FrontierRaid_TwoFactions.description>
+
+  <FrontierRaid_UnnaturalRegeneration.label>налёт с противоестественной регенерацией</FrontierRaid_UnnaturalRegeneration.label>
+  <FrontierRaid_UnnaturalRegeneration.description>Часть налётчиков (5%, не более 10) обладает быстрой регенерацией. Пока её запас не иссякнет, их раны быстро затягиваются и убить их нельзя.</FrontierRaid_UnnaturalRegeneration.description>
+
+  <FrontierRaid_SanguophageFury.label>ярость гемофагов</FrontierRaid_SanguophageFury.label>
+  <FrontierRaid_SanguophageFury.description>Часть налётчиков (5%, не более 20) — импиды с генами гемофагов.</FrontierRaid_SanguophageFury.description>
+
+  <FrontierRaid_InnerSpew.label>извержение изнутри</FrontierRaid_InnerSpew.label>
+  <FrontierRaid_InnerSpew.description>Часть налётчиков (10%, не более 30) имеет ген огненного или кислотного плевка. У плюющихся огнём одежда и волосы окрашены в красный цвет, у плюющихся кислотой — в зелёный.</FrontierRaid_InnerSpew.description>
+
+  <FrontierRaid_Mechanitor.label>налёт механиторов</FrontierRaid_Mechanitor.label>
+  <FrontierRaid_Mechanitor.description>Враждебные механиторы (не более 5) приходят пешком с края карты. Каждый ведёт отряд механоидов на 6 единиц пропускной способности. Оставшиеся очки налёта тратятся на обычных налётчиков. Происходит, только когда богатство поселения достигнет 100 000.</FrontierRaid_Mechanitor.description>
+
+  <FrontierRaid_RebelNoble.label>налёт мятежного дворянина</FrontierRaid_RebelNoble.label>
+  <FrontierRaid_RebelNoble.description>Враждебный дворянин имперских мятежников приходит пешком с края карты с небольшой охраной. Получив ранение или спустя шесть часов, он вызывает на челноке отряд сопровождения. Если сразить его раньше, отряд не прибудет. Дворянин не владеет пси-способностями, но несёт с собой нейроформер пси-связи.</FrontierRaid_RebelNoble.description>
+  <FrontierRaid_TurretDefense.label>налёт строителей турелей</FrontierRaid_TurretDefense.label>
+  <FrontierRaid_TurretDefense.description>От двух до пяти враждебных строителей высаживаются в капсулах на краю карты с материалами и нестабильной энергоячейкой. Они действуют как при осаде, но вместо миномётов возводят укрепления 15x15 из мини-турелей, скрытых кабелей и мешков с песком вокруг каждой турели. Каждые три часа после прибытия они получают припасы и расширяют укрепления, всего дважды. Они не переходят в атаку, даже если на них напасть. Через день они отступают, забирая энергоячейки. Если всех убить, поставки прекратятся. Также они приносят один продвинутый компонент.</FrontierRaid_TurretDefense.description>
+  <FrontierRaid_Extortion.label>вымогательство серебра</FrontierRaid_Extortion.label>
+  <FrontierRaid_Extortion.description>Приходит посланник враждебной фракции и требует серебро (очки налёта x1,5, от 300 до 2000). Чтобы заплатить, в течение дня выберите поселенца и щёлкните по посланнику правой кнопкой мыши. Если отказаться либо ранить, пленить или убить посланника, отряд налётчиков двинется к вашему поселению по карте мира и прибудет через два дня.</FrontierRaid_Extortion.description>
+  <FrontierRaid_HiveQueen.label>обнаружена королева улья</FrontierRaid_HiveQueen.label>
+  <FrontierRaid_HiveQueen.description>Под горной породой или на загрязнённой земле появляются ульи насекомых, и среди них один красный улей королевы. Через пять дней из него рождается королева, и все насекомые на карте нападают на ваше поселение и бьются насмерть. Если уничтожить красный улей раньше, королева не родится.</FrontierRaid_HiveQueen.description>
+  <FrontierRaid_HunterDrone.label>налёт с дронами-охотниками</FrontierRaid_HunterDrone.label>
+  <FrontierRaid_HunterDrone.description>Часть налётчиков (5%, не более 20) прибывает с охотничьими ранцами. С началом боя каждый выпускает дрона-охотника, который преследует ваших поселенцев и взрывается рядом с ними.</FrontierRaid_HunterDrone.description>
+  <FrontierRaid_Gravship.label>аварийная посадка гравикорабля</FrontierRaid_Gravship.label>
+  <FrontierRaid_Gravship.description>Гравикорабль нелегальных торговцев, полный пиратов, совершает аварийную посадку в углу карты. Через три часа они начинают чинить три ускорителя. Если через день все уцелевшие ускорители починены, корабль взлетает с грузом, оставляя место посадки в огне. Иначе пираты нападают на ваше поселение. Одолейте их всех, чтобы забрать груз (стоимостью до 15 000 серебра). Требуется богатство поселения не менее 100 000.</FrontierRaid_Gravship.description>
+  <FrontierRaid_Duplicator.label>налёт дупликаторов</FrontierRaid_Duplicator.label>
+  <FrontierRaid_Duplicator.description>Культисты Хоракса приходят пешком вместе с дупликаторами (не более пяти) и начинают ритуалы прямо там, где вошли. Каждый дупликатор проводит два трёхчасовых ритуала, и каждый ритуал создаёт враждебную копию вашего самого ценного поселенца, которая берёт лежащее на земле оружие. Когда все ритуалы завершены или кто-то попал хотя бы по одному дупликатору, все они идут в атаку.</FrontierRaid_Duplicator.description>
+  <FrontierRaid_HumanMech.label>измученный киборг</FrontierRaid_HumanMech.label>
+  <FrontierRaid_HumanMech.description>Человек, переделанный в машину и движимый болью, появляется спящим под открытым небом вдали от вашего поселения. Он использует силы ноциосферы, быстро регенерирует и после каждых двух часов боя на час впадает в перегрузку. Через три часа на него приходит охотиться враждебная фракция. После смерти он оставляет ящик с добычей, который выжившие охотники попытаются унести с карты. Через день он исчезает. Требуется богатство поселения не менее 100 000.</FrontierRaid_HumanMech.description>
+</LanguageData>

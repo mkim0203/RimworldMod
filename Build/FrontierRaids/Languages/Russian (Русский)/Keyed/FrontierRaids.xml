@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Settings window -->
+  <FrontierRaids_SettingsDesc1>Выберите, какие налёты могут происходить. Налёты, для которых не хватает DLC, остаются выключенными.</FrontierRaids_SettingsDesc1>
+  <FrontierRaids_SettingsDesc2>Кнопка «Запустить» сразу вызывает налёт на текущей карте во время игры. Для выключенных налётов кнопка тоже недоступна.</FrontierRaids_SettingsDesc2>
+  <FrontierRaids_DlcRequired> (требуется DLC: {0})</FrontierRaids_DlcRequired>
+  <FrontierRaids_FireNow>Запустить</FrontierRaids_FireNow>
+  <FrontierRaids_Off> (выкл.)</FrontierRaids_Off>
+
+  <!-- Raider icon settings -->
+  <FrontierRaids_ShowIcons>Показывать значки налётчиков</FrontierRaids_ShowIcons>
+  <FrontierRaids_IconPosition>Положение значка</FrontierRaids_IconPosition>
+  <FrontierRaids_IconPosition_Top>Над головой</FrontierRaids_IconPosition_Top>
+  <FrontierRaids_IconPosition_Center>По центру</FrontierRaids_IconPosition_Center>
+  <FrontierRaids_IconPosition_Bottom>Снизу</FrontierRaids_IconPosition_Bottom>
+  <FrontierRaids_IconBackground>Фон значка</FrontierRaids_IconBackground>
+  <FrontierRaids_IconBackgroundAlpha>Непрозрачность фона</FrontierRaids_IconBackgroundAlpha>
+  <FrontierRaids_IconOutline>Контур значка</FrontierRaids_IconOutline>
+  <FrontierRaids_IconOutlineColor>Цвет контура</FrontierRaids_IconOutlineColor>
+  <FrontierRaids_IconColor_Black>Чёрный</FrontierRaids_IconColor_Black>
+  <FrontierRaids_IconColor_Gray>Серый</FrontierRaids_IconColor_Gray>
+  <FrontierRaids_IconColor_White>Белый</FrontierRaids_IconColor_White>
+  <FrontierRaids_IconColor_Red>Красный</FrontierRaids_IconColor_Red>
+  <FrontierRaids_IconColor_Blue>Синий</FrontierRaids_IconColor_Blue>
+  <FrontierRaids_IconColor_Green>Зелёный</FrontierRaids_IconColor_Green>
+  <FrontierRaids_IconColor_Yellow>Жёлтый</FrontierRaids_IconColor_Yellow>
+
+  <!-- Messages -->
+  <FrontierRaids_SpecialistIdeoName>Путь специалиста</FrontierRaids_SpecialistIdeoName>
+  <FrontierRaids_RaidFired>Событие запущено: {0}.</FrontierRaids_RaidFired>
+  <FrontierRaids_RaidFailed>Не удалось запустить событие: {0}. Проверьте условия.</FrontierRaids_RaidFailed>
+
+  <!-- Extra letter text per raid (key: FrontierRaids_LetterExtra_ + IncidentDef defName) -->
+  <FrontierRaids_LetterExtra_FrontierRaid_UniqueWeapon>Некоторые налётчики вооружены уникальным оружием. Их одежда окрашена в любимый цвет владельца. Из-за посмертных растворителей их снаряжение растворится после смерти.</FrontierRaids_LetterExtra_FrontierRaid_UniqueWeapon>
+  <FrontierRaids_LetterExtra_FrontierRaid_ShootingSpecialist>Среди налётчиков есть специалисты по стрельбе в одежде любимого цвета. Скоро они применят командование стрелками, и их товарищи начнут стрелять точнее.</FrontierRaids_LetterExtra_FrontierRaid_ShootingSpecialist>
+  <FrontierRaids_LetterExtra_FrontierRaid_MeleeSpecialist>Среди налётчиков есть специалисты по ближнему бою в одежде любимого цвета. С началом боя они впадут в транс берсерка.</FrontierRaids_LetterExtra_FrontierRaid_MeleeSpecialist>
+  <FrontierRaids_LetterExtra_FrontierRaid_DeadlifeDust>Среди налётчиков есть жуткие странники, в телах которых скрыт осквернённый архотек. Когда рядом накопятся трупы, они распылят порошок мёртвой жизни и поднимут мертвецов в виде шамблеров.</FrontierRaids_LetterExtra_FrontierRaid_DeadlifeDust>
+  <FrontierRaids_LetterExtra_FrontierRaid_TurretPack>Некоторые налётчики несут ранцы с турелью. При нападении на них они установят турель поблизости.</FrontierRaids_LetterExtra_FrontierRaid_TurretPack>
+  <FrontierRaids_LetterExtra_FrontierRaid_PsychicAnimalPulser>У налётчика есть генератор пси-импульса, действующий на животных. Животные поблизости обезумеют. Кроме того, приближается стая агрессивных животных.</FrontierRaids_LetterExtra_FrontierRaid_PsychicAnimalPulser>
+  <FrontierRaids_LetterExtra_FrontierRaid_BiomutationPulser>У налётчика есть генератор биомутаций. Животные поблизости превратятся в биошматов.</FrontierRaids_LetterExtra_FrontierRaid_BiomutationPulser>
+  <FrontierRaids_LetterExtra_FrontierRaid_MixedFactions>Загадочный отряд, собранный из множества фракций. Разные расы, машины и чудовища действуют сообща.</FrontierRaids_LetterExtra_FrontierRaid_MixedFactions>
+  <FrontierRaids_LetterExtra_FrontierRaid_UnnaturalRegeneration>Налётчики, чьи одежда и волосы окрашены в любимый цвет, обладают противоестественной регенерацией. Их раны быстро затягиваются, и они не могут умереть, пока её запас не иссякнет.</FrontierRaids_LetterExtra_FrontierRaid_UnnaturalRegeneration>
+  <FrontierRaids_LetterExtra_FrontierRaid_SanguophageFury>Среди налётчиков есть импиды с кровью гемофагов. Их можно узнать по одежде и волосам, окрашенным в любимый цвет.</FrontierRaids_LetterExtra_FrontierRaid_SanguophageFury>
+  <FrontierRaids_LetterExtra_FrontierRaid_InnerSpew>Налётчики в красном изрыгают огонь, а налётчики в зелёном — кислоту.</FrontierRaids_LetterExtra_FrontierRaid_InnerSpew>
+
+  <FrontierRaids_LetterExtra_FrontierRaid_Mechanitor>Механиторы с мехлинками ведут в бой своих механоидов. Их одежда окрашена в любимый цвет владельца. Из-за посмертных растворителей их снаряжение растворится после смерти.</FrontierRaids_LetterExtra_FrontierRaid_Mechanitor>
+
+  <!-- Raid 15 -->
+  <FrontierRaids_MechsBerserk>Погибает механитор: {0}. Механоидов, потерявших связь и впавших в бешенство: {1}.</FrontierRaids_MechsBerserk>
+
+  <!-- Raid 16 -->
+  <FrontierRaids_LetterExtra_FrontierRaid_RebelNoble>Этот налёт возглавляет дворянин имперских мятежников. Получив ранение или спустя шесть часов, он вызовет на челноке отряд сопровождения. Если сразить его раньше, отряд не прибудет. При нём есть нейроформер пси-связи.</FrontierRaids_LetterExtra_FrontierRaid_RebelNoble>
+  <FrontierRaids_NobleCalledEscort>{0} вызывает охрану на челноке. Прибывает бойцов: {1}.</FrontierRaids_NobleCalledEscort>
+
+  <!-- Raid 17 -->
+  <FrontierRaids_LetterExtra_FrontierRaid_TurretDefense>Похоже, они собираются построить поблизости оборонительную линию: мини-турели и скрытые кабели с питанием от нестабильной энергоячейки, которая при повреждении мощно взрывается. Каждые три часа они получают новые припасы (всего дважды) и расширяют укрепления. Они не пойдут на штурм, даже если на них напасть, а через день отступят, забрав энергоячейки. С собой они принесли продвинутый компонент.</FrontierRaids_LetterExtra_FrontierRaid_TurretDefense>
+  <FrontierRaids_TurretDefenseResupply>Фракция «{0}» получила новые припасы для оборонительной линии.</FrontierRaids_TurretDefenseResupply>
+  <FrontierRaids_TurretDefenseRetreat>Строители турелей отступают, забирая энергоячейки. Турели остаются на месте.</FrontierRaids_TurretDefenseRetreat>
+
+  <!-- Ending raid (TASK_ENDING) -->
+  <FrontierRaids_EndingRaidAlarmLabel>Ожидается крупный налёт</FrontierRaids_EndingRaidAlarmLabel>
+  <FrontierRaids_EndingRaidAlarmText>Скоро ожидается крупный налёт. Подготовьте оборону.</FrontierRaids_EndingRaidAlarmText>
+
+  <FrontierRaids_KeepFledRaiderEffects>Сбежавшие налётчики сохраняют особые эффекты</FrontierRaids_KeepFledRaiderEffects>
+  <FrontierRaids_KeepFledRaiderEffectsDesc>Налётчики, покинувшие карту живыми, могут вернуться в следующих налётах, в том числе обычных. Если включено, полученные от этого мода эффекты (быстрая регенерация, мехлинк, посмертный растворитель, роли и способности специалистов, порошок мёртвой жизни, гены гемофага и плевков) остаются при них. Если выключено, эти эффекты исчезают, когда налётчики уходят.</FrontierRaids_KeepFledRaiderEffectsDesc>
+  <FrontierRaids_EndingRaidStartLabel>Масштабный налёт</FrontierRaids_EndingRaidStartLabel>
+  <FrontierRaids_EndingRaidStartText>Слухи о том, что вы близки к своей конечной цели, разошлись по округе. Масштабный налёт, о котором вас предупреждали, начался. Отряды будут нападать один за другим:\n\n{0}</FrontierRaids_EndingRaidStartText>
+  <FrontierRaids_EndingRaidWaveNow>сейчас</FrontierRaids_EndingRaidWaveNow>
+  <FrontierRaids_EndingRaidWaveLater>через {0} ч.</FrontierRaids_EndingRaidWaveLater>
+  <FrontierRaids_EndingRaidMarkerEta>До прибытия: {0}</FrontierRaids_EndingRaidMarkerEta>
+  <FrontierRaids_EndingRaidCancelledReactor>Корабельный реактор уничтожен. Ожидавшийся масштабный налёт отменён.</FrontierRaids_EndingRaidCancelledReactor>
+  <FrontierRaids_EndingRaidCancelledQuest>Задание по приёму Высшего Стелларха провалено. Ожидавшийся масштабный налёт отменён.</FrontierRaids_EndingRaidCancelledQuest>
+
+  <FrontierRaids_LetterExtra_FrontierRaid_HunterDrone>Некоторые налётчики несут охотничьи ранцы. С началом боя они выпустят дронов-охотников, которые преследуют ваших поселенцев и взрываются. Сбитый дрон тоже взрывается на месте. ЭМИ может ненадолго их оглушить.</FrontierRaids_LetterExtra_FrontierRaid_HunterDrone>
+
+  <!-- 습격 18: 은 요구 -->
+  <FrontierRaids_ExtortionLetterLabel>Вымогательство: {0}</FrontierRaids_ExtortionLetterLabel>
+  <FrontierRaids_ExtortionLetterText>{0}, посланник фракции «{1}», идёт в ваше поселение с требованием отдать серебро. Количество: {2}.\n\nЧтобы заплатить, в течение одного дня выберите поселенца и щёлкните правой кнопкой мыши по посланнику.\n\nЕсли не заплатить вовремя, посланник уйдёт, а через два дня прибудут налётчики фракции «{1}». Если ранить, пленить или убить посланника, налётчики выступят немедленно и прибудут через два дня.</FrontierRaids_ExtortionLetterText>
+  <FrontierRaids_ExtortionPaid>{0} забирает серебро и уходит.</FrontierRaids_ExtortionPaid>
+  <FrontierRaids_ExtortionRaidComingLabel>Карательный налёт: {0}</FrontierRaids_ExtortionRaidComingLabel>
+  <FrontierRaids_ExtortionRefusedText>Вы не выполнили требование посланника ({1}). Налётчики фракции «{0}» идут к вашему поселению и прибудут через два дня. Следить за ними можно на карте мира.</FrontierRaids_ExtortionRefusedText>
+  <FrontierRaids_ExtortionAttackedText>Посланник фракции «{0}» подвергся нападению ({1}). Налётчики этой фракции идут к вашему поселению и прибудут через два дня. Следить за ними можно на карте мира.</FrontierRaids_ExtortionAttackedText>
+
+  <!-- 습격 20: 군락 여왕 발견 -->
+  <FrontierRaids_HiveQueenLetterText>К вам пробираются гигантские насекомые! Через несколько мгновений на поверхности появятся их ульи.\n\nВ одном из них, красном, растёт королева улья. До её рождения осталось дней: {0}. После этого все насекомые нападут на ваше поселение и будут биться насмерть.\n\nЕсли уничтожить красный улей раньше, королева не родится. Но будьте осторожны: насекомые будут защищать свой дом.</FrontierRaids_HiveQueenLetterText>
+  <FrontierRaids_HiveQueenBornLabel>Родилась королева улья</FrontierRaids_HiveQueenBornLabel>
+  <FrontierRaids_HiveQueenBornText>Из красного улья родилась королева! Все насекомые вместе с ней нападают на ваше поселение.</FrontierRaids_HiveQueenBornText>
+  <FrontierRaids_HiveQueenCancelled>Красный улей уничтожен. Королева улья не родится.</FrontierRaids_HiveQueenCancelled>
+  <FrontierRaids_HiveQueenCountdown>До рождения королевы: {0}</FrontierRaids_HiveQueenCountdown>
+  <FrontierRaids_GravshipLandedLabel>Аварийная посадка гравикорабля</FrontierRaids_GravshipLandedLabel>
+  <FrontierRaids_GravshipLandedText>Гравикорабль нелегальных торговцев с экипажем из фракции «{0}» сломался и совершил аварийную посадку неподалёку. Все его ускорители выведены из строя. Экипаж начнёт ремонт через 3 часа.\n\nЕсли через день после посадки все уцелевшие ускорители будут починены, они улетят вместе с грузом. Если хотя бы один не починен или все уничтожены, они нападут на ваше поселение.\n\nОдолейте весь экипаж, и груз достанется вам.</FrontierRaids_GravshipLandedText>
+  <FrontierRaids_GravshipRepairStarted>Пираты начали чинить ускорители своего гравикорабля.</FrontierRaids_GravshipRepairStarted>
+  <FrontierRaids_GravshipAssaultLabel>Нападение экипажа гравикорабля</FrontierRaids_GravshipAssaultLabel>
+  <FrontierRaids_GravshipAssaultText>Экипаж из фракции «{0}» не смог починить гравикорабль. Улететь пиратам не на чем, и они нападают на ваше поселение!</FrontierRaids_GravshipAssaultText>
+  <FrontierRaids_GravshipLeftLabel>Гравикорабль взлетел</FrontierRaids_GravshipLeftLabel>
+  <FrontierRaids_GravshipLeftText>Пираты закончили ремонт и улетели вместе с грузом. Место посадки охвачено огнём.</FrontierRaids_GravshipLeftText>
+  <FrontierRaids_GravshipDefeatedLabel>Груз гравикорабля захвачен</FrontierRaids_GravshipDefeatedLabel>
+  <FrontierRaids_GravshipDefeatedText>Все пираты с гравикорабля повержены. Повреждённый корабль развалился, остался только груз.</FrontierRaids_GravshipDefeatedText>
+  <FrontierRaids_GravshipInspectWaiting>До начала ремонта: {0}</FrontierRaids_GravshipInspectWaiting>
+  <FrontierRaids_GravshipInspectRepairing>Починено ускорителей: {0} / {1}</FrontierRaids_GravshipInspectRepairing>
+  <FrontierRaids_GravshipInspectLeft>До взлёта или нападения: {0}</FrontierRaids_GravshipInspectLeft>
+  <FrontierRaids_HiveQueenFailNoInsects>В этом мире нет фракции насекомых.</FrontierRaids_HiveQueenFailNoInsects>
+  <FrontierRaids_HiveQueenFailActive>На этой карте уже есть улей королевы.</FrontierRaids_HiveQueenFailActive>
+  <FrontierRaids_HiveQueenFailNoSpot>Нужна разведанная свободная клетка под толщей горной породы, до которой можно дойти из поселения, либо не менее 30 загрязнённых клеток рядом друг с другом.</FrontierRaids_HiveQueenFailNoSpot>
+  <FrontierRaids_DuplicatorFailVacuum>Налёты дупликаторов невозможны на орбите и на астероидах.</FrontierRaids_DuplicatorFailVacuum>
+
+  <!-- 습격 22: 복제술사 -->
+  <FrontierRaids_LetterExtra_FrontierRaid_Duplicator>Среди них есть дупликаторы. Едва войдя на территорию, они начнут ритуалы копирования вашего самого ценного поселенца: по два на каждого дупликатора, по три часа каждый. Копии будут сражаться на их стороне.\n\nЗавершив ритуалы, они нападут. Если попасть хотя бы по одному дупликатору, ритуалы прервутся и все сразу пойдут в атаку.</FrontierRaids_LetterExtra_FrontierRaid_Duplicator>
+  <FrontierRaids_DuplicatorRitualStarted>Дупликаторы начали ритуалы дупликации.</FrontierRaids_DuplicatorRitualStarted>
+  <FrontierRaids_DuplicatorCloned>Дупликатор создал враждебную копию поселенца: {0}.</FrontierRaids_DuplicatorCloned>
+  <FrontierRaids_DuplicatorAssault>Дупликаторы и их последователи нападают на ваше поселение!</FrontierRaids_DuplicatorAssault>
+
+  <!-- 습격 23: 고통의 기계인간 -->
+  <FrontierRaids_HumanMechName>Неизвестно</FrontierRaids_HumanMechName>
+  <FrontierRaids_HumanMechLabel>Измученный киборг</FrontierRaids_HumanMechLabel>
+  <FrontierRaids_HumanMechText>Возле вашего поселения появилось нечто, что когда-то было человеком. Его тело переделано в машину и источает боль. Сейчас оно спит, но проснётся, если на него напасть.\n\nПробудившись, оно поражает всех вокруг силами ноциосферы и телепортируется прочь от тех, кто подходит близко. Пока запас регенерации не иссякнет, его раны затягиваются почти мгновенно. После каждых двух часов боя оно на час впадает в перегрузку, и его броня снижается вдвое.\n\nЕго заметили и другие. Примерно через 3 часа за ним придёт враждебный отряд. Если оно продержится один день, то исчезнет.</FrontierRaids_HumanMechText>
+  <FrontierRaids_HumanMechHuntersLabel>Охотники: {0}</FrontierRaids_HumanMechHuntersLabel>
+  <FrontierRaids_HumanMechHuntersText>Бойцы фракции «{0}» прибыли, чтобы уничтожить измученного киборга. Они будут нападать и на ваших людей, если те подойдут близко.\n\nКто бы ни убил киборга, они попытаются унести с карты ящик с добычей. Сразите носильщика, чтобы вернуть ящик.</FrontierRaids_HumanMechHuntersText>
+  <FrontierRaids_HumanMechAwake>Измученный киборг пробудился!</FrontierRaids_HumanMechAwake>
+  <FrontierRaids_HumanMechOverload>Измученный киборг перегружен. В течение часа он не может действовать, а его броня снижена вдвое.</FrontierRaids_HumanMechOverload>
+  <FrontierRaids_HumanMechOverloadEnd>Измученный киборг оправился от перегрузки.</FrontierRaids_HumanMechOverloadEnd>
+  <FrontierRaids_HumanMechLeftLabel>Измученный киборг исчез</FrontierRaids_HumanMechLeftLabel>
+  <FrontierRaids_HumanMechLeftText>Измученный киборг исчез. Те, кто охотился на него, тоже уходят.</FrontierRaids_HumanMechLeftText>
+  <FrontierRaids_HumanMechKilledLabel>Измученный киборг уничтожен</FrontierRaids_HumanMechKilledLabel>
+  <FrontierRaids_HumanMechKilledText>Измученный киборг уничтожен. После него остался запечатанный ящик. Чтобы открыть его, выберите поселенца и щёлкните по ящику правой кнопкой мыши.</FrontierRaids_HumanMechKilledText>
+  <FrontierRaids_HumanMechKilledContestedText>Измученный киборг уничтожен. После него остался запечатанный ящик.\n\nБойцы фракции «{0}» пытаются унести ящик с карты. Чтобы он достался вам, сразите носильщика или откройте ящик первыми.</FrontierRaids_HumanMechKilledContestedText>
+  <FrontierRaids_HumanMechCrateStolen>Бойцы фракции «{0}» покинули территорию с ящиком добычи.</FrontierRaids_HumanMechCrateStolen>
+  <FrontierRaids_HumanMechCrateSafe>Охотников больше нет. Ящик с добычей ваш.</FrontierRaids_HumanMechCrateSafe>
+  <FrontierRaids_HumanMechOpenCrate>Открыть ящик</FrontierRaids_HumanMechOpenCrate>
+  <FrontierRaids_HumanMechInspectDormant>Спит</FrontierRaids_HumanMechInspectDormant>
+  <FrontierRaids_HumanMechInspectAssault>Атакует. До перегрузки: {0}</FrontierRaids_HumanMechInspectAssault>
+  <FrontierRaids_HumanMechInspectOverload>Перегрузка (броня снижена вдвое). До восстановления: {0}</FrontierRaids_HumanMechInspectOverload>
+  <FrontierRaids_HumanMechInspectRegen>Запас регенерации: {0}</FrontierRaids_HumanMechInspectRegen>
+  <FrontierRaids_HumanMechInspectLeft>До исчезновения: {0}</FrontierRaids_HumanMechInspectLeft>
+  <FrontierRaids_HumanMechFailActive>На этой карте уже есть измученный киборг.</FrontierRaids_HumanMechFailActive>
+  <FrontierRaids_HumanMechFailNoSpot>Нужен разведанный свободный участок под открытым небом не ближе 35 клеток от ваших построек. Этот налёт невозможен в вакууме.</FrontierRaids_HumanMechFailNoSpot>
+</LanguageData>

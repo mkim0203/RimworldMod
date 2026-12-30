@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <FrontierRaids_MixedHorde.label>смешанная орда</FrontierRaids_MixedHorde.label>
+  <FrontierRaids_MixedHorde.fixedName>Смешанная орда</FrontierRaids_MixedHorde.fixedName>
+  <FrontierRaids_MixedHorde.pawnSingular>налётчик</FrontierRaids_MixedHorde.pawnSingular>
+  <FrontierRaids_MixedHorde.pawnsPlural>налётчики</FrontierRaids_MixedHorde.pawnsPlural>
+
+  <FrontierRaids_SpecialistBand.label>отряд специалистов</FrontierRaids_SpecialistBand.label>
+
+  <FrontierRaids_RebelEmpire.label>имперские мятежники</FrontierRaids_RebelEmpire.label>
+  <FrontierRaids_RebelEmpire.description>Имперские дворяне, отколовшиеся от Империи, и их личная гвардия. Они никому не подчиняются и враждебны ко всем.</FrontierRaids_RebelEmpire.description>
+  <FrontierRaids_RebelEmpire.fixedName>Имперские мятежники</FrontierRaids_RebelEmpire.fixedName>
+  <FrontierRaids_RebelEmpire.pawnSingular>имперский мятежник</FrontierRaids_RebelEmpire.pawnSingular>
+  <FrontierRaids_RebelEmpire.pawnsPlural>имперские мятежники</FrontierRaids_RebelEmpire.pawnsPlural>
+  <FrontierRaids_RebelEmpire.leaderTitle>мятежный лорд</FrontierRaids_RebelEmpire.leaderTitle>
+  <FrontierRaids_RebelEmpire.royalFavorLabel>честь</FrontierRaids_RebelEmpire.royalFavorLabel>
+
+  <FrontierRaids_ExtortionEnvoys.label>посланники вымогателей</FrontierRaids_ExtortionEnvoys.label>
+  <FrontierRaids_ExtortionEnvoys.description>Посланники, которых враждебные группы отправляют требовать дань.</FrontierRaids_ExtortionEnvoys.description>
+  <FrontierRaids_ExtortionEnvoys.fixedName>Посланники вымогателей</FrontierRaids_ExtortionEnvoys.fixedName>
+  <FrontierRaids_ExtortionEnvoys.pawnSingular>посланник</FrontierRaids_ExtortionEnvoys.pawnSingular>
+  <FrontierRaids_ExtortionEnvoys.pawnsPlural>посланники</FrontierRaids_ExtortionEnvoys.pawnsPlural>
+  <FrontierRaids_ExtortionEnvoys.leaderTitle>главарь</FrontierRaids_ExtortionEnvoys.leaderTitle>
+
+  <FrontierRaids_Tormented.label>измученные</FrontierRaids_Tormented.label>
+  <FrontierRaids_Tormented.description>Люди, переделанные в машины и движимые болью. Они враждебны ко всем.</FrontierRaids_Tormented.description>
+  <FrontierRaids_Tormented.fixedName>Измученные</FrontierRaids_Tormented.fixedName>
+  <FrontierRaids_Tormented.pawnSingular>измученный киборг</FrontierRaids_Tormented.pawnSingular>
+  <FrontierRaids_Tormented.pawnsPlural>измученные киборги</FrontierRaids_Tormented.pawnsPlural>
+  <FrontierRaids_Tormented.leaderTitle>главарь</FrontierRaids_Tormented.leaderTitle>
+</LanguageData>

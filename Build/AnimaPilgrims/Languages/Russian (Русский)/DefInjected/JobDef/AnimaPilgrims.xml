@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <AnimaPilgrims_Unload.reportString>разгружает TargetA</AnimaPilgrims_Unload.reportString>
+  <AnimaPilgrims_Build.reportString>строит дом</AnimaPilgrims_Build.reportString>
+  <AnimaPilgrims_PlaceBed.reportString>расстилает спальный мешок</AnimaPilgrims_PlaceBed.reportString>
+  <AnimaPilgrims_PackBed.reportString>укладывает TargetA</AnimaPilgrims_PackBed.reportString>
+  <AnimaPilgrims_Forage.reportString>собирает TargetA</AnimaPilgrims_Forage.reportString>
+  <AnimaPilgrims_Hunt.reportString>охотится на TargetA</AnimaPilgrims_Hunt.reportString>
+  <AnimaPilgrims_Cook.reportString>готовит еду</AnimaPilgrims_Cook.reportString>
+  <AnimaPilgrims_Pray.reportString>молится (TargetB)</AnimaPilgrims_Pray.reportString>
+  <AnimaPilgrims_Light.reportString>призывает свет к древу души</AnimaPilgrims_Light.reportString>
+  <AnimaPilgrims_Ritual.reportString>проводит ритуал связывания (TargetA)</AnimaPilgrims_Ritual.reportString>
+  <AnimaPilgrims_Care.reportString>лечит TargetA</AnimaPilgrims_Care.reportString>
+  <AnimaPilgrims_Rescue.reportString>несёт TargetA к спальному мешку</AnimaPilgrims_Rescue.reportString>
+  <AnimaPilgrims_Finale.reportString>проводит последний ритуал (TargetA)</AnimaPilgrims_Finale.reportString>
+  <AnimaPilgrims_Attend.reportString>участвует в ритуале связывания</AnimaPilgrims_Attend.reportString>
+  <AnimaPilgrims_Butcher.reportString>разделывает TargetA</AnimaPilgrims_Butcher.reportString>
+  <AnimaPilgrims_PickUp.reportString>подбирает TargetA</AnimaPilgrims_PickUp.reportString>
+  <AnimaPilgrims_Store.reportString>запасает еду в доме</AnimaPilgrims_Store.reportString>
+  <AnimaPilgrims_BurnTree.reportString>сжигает TargetA</AnimaPilgrims_BurnTree.reportString>
+  <AnimaPilgrims_Clean.reportString>убирает дом</AnimaPilgrims_Clean.reportString>
+  <AnimaPilgrims_Bury.reportString>хоронит TargetA</AnimaPilgrims_Bury.reportString>
+  <AnimaPilgrims_GravePray.reportString>молится у могилы товарища</AnimaPilgrims_GravePray.reportString>
+</LanguageData>

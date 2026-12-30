@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <FrontierRaids_MixedHorde.label>混合袭击队</FrontierRaids_MixedHorde.label>
+  <FrontierRaids_MixedHorde.fixedName>混合袭击队</FrontierRaids_MixedHorde.fixedName>
+  <FrontierRaids_MixedHorde.pawnSingular>袭击者</FrontierRaids_MixedHorde.pawnSingular>
+  <FrontierRaids_MixedHorde.pawnsPlural>袭击者</FrontierRaids_MixedHorde.pawnsPlural>
+
+  <FrontierRaids_SpecialistBand.label>专家袭击队</FrontierRaids_SpecialistBand.label>
+
+  <FrontierRaids_RebelEmpire.label>帝国叛军</FrontierRaids_RebelEmpire.label>
+  <FrontierRaids_RebelEmpire.description>脱离帝国的贵族及其亲卫队。他们不听命于任何人，并与所有人为敌。</FrontierRaids_RebelEmpire.description>
+  <FrontierRaids_RebelEmpire.fixedName>帝国叛军</FrontierRaids_RebelEmpire.fixedName>
+  <FrontierRaids_RebelEmpire.pawnSingular>帝国叛军</FrontierRaids_RebelEmpire.pawnSingular>
+  <FrontierRaids_RebelEmpire.pawnsPlural>帝国叛军</FrontierRaids_RebelEmpire.pawnsPlural>
+  <FrontierRaids_RebelEmpire.leaderTitle>叛军领主</FrontierRaids_RebelEmpire.leaderTitle>
+  <FrontierRaids_RebelEmpire.royalFavorLabel>荣誉点数</FrontierRaids_RebelEmpire.royalFavorLabel>
+
+  <FrontierRaids_ExtortionEnvoys.label>勒索使者</FrontierRaids_ExtortionEnvoys.label>
+  <FrontierRaids_ExtortionEnvoys.description>敌对势力派来索要贡品的使者。</FrontierRaids_ExtortionEnvoys.description>
+  <FrontierRaids_ExtortionEnvoys.fixedName>勒索使者</FrontierRaids_ExtortionEnvoys.fixedName>
+  <FrontierRaids_ExtortionEnvoys.pawnSingular>使者</FrontierRaids_ExtortionEnvoys.pawnSingular>
+  <FrontierRaids_ExtortionEnvoys.pawnsPlural>使者</FrontierRaids_ExtortionEnvoys.pawnsPlural>
+  <FrontierRaids_ExtortionEnvoys.leaderTitle>首领</FrontierRaids_ExtortionEnvoys.leaderTitle>
+
+  <FrontierRaids_Tormented.label>受苦痛支配者</FrontierRaids_Tormented.label>
+  <FrontierRaids_Tormented.description>被改造成机器、受痛苦驱使的人类。他们与所有人为敌。</FrontierRaids_Tormented.description>
+  <FrontierRaids_Tormented.fixedName>受苦痛支配者</FrontierRaids_Tormented.fixedName>
+  <FrontierRaids_Tormented.pawnSingular>苦痛改造人</FrontierRaids_Tormented.pawnSingular>
+  <FrontierRaids_Tormented.pawnsPlural>苦痛改造人</FrontierRaids_Tormented.pawnsPlural>
+  <FrontierRaids_Tormented.leaderTitle>首领</FrontierRaids_Tormented.leaderTitle>
+</LanguageData>

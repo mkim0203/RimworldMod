@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <AnimaPilgrims_Unload.reportString>卸下TargetA的货物。</AnimaPilgrims_Unload.reportString>
+  <AnimaPilgrims_Build.reportString>建造小屋。</AnimaPilgrims_Build.reportString>
+  <AnimaPilgrims_PlaceBed.reportString>铺开睡袋。</AnimaPilgrims_PlaceBed.reportString>
+  <AnimaPilgrims_PackBed.reportString>收起TargetA。</AnimaPilgrims_PackBed.reportString>
+  <AnimaPilgrims_Forage.reportString>采集TargetA。</AnimaPilgrims_Forage.reportString>
+  <AnimaPilgrims_Hunt.reportString>狩猎TargetA。</AnimaPilgrims_Hunt.reportString>
+  <AnimaPilgrims_Cook.reportString>烹饪。</AnimaPilgrims_Cook.reportString>
+  <AnimaPilgrims_Pray.reportString>向TargetB祈祷。</AnimaPilgrims_Pray.reportString>
+  <AnimaPilgrims_Light.reportString>为仙树召来光芒。</AnimaPilgrims_Light.reportString>
+  <AnimaPilgrims_Ritual.reportString>与TargetA进行共鸣仪式。</AnimaPilgrims_Ritual.reportString>
+  <AnimaPilgrims_Care.reportString>治疗TargetA。</AnimaPilgrims_Care.reportString>
+  <AnimaPilgrims_Rescue.reportString>将TargetA抬到睡袋。</AnimaPilgrims_Rescue.reportString>
+  <AnimaPilgrims_Finale.reportString>与TargetA进行最后的仪式。</AnimaPilgrims_Finale.reportString>
+  <AnimaPilgrims_Attend.reportString>参加共鸣仪式。</AnimaPilgrims_Attend.reportString>
+  <AnimaPilgrims_Butcher.reportString>屠宰TargetA。</AnimaPilgrims_Butcher.reportString>
+  <AnimaPilgrims_PickUp.reportString>捡起TargetA。</AnimaPilgrims_PickUp.reportString>
+  <AnimaPilgrims_Store.reportString>在小屋里储存食物。</AnimaPilgrims_Store.reportString>
+  <AnimaPilgrims_BurnTree.reportString>焚烧TargetA。</AnimaPilgrims_BurnTree.reportString>
+  <AnimaPilgrims_Clean.reportString>打扫小屋。</AnimaPilgrims_Clean.reportString>
+  <AnimaPilgrims_Bury.reportString>埋葬TargetA。</AnimaPilgrims_Bury.reportString>
+  <AnimaPilgrims_GravePray.reportString>在同伴墓前祈祷。</AnimaPilgrims_GravePray.reportString>
+</LanguageData>

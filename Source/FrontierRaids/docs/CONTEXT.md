@@ -32,7 +32,7 @@
 │  └─ FrontierRaids/
 │     ├─ About/About.xml
 │     ├─ 1.7/Assemblies/ (빌드 결과), 1.7/Defs/ (IncidentDefs, FactionDefs, WorldObjectDefs, DutyDefs, ThingDefs, Def 문구는 영문)
-│     └─ Languages/English/Keyed/, Languages/Korean (한국어)/Keyed/, DefInjected/ (2026-12-20 다국어, DEVELOPMENT_RULES 18~22)
+│     └─ Languages/English/Keyed/, Languages/Korean (한국어)/Keyed/, DefInjected/ (2026-12-20 다국어, DEVELOPMENT_RULES 18~22), ChineseSimplified (简体中文)/, Russian (Русский)/ (2026-12-30)
 └─ Source/FrontierRaids/
    ├─ FrontierRaids.1.7.csproj
    ├─ *.cs                         # 공통 클래스 (COMMON_CODE.md)

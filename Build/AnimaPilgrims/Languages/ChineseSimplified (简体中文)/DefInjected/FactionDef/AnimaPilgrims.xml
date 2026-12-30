@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <AnimaPilgrims_Faction.label>仙树朝圣者</AnimaPilgrims_Faction.label>
+  <AnimaPilgrims_Faction.description>在一棵又一棵仙树之间漂泊、崇拜世界之魂的部落民。</AnimaPilgrims_Faction.description>
+  <AnimaPilgrims_Faction.fixedName>仙树朝圣者</AnimaPilgrims_Faction.fixedName>
+  <AnimaPilgrims_Faction.pawnSingular>朝圣者</AnimaPilgrims_Faction.pawnSingular>
+  <AnimaPilgrims_Faction.pawnsPlural>朝圣者</AnimaPilgrims_Faction.pawnsPlural>
+  <AnimaPilgrims_Faction.leaderTitle>长老</AnimaPilgrims_Faction.leaderTitle>
+  <AnimaPilgrims_Faction.ideoName>仙树之道</AnimaPilgrims_Faction.ideoName>
+  <AnimaPilgrims_Faction.ideoDescription>每一株草木、每一头野兽都有灵魂栖居，而仙树是世界之魂说话的地方。我们从一棵树走向另一棵树，在枝叶之下栖身，静静聆听。</AnimaPilgrims_Faction.ideoDescription>
+</LanguageData>

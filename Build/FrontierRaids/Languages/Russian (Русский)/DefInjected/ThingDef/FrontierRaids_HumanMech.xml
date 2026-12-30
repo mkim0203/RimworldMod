@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <FrontierRaids_TormentPlating.label>броня мучений</FrontierRaids_TormentPlating.label>
+  <FrontierRaids_TormentPlating.description>Бронепластины, сросшиеся с телом измученного киборга.</FrontierRaids_TormentPlating.description>
+  <FrontierRaids_TormentMask.label>маска мучений</FrontierRaids_TormentMask.label>
+  <FrontierRaids_TormentMask.description>Шлем, сросшийся с головой измученного киборга.</FrontierRaids_TormentMask.description>
+  <FrontierRaids_HumanMechCrate.label>запечатанный ящик с добычей</FrontierRaids_HumanMechCrate.label>
+  <FrontierRaids_HumanMechCrate.description>Запечатанный ящик, оставшийся после измученного киборга. Чтобы открыть его, выберите поселенца и щёлкните по ящику правой кнопкой мыши.</FrontierRaids_HumanMechCrate.description>
+</LanguageData>

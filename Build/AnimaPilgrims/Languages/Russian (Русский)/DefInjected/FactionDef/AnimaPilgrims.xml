@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <AnimaPilgrims_Faction.label>паломники древа души</AnimaPilgrims_Faction.label>
+  <AnimaPilgrims_Faction.description>Странствующие люди из племён, которые ходят от одного древа души к другому и поклоняются душе мира.</AnimaPilgrims_Faction.description>
+  <AnimaPilgrims_Faction.fixedName>Паломники древа души</AnimaPilgrims_Faction.fixedName>
+  <AnimaPilgrims_Faction.pawnSingular>паломник</AnimaPilgrims_Faction.pawnSingular>
+  <AnimaPilgrims_Faction.pawnsPlural>паломники</AnimaPilgrims_Faction.pawnsPlural>
+  <AnimaPilgrims_Faction.leaderTitle>старейшина</AnimaPilgrims_Faction.leaderTitle>
+  <AnimaPilgrims_Faction.ideoName>Путь древа души</AnimaPilgrims_Faction.ideoName>
+  <AnimaPilgrims_Faction.ideoDescription>В каждом растении и звере обитают духи, а древа души — это места, где говорит душа мира. Мы идём от древа к древу, живём под их ветвями и слушаем.</AnimaPilgrims_Faction.ideoDescription>
+</LanguageData>

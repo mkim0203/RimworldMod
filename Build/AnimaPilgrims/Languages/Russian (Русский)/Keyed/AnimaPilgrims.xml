@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <AnimaPilgrims_LetterLabel>Паломники древа души</AnimaPilgrims_LetterLabel>
+  <AnimaPilgrims_LetterText>Группа паломников из племени пришла поклониться древу души. Человек в группе: {0}.\n\nОни построят поблизости небольшой дом и будут молиться древу. Примерный срок пребывания в днях: {1}.</AnimaPilgrims_LetterText>
+  <AnimaPilgrims_RitualStarted>Паломники начали ритуал связывания у древа души.</AnimaPilgrims_RitualStarted>
+  <AnimaPilgrims_RitualDoneLabel>Ритуал паломников завершён</AnimaPilgrims_RitualDoneLabel>
+  <AnimaPilgrims_RitualDoneText>{0} завершает ритуал связывания с древом души и повышает уровень своей пси-связи.\n\nВ знак благодарности паломники оставили у древа малую деревянную скульптуру. Теперь они соберут вещи и уйдут.</AnimaPilgrims_RitualDoneText>
+  <AnimaPilgrims_LeaveNoRitual>Паломники не смогли завершить ритуал и готовятся уйти.</AnimaPilgrims_LeaveNoRitual>
+  <AnimaPilgrims_Leaving>Паломники древа души уходят.</AnimaPilgrims_Leaving>
+  <AnimaPilgrims_RetaliateLabel>Паломники нападают</AnimaPilgrims_RetaliateLabel>
+  <AnimaPilgrims_RetaliateText>Паломникам древа души причинили зло, и они нападают на ваше поселение!</AnimaPilgrims_RetaliateText>
+  <AnimaPilgrims_HungerLabel>Паломники голодают</AnimaPilgrims_HungerLabel>
+  <AnimaPilgrims_HungerText>Паломники древа души голодают. Их еда закончилась, а в этих краях не на кого охотиться и нечего собирать. Если так пойдёт и дальше, им, возможно, придётся уйти, не завершив паломничество.\n\nОни просят ваше поселение о помощи. Если принести еду в дом паломников, они разделят её между собой.</AnimaPilgrims_HungerText>
+  <AnimaPilgrims_BlastRetreat>Паломники потеряли товарищей из-за вашей взрывчатки и отступают.</AnimaPilgrims_BlastRetreat>
+  <AnimaPilgrims_GravePrayer>Паломники молятся у могил тех, кто умер во время паломничества.</AnimaPilgrims_GravePrayer>
+  <AnimaPilgrims_HouseInUse>В этом доме живут паломники древа души.</AnimaPilgrims_HouseInUse>
+  <AnimaPilgrims_SettingEnabled>Включить визиты паломников</AnimaPilgrims_SettingEnabled>
+  <AnimaPilgrims_SettingInterval>Средний промежуток между визитами в днях: {0} (60 дней = 1 год)</AnimaPilgrims_SettingInterval>
+  <AnimaPilgrims_SettingStay>Срок пребывания в днях: {0} - {1}</AnimaPilgrims_SettingStay>
+  <AnimaPilgrims_SettingReset>Сбросить настройки</AnimaPilgrims_SettingReset>
+  <AnimaPilgrims_FireNow>Вызвать визит сейчас</AnimaPilgrims_FireNow>
+  <AnimaPilgrims_Fired>Паломники прибыли.</AnimaPilgrims_Fired>
+  <AnimaPilgrims_FireFailed>Паломники не могут посетить эту карту. Нужны древо души и свободное место для дома, а других паломников на карте быть не должно.</AnimaPilgrims_FireFailed>
+  <AnimaPilgrims_NotInGame>(Чтобы вызвать визит, загрузите игру.)</AnimaPilgrims_NotInGame>
+<AnimaPilgrims_ReturnText>Группа паломников из племени пришла поклониться древу души. Человек в группе: {0}. Из них уже бывали здесь: {2}.\n\nОни останутся поблизости и будут молиться древу. Примерный срок пребывания в днях: {1}.</AnimaPilgrims_ReturnText>
+  <AnimaPilgrims_ReturnElder>Как и прежде, группу ведёт старейшина {0}.</AnimaPilgrims_ReturnElder>
+  <AnimaPilgrims_ReturnNewElder>Теперь группу ведёт новый старейшина: {0}.</AnimaPilgrims_ReturnNewElder>
+  <AnimaPilgrims_ElderName>Старейшина {0}</AnimaPilgrims_ElderName>
+  <AnimaPilgrims_Story1Label>Голос в древе</AnimaPilgrims_Story1Label>
+  <AnimaPilgrims_Story1Text>{0} внезапно поднимает голову посреди молитвы. Из древа раздался голос.\n\n«Он знает моё имя. Душа мира благословила нас».\n\nПаломники плачут от радости.</AnimaPilgrims_Story1Text>
+  <AnimaPilgrims_Story2Label>Странный сон</AnimaPilgrims_Story2Label>
+  <AnimaPilgrims_Story2Text>{0} касается древа, медлит и тихо произносит:\n\n«Во сне голос пришёл снова. Но там не было леса. Только бесконечные машины и звёзды. Это тоже душа мира?»\n\nНикто из паломников не смог ответить.</AnimaPilgrims_Story2Text>
+  <AnimaPilgrims_Reward1>{0} оставляет ещё и связку целебных трав. «Мы придём снова».</AnimaPilgrims_Reward1>
+  <AnimaPilgrims_Reward2>{0} долго смотрит на ваших людей, прежде чем отвернуться. «Голос увидел и вас. Возможно, вам будут сниться сны».</AnimaPilgrims_Reward2>
+  <AnimaPilgrims_ForesightLabel>Вещий сон</AnimaPilgrims_ForesightLabel>
+  <AnimaPilgrims_ForesightText>{0} видит яркий сон: голос из древа души и вооружённые люди, идущие к поселению.\n\nКазалось, что это случится завтра.</AnimaPilgrims_ForesightText>
+<AnimaPilgrims_HuntersLabel>Преследуемые паломники</AnimaPilgrims_HuntersLabel>
+  <AnimaPilgrims_HuntersText>Пираты фракции «{0}» пришли сюда по следам паломников.\n\nПаломники берутся за оружие. «Они нашли нас».</AnimaPilgrims_HuntersText>
+  <AnimaPilgrims_HuntersFlee>Пираты, преследовавшие паломников, бегут.</AnimaPilgrims_HuntersFlee>
+  <AnimaPilgrims_HuntersFailed>Преследователи не могут прийти. На этой карте должны быть паломники, а в мире — враждебная фракция пиратов.</AnimaPilgrims_HuntersFailed>
+  <AnimaPilgrims_Story1TextAgain>{0} внезапно поднимает голову посреди молитвы. Из древа раздался голос.\n\n«Он говорил о ком-то по имени {1}. Сказал, что {1} в добром здравии. Кто это?»\n\nПаломники называют это благословением и ликуют.</AnimaPilgrims_Story1TextAgain>
+  <AnimaPilgrims_Story2TextAgain>{0} касается древа, медлит и тихо произносит:\n\n«Мне снились машины и звёзды. Среди них кто-то стоял и назвал своё имя: {1}. На лице была улыбка, но глаза были из света».\n\nНикто из паломников не смог ответить.</AnimaPilgrims_Story2TextAgain>
+  <AnimaPilgrims_Story3Label>Расколотая вера</AnimaPilgrims_Story3Label>
+  <AnimaPilgrims_Story3Text>Паломники спорят на повышенных тонах. {0} пытается их успокоить, но некоторые уже повернулись к древу спиной.\n\n«А если это не душа мира? Чему же мы молились всё это время?»\n\nОни отказываются молиться.</AnimaPilgrims_Story3Text>
+  <AnimaPilgrims_Story3TextAgain>Паломники спорят на повышенных тонах. {0} пытается их успокоить, но некоторые уже повернулись к древу спиной.\n\n«Здесь уже молились до нас. Помните имя {1}? Больше этого человека никто не видел. Разве это было благословение?»\n\nОни отказываются молиться.</AnimaPilgrims_Story3TextAgain>
+  <AnimaPilgrims_Story4Label>Голос доходит</AnimaPilgrims_Story4Label>
+  <AnimaPilgrims_Story4Text>{0} останавливается и смотрит в сторону древа души. Из пустоты кто-то отчётливо позвал.\n\nГолос был ласковым и знал об этом месте всё. Он задал лишь один вопрос.\n\n«Ты там счастливо живёшь?»</AnimaPilgrims_Story4Text>
+  <AnimaPilgrims_Story4TextAgain>{0} останавливается и смотрит в сторону древа души. Из пустоты кто-то отчётливо позвал.\n\nЭто был голос человека, исчезнувшего у древа. Его имя — {1}. Или же это было нечто, научившееся говорить точно так же.\n\n«Ты там счастливо живёшь?»</AnimaPilgrims_Story4TextAgain>
+  <AnimaPilgrims_Story5Label>Последний сон</AnimaPilgrims_Story5Label>
+  <AnimaPilgrims_Story5Text>{0} не отходит от древа с тех пор, как сон прервался перед рассветом.\n\n«Меня спросили, хочу ли я пойти следом. Я до сих пор не знаю, что это. Душа мира или нечто, мыслящее среди звёзд. Но мне больше не страшно».</AnimaPilgrims_Story5Text>
+  <AnimaPilgrims_Story5TextAgain>{0} не отходит от древа с тех пор, как сон прервался перед рассветом.\n\n«В конце сна меня ждали. Это {1}. На мой вопрос, душа ли это мира, ответа не было. Только протянутая рука».</AnimaPilgrims_Story5TextAgain>
+  <AnimaPilgrims_Story5Archonexus>Во сне возвышалось огромное сооружение из тёмного металла, гудящее от мыслей. Казалось, оно ждёт, когда его кто-нибудь найдёт.</AnimaPilgrims_Story5Archonexus>
+  <AnimaPilgrims_JoinLabel>Паломник просит остаться</AnimaPilgrims_JoinLabel>
+  <AnimaPilgrims_JoinText>{0} бросает сборы и приходит к вам.\n\n«Я больше не могу молиться этому древу. Если вы меня примете, я хочу жить здесь».\n\nЕсли не ответить до ухода паломников, {0} уйдёт вместе с ними.</AnimaPilgrims_JoinText>
+  <AnimaPilgrims_JoinAccept>Принять</AnimaPilgrims_JoinAccept>
+  <AnimaPilgrims_Reward4>{0} оставляет ещё и нейроформер пси-связи. «Для того, кто слышит голос».</AnimaPilgrims_Reward4>
+  <AnimaPilgrims_Reward5>Затем {0} с улыбкой исчезает в сиянии. На этом месте осталось то, что не под силу создать человеческим рукам: {1}.\n\nПаломники склонили головы. Никто из них не смог сказать, где теперь {0}.</AnimaPilgrims_Reward5>
+  <AnimaPilgrims_FinaleOmenLabel>Древо души дрожит</AnimaPilgrims_FinaleOmenLabel>
+  <AnimaPilgrims_FinaleOmenText>Древо души дрожит, хотя ветра нет. Старейшина {0} кладёт руку на кору и тихо произносит:\n\n«Те, кто охотится на нас, уже близко. Древо чувствует их шаги».\n\nПримерно через 3 часа придут пираты, чтобы сорвать сегодняшний ночной ритуал. Самое время собрать людей и позвать на помощь.</AnimaPilgrims_FinaleOmenText>
+  <AnimaPilgrims_FinaleOmenFailed>Предупреждение не может начаться. На этой карте должны находиться паломники и тот, кто способен провести ритуал, а также должна существовать враждебная фракция пиратов.</AnimaPilgrims_FinaleOmenFailed>
+  <AnimaPilgrims_FinaleStartLabel>Последний ритуал</AnimaPilgrims_FinaleStartLabel>
+  <AnimaPilgrims_FinaleStartText>Наступила ночь, и паломники молча собираются вокруг древа души. Старейшина {0} идёт к древу, не оглядываясь.\n\n«Сегодня ночью я дам ответ».</AnimaPilgrims_FinaleStartText>
+  <AnimaPilgrims_FinaleRaidLabel>Ритуал под угрозой</AnimaPilgrims_FinaleRaidLabel>
+  <AnimaPilgrims_FinaleRaidText>Пираты фракции «{0}» пришли большими силами, чтобы сорвать ритуал.\n\nСтарейшина {1} не прекращает молиться. Если старейшина падёт или древо сгорит, ритуал будет сорван.</AnimaPilgrims_FinaleRaidText>
+  <AnimaPilgrims_FinaleDoneLabel>В сияние</AnimaPilgrims_FinaleDoneLabel>
+  <AnimaPilgrims_FinaleDoneText>С тёмного неба опустился столп света, и старейшина {0} медленно поднимается над землёй.</AnimaPilgrims_FinaleDoneText>
+  <AnimaPilgrims_FinaleGift>Паломники оставили у древа малую деревянную скульптуру. Некоторое время они будут нести там стражу, а затем уйдут.</AnimaPilgrims_FinaleGift>
+  <AnimaPilgrims_FinaleFailed>Последний ритуал прерван. Паломники готовятся уйти.</AnimaPilgrims_FinaleFailed>
+  <AnimaPilgrims_FinaleNowFailed>Последний ритуал не может начаться. На этой карте должны находиться паломники и тот, кто способен провести ритуал.</AnimaPilgrims_FinaleNowFailed>
+</LanguageData>

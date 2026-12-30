@@ -7,6 +7,7 @@
 | 네임스페이스 | `AnimaPilgrims` |
 | 프로젝트 | `Source/AnimaPilgrims/AnimaPilgrims.1.7.csproj` (`net10.0`) |
 | 배포 폴더 | `Build/AnimaPilgrims/` (About, 1.7/Defs, 1.7/Assemblies, Languages) |
+| 언어 | 영어, 한국어, 중국어 간체·러시아어(2026-12-30, 용어는 게임 공식 언어 파일 기준, 러시아어는 `{0}`을 주격 자리에만 씀) |
 
 ## 빌드
 

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <FrontierRaids_EndingRaidMarker.label>большой отряд налётчиков</FrontierRaids_EndingRaidMarker.label>
+  <FrontierRaids_EndingRaidMarker.description>Большой отряд налётчиков, привлечённый слухами о том, что вы близки к своей конечной цели. Он движется к вашему поселению.</FrontierRaids_EndingRaidMarker.description>
+  <FrontierRaids_ExtortionRaidMarker.label>карательный отряд</FrontierRaids_ExtortionRaidMarker.label>
+  <FrontierRaids_ExtortionRaidMarker.description>Налётчики, идущие наказать ваше поселение за отказ выполнить их требование.</FrontierRaids_ExtortionRaidMarker.description>
+</LanguageData>

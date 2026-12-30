@@ -50,6 +50,7 @@ Def: `Build/FrontierRaids/1.7/Defs/IncidentDefs/FrontierRaids_Incidents.xml` (�
 | `Build/FrontierRaids/Languages/English/Keyed/FrontierRaids.xml` | 영문 키: 설정 창(`FrontierRaids_SettingsDesc1/2`, `FireNow`, `DlcRequired`, `Off`), 메시지(`RaidFired`, `RaidFailed`), 편지 추가 문구(`FrontierRaids_LetterExtra_{defName}`) |
 | `Build/FrontierRaids/Languages/Korean (한국어)/Keyed/FrontierRaids.xml` | 같은 키의 한글 |
 | `Build/FrontierRaids/Languages/Korean (한국어)/DefInjected/IncidentDef/`, `FactionDef/` | 습격·세력 Def의 한글 label/description 등 (Def XML 자체는 영문) |
+| `Build/FrontierRaids/Languages/ChineseSimplified (简体中文)/`, `Russian (Русский)/` | 중국어 간체·러시아어(2026-12-30). 파일 구성은 한글과 같고, 용어는 게임 공식 언어 파일을 따름. 러시아어는 인물 성별·격 변화를 피하려고 `{0}`을 주격 자리에만 씀 |
 
 편지 추가 문구는 `IncidentWorker_FrontierRaid.GetLetterText`가 키를 찾고, 키가 없으면 XML `letterExtraText`를 씁니다.
 

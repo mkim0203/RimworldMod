@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <FrontierRaids_PirateGravEngine.label>пиратский гравидвигатель</FrontierRaids_PirateGravEngine.label>
+  <FrontierRaids_PirateGravEngine.description>Гравидвигатель корабля нелегальных торговцев. Он заблокирован для всех, кроме экипажа, и разваливается, когда экипажа не остаётся.</FrontierRaids_PirateGravEngine.description>
+  <FrontierRaids_PiratePilotConsole.label>пиратский пульт пилота</FrontierRaids_PiratePilotConsole.label>
+  <FrontierRaids_PiratePilotConsole.description>Пульт пилота гравикорабля нелегальных торговцев. Он заблокирован для всех, кроме экипажа.</FrontierRaids_PiratePilotConsole.description>
+  <FrontierRaids_PirateFuelTank.label>пиратский топливный бак</FrontierRaids_PirateFuelTank.label>
+  <FrontierRaids_PirateFuelTank.description>Топливный бак гравикорабля нелегальных торговцев. Всё топливо вытекло при аварийной посадке.</FrontierRaids_PirateFuelTank.description>
+</LanguageData>
