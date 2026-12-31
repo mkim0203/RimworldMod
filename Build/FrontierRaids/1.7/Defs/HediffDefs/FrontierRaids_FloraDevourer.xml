@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 습격 24: 포식 광기. 2일(120000틱) 뒤 사라짐. 수치는 Biotech 유전자와 같음(Biotech 없이도 동작). 그 밖의 제거 조건은 Hediff_DevouringFrenzy -->
+  <!-- 2027-01-01 사용자 결정으로 네 효과만: 매우 빠름 MoveSpeed, 통증 감소 painFactor, 저지불가 StaggerDurationFactor, 건장함 IncomingDamageFactor -->
+  <HediffDef>
+    <defName>FrontierRaids_DevouringFrenzy</defName>
+    <label>devouring frenzy</label>
+    <description>A maddening hunger that has temporarily changed the body. When it passes, the strength it brought vanishes with it.</description>
+    <hediffClass>FrontierRaids.Hediff_DevouringFrenzy</hediffClass>
+    <defaultLabelColor>(0.6, 0.8, 0.3)</defaultLabelColor>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>120000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <painFactor>0.5</painFactor>
+        <statOffsets>
+          <MoveSpeed>0.4</MoveSpeed>
+        </statOffsets>
+        <statFactors>
+          <StaggerDurationFactor>0</StaggerDurationFactor>
+          <IncomingDamageFactor>0.75</IncomingDamageFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+</Defs>

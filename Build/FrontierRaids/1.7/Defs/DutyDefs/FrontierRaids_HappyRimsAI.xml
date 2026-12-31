@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 습격 27: 들어온 자리에서 맥주를 마시고 어슬렁거림. 가까이 온 폰만 상대함 -->
+  <DutyDef>
+    <defName>FrontierRaids_DrinkBeer</defName>
+    <alwaysShowWeapon>true</alwaysShowWeapon>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="FrontierRaids.JobGiver_GuardDuplicators">
+          <targetAcquireRadius>15</targetAcquireRadius>
+          <targetKeepRadius>18</targetKeepRadius>
+        </li>
+        <li Class="FrontierRaids.JobGiver_DrinkRaidBeer" />
+        <li Class="ThinkNode_ForbidOutsideFlagRadius">
+          <maxDistToSquadFlag>16</maxDistToSquadFlag>
+          <subNodes>
+            <li Class="ThinkNode_Subtree">
+              <treeDef>SatisfyVeryUrgentNeeds</treeDef>
+            </li>
+          </subNodes>
+        </li>
+        <li Class="JobGiver_WanderNearDutyLocation">
+          <wanderRadius>8</wanderRadius>
+          <locomotionUrgencyOutsideRadius>Jog</locomotionUrgencyOutsideRadius>
+        </li>
+        <li Class="JobGiver_Idle" />
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+</Defs>

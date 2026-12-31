@@ -224,4 +224,111 @@
     </raidCommonalityFromPointsCurve>
   </FactionDef>
 
+  <!-- 습격 24 전용 숨은 중립 부족(2026-12-31). 게임에 하나만 만들어 재사용하고, 올 때마다 플레이어와 중립으로 되돌립니다. -->
+  <FactionDef ParentName="TribeBase">
+    <defName>FrontierRaids_FloraDevourers</defName>
+    <label>ravenous devourers</label>
+    <description>Wandering tribespeople who reject all growing things and devour every plant in their path.</description>
+    <fixedName>Ravenous Devourers</fixedName>
+    <pawnSingular>ravenous devourer</pawnSingular>
+    <pawnsPlural>ravenous devourers</pawnsPlural>
+    <requiredCountAtGameStart>0</requiredCountAtGameStart>
+    <maxConfigurableAtWorldCreation>0</maxConfigurableAtWorldCreation>
+    <settlementGenerationWeight>0</settlementGenerationWeight>
+    <displayInFactionSelection>false</displayInFactionSelection>
+    <hidden>true</hidden>
+    <humanlikeFaction>true</humanlikeFaction>
+    <permanentEnemy>false</permanentEnemy>
+    <mustStartOneEnemy>false</mustStartOneEnemy>
+    <autoFlee>false</autoFlee>
+    <canSiege>false</canSiege>
+    <canStageAttacks>false</canStageAttacks>
+    <basicMemberKind>Tribal_Archer</basicMemberKind>
+    <generateNewLeaderFromMapMembersOnly>true</generateNewLeaderFromMapMembersOnly>
+    <allowedArrivalTemperatureRange>-200~200</allowedArrivalTemperatureRange>
+    <xenotypeSet>
+      <!-- 나머지 30%는 일반인. 이 세력은 습격 24에만 쓰입니다. -->
+      <xenotypeChances>
+        <Neanderthal MayRequire="Ludeon.RimWorld.Biotech">0.1</Neanderthal>
+        <Impid MayRequire="Ludeon.RimWorld.Biotech">0.1</Impid>
+        <Yttakin MayRequire="Ludeon.RimWorld.Biotech">0.1</Yttakin>
+        <Pigskin MayRequire="Ludeon.RimWorld.Biotech">0.1</Pigskin>
+        <Dirtmole MayRequire="Ludeon.RimWorld.Biotech">0.1</Dirtmole>
+        <Waster MayRequire="Ludeon.RimWorld.Biotech">0.1</Waster>
+        <Hussar MayRequire="Ludeon.RimWorld.Biotech">0.1</Hussar>
+      </xenotypeChances>
+    </xenotypeSet>
+    <colorSpectrum>
+      <li>(0.45, 0.55, 0.2)</li>
+    </colorSpectrum>
+    <raidCommonalityFromPointsCurve Inherit="False">
+      <points>
+        <li>(0, 0)</li>
+      </points>
+    </raidCommonalityFromPointsCurve>
+  </FactionDef>
+
+  <!-- 습격 25 전용 숨은 중립 세력(2026-12-31). 게임에 하나만 만들어 재사용하고, 올 때마다 플레이어와 중립으로 되돌립니다. -->
+  <FactionDef ParentName="OutlanderFactionBase">
+    <defName>FrontierRaids_Poachers</defName>
+    <label>poachers</label>
+    <description>Wandering hunters who strip the land of its animals and haul the carcasses away to sell.</description>
+    <fixedName>Poachers</fixedName>
+    <pawnSingular>poacher</pawnSingular>
+    <pawnsPlural>poachers</pawnsPlural>
+    <requiredCountAtGameStart>0</requiredCountAtGameStart>
+    <maxConfigurableAtWorldCreation>0</maxConfigurableAtWorldCreation>
+    <settlementGenerationWeight>0</settlementGenerationWeight>
+    <displayInFactionSelection>false</displayInFactionSelection>
+    <hidden>true</hidden>
+    <humanlikeFaction>true</humanlikeFaction>
+    <permanentEnemy>false</permanentEnemy>
+    <mustStartOneEnemy>false</mustStartOneEnemy>
+    <autoFlee>false</autoFlee>
+    <canSiege>false</canSiege>
+    <canStageAttacks>false</canStageAttacks>
+    <basicMemberKind>Villager</basicMemberKind>
+    <leaderTitle>leader</leaderTitle>
+    <generateNewLeaderFromMapMembersOnly>true</generateNewLeaderFromMapMembersOnly>
+    <allowedArrivalTemperatureRange>-200~200</allowedArrivalTemperatureRange>
+    <colorSpectrum>
+      <li>(0.5, 0.35, 0.2)</li>
+    </colorSpectrum>
+    <raidCommonalityFromPointsCurve Inherit="False">
+      <points>
+        <li>(0, 0)</li>
+      </points>
+    </raidCommonalityFromPointsCurve>
+  </FactionDef>
+
+  <!-- 습격 26 전용 숨은 중립 부족(2026-12-31). 동물 사상(Ideology)을 가집니다. 게임에 하나만 만들어 재사용하고, 올 때마다 플레이어와 중립으로 되돌립니다. -->
+  <FactionDef ParentName="TribeBase">
+    <defName>FrontierRaids_ThrumboTribe</defName>
+    <label>thrumbo tribe</label>
+    <description>Wandering tribespeople who live alongside thrumbos and treat them as family.</description>
+    <fixedName>Thrumbo Tribe</fixedName>
+    <requiredCountAtGameStart>0</requiredCountAtGameStart>
+    <maxConfigurableAtWorldCreation>0</maxConfigurableAtWorldCreation>
+    <settlementGenerationWeight>0</settlementGenerationWeight>
+    <displayInFactionSelection>false</displayInFactionSelection>
+    <hidden>true</hidden>
+    <humanlikeFaction>true</humanlikeFaction>
+    <permanentEnemy>false</permanentEnemy>
+    <mustStartOneEnemy>false</mustStartOneEnemy>
+    <canSiege>false</canSiege>
+    <canStageAttacks>false</canStageAttacks>
+    <basicMemberKind>Tribal_Archer</basicMemberKind>
+    <generateNewLeaderFromMapMembersOnly>true</generateNewLeaderFromMapMembersOnly>
+    <requiredMemes>
+      <li MayRequire="Ludeon.RimWorld.Ideology">AnimalPersonhood</li>
+    </requiredMemes>
+    <colorSpectrum>
+      <li>(0.85, 0.85, 0.75)</li>
+    </colorSpectrum>
+    <raidCommonalityFromPointsCurve Inherit="False">
+      <points>
+        <li>(0, 0)</li>
+      </points>
+    </raidCommonalityFromPointsCurve>
+  </FactionDef>
 </Defs>

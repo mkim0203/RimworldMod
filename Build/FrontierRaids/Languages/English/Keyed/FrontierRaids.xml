@@ -136,4 +136,30 @@
   <FrontierRaids_HumanMechInspectLeft>Leaves in: {0}</FrontierRaids_HumanMechInspectLeft>
   <FrontierRaids_HumanMechFailActive>There is already a tormented cyborg on this map.</FrontierRaids_HumanMechFailActive>
   <FrontierRaids_HumanMechFailNoSpot>There must be open, explored ground at least 35 tiles from your buildings. This raid cannot happen in a vacuum.</FrontierRaids_HumanMechFailNoSpot>
+
+  <FrontierRaids_FloraDevourersLetterLabel>Ravenous devourers</FrontierRaids_FloraDevourersLetterLabel>
+  <FrontierRaids_FloraDevourersLetterText>Predators driven mad by hunger have arrived.</FrontierRaids_FloraDevourersLetterText>
+  <FrontierRaids_FloraDevourersIndoor>The ravenous devourers are coming for your indoor crops!</FrontierRaids_FloraDevourersIndoor>
+  <FrontierRaids_FloraDevourersProvoked>The ravenous devourers have been provoked and are eating even more ravenously!</FrontierRaids_FloraDevourersProvoked>
+  <FrontierRaids_FloraDevourersFailActive>There are already ravenous devourers on this map.</FrontierRaids_FloraDevourersFailActive>
+  <FrontierRaids_FloraDevourersFailNoPlants>There must be enough plants to eat on the map. This raid cannot happen in a vacuum.</FrontierRaids_FloraDevourersFailNoPlants>
+
+  <FrontierRaids_PoachersLetterLabel>Poachers</FrontierRaids_PoachersLetterLabel>
+  <FrontierRaids_PoachersLetterText>A band of poachers has arrived with pack muffalos to hunt the animals around here.</FrontierRaids_PoachersLetterText>
+  <FrontierRaids_PoachersTameHunt>The poachers have started going after your tamed animals!</FrontierRaids_PoachersTameHunt>
+  <FrontierRaids_PoachersProvoked>The poachers have been provoked and are now hostile!</FrontierRaids_PoachersProvoked>
+  <FrontierRaids_PoachersFailActive>There are already poachers around.</FrontierRaids_PoachersFailActive>
+  <FrontierRaids_PoachersFailNoAnimals>There must be enough wild animals on the map. This raid cannot happen in a vacuum.</FrontierRaids_PoachersFailNoAnimals>
+
+  <FrontierRaids_LetterExtra_FrontierRaid_HappyRims>Raiders armed with beer bottles and logs are about to throw a drinking party. They will likely charge once they have had their fill.\n\nThey will not take it kindly if you spoil the fun, but their leftover beer looks tempting.</FrontierRaids_LetterExtra_FrontierRaid_HappyRims>
+  <FrontierRaids_HappyRimsAssault>The merry raiders are charging!</FrontierRaids_HappyRimsAssault>
+  <FrontierRaids_HappyRimsFailVacuum>Merry rimfolk raids cannot happen in orbit or on asteroids.</FrontierRaids_HappyRimsFailVacuum>
+
+  <FrontierRaids_ThrumboTribeLetterLabel>Thrumbo tribe</FrontierRaids_ThrumboTribeLetterLabel>
+  <FrontierRaids_ThrumboTribeLetterText>A tribe is approaching together with thrumbos. They seem to want nothing more than a place to camp for a while.\n\nThey treat the beasts like family, so it is best not to lay a hand on either. Rumors of thrumbos also travel fast.</FrontierRaids_ThrumboTribeLetterText>
+  <FrontierRaids_ThrumboTribeProvoked>The thrumbo tribe is fighting back together with its thrumbos!</FrontierRaids_ThrumboTribeProvoked>
+  <FrontierRaids_ThrumboHuntersLabel>Thrumbo hunters</FrontierRaids_ThrumboHuntersLabel>
+  <FrontierRaids_ThrumboHuntersText>{0} has come for the thrumbos. Their eyes are on the beasts, but they will not spare anyone who gets in the way.</FrontierRaids_ThrumboHuntersText>
+  <FrontierRaids_ThrumboTribeFailActive>The thrumbo tribe is already visiting.</FrontierRaids_ThrumboTribeFailActive>
+  <FrontierRaids_ThrumboTribeFailPlace>The outdoor temperature must be bearable for people. This raid cannot happen in a vacuum.</FrontierRaids_ThrumboTribeFailPlace>
 </LanguageData>

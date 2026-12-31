@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 습격 24: 먹을 풀·나무(2일째부터 작물 먼저, 공격받은 뒤에는 정착지 음식 먼저)를 찾아 먹고, 없으면 배회 -->
+  <DutyDef>
+    <defName>FrontierRaids_DevourFlora</defName>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="FrontierRaids.JobGiver_DevourFlora" />
+        <li Class="JobGiver_WanderAnywhere">
+          <maxDanger>Some</maxDanger>
+        </li>
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+
+  <JobDef>
+    <defName>FrontierRaids_DevourPlant</defName>
+    <driverClass>FrontierRaids.JobDriver_DevourPlant</driverClass>
+    <reportString>devouring TargetA.</reportString>
+    <checkOverrideOnDamage>Never</checkOverrideOnDamage>
+    <alwaysShowWeapon>false</alwaysShowWeapon>
+  </JobDef>
+
+  <JobDef>
+    <defName>FrontierRaids_DevourFood</defName>
+    <driverClass>FrontierRaids.JobDriver_DevourFood</driverClass>
+    <reportString>stealing and eating TargetA.</reportString>
+    <checkOverrideOnDamage>Never</checkOverrideOnDamage>
+    <alwaysShowWeapon>false</alwaysShowWeapon>
+  </JobDef>
+</Defs>

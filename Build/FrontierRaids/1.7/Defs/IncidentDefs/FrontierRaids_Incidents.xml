@@ -357,4 +357,63 @@
     </modExtensions>
   </IncidentDef>
 
+  <!-- 습격 24 (2026-12-31): 굶주린 포식자 -->
+  <IncidentDef ParentName="FrontierRaidBase">
+    <defName>FrontierRaid_FloraDevourers</defName>
+    <label>ravenous devourers</label>
+    <description>Strange tribespeople arrive and devour every plant they can find.</description>
+    <workerClass>FrontierRaids.IncidentWorker_RaidFloraDevourers</workerClass>
+    <modExtensions>
+      <li Class="FrontierRaids.FrontierRaidExtension">
+        <raidNumber>24</raidNumber>
+        <endingDay7Candidate>false</endingDay7Candidate>
+        <allowDuringEnding>false</allowDuringEnding>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- 습격 25 (2026-12-31): 밀렵꾼 -->
+  <IncidentDef ParentName="FrontierRaidBase">
+    <defName>FrontierRaid_Poachers</defName>
+    <label>poachers</label>
+    <description>Poachers arrive with pack muffalos to hunt the animals in the area.</description>
+    <workerClass>FrontierRaids.IncidentWorker_RaidPoachers</workerClass>
+    <modExtensions>
+      <li Class="FrontierRaids.FrontierRaidExtension">
+        <raidNumber>25</raidNumber>
+        <endingDay7Candidate>false</endingDay7Candidate>
+        <allowDuringEnding>false</allowDuringEnding>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- 습격 27 (2026-12-31): 기분좋은 림들 -->
+  <IncidentDef ParentName="FrontierRaidBase">
+    <defName>FrontierRaid_HappyRims</defName>
+    <label>merry rimfolk</label>
+    <description>Raiders armed with beer bottles and logs have a drink before the fight.</description>
+    <workerClass>FrontierRaids.IncidentWorker_RaidHappyRims</workerClass>
+    <modExtensions>
+      <li Class="FrontierRaids.FrontierRaidExtension">
+        <raidNumber>27</raidNumber>
+        <endingDay7Candidate>false</endingDay7Candidate>
+        <allowDuringEnding>true</allowDuringEnding>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- 습격 26 (2026-12-31): 트럼보 부족 -->
+  <IncidentDef ParentName="FrontierRaidBase">
+    <defName>FrontierRaid_ThrumboTribe</defName>
+    <label>thrumbo tribe</label>
+    <description>A tribe that lives with thrumbos camps near your colony. Others have their eyes on the thrumbos.</description>
+    <workerClass>FrontierRaids.IncidentWorker_RaidThrumboTribe</workerClass>
+    <modExtensions>
+      <li Class="FrontierRaids.FrontierRaidExtension">
+        <raidNumber>26</raidNumber>
+        <endingDay7Candidate>false</endingDay7Candidate>
+        <allowDuringEnding>false</allowDuringEnding>
+      </li>
+    </modExtensions>
+  </IncidentDef>
 </Defs>

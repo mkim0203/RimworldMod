@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 습격 25: 사람 = 가까운 적과 교전(사냥꾼·호위) > 사체 싣기(운반자) > 같은 조의 사냥감 공격(사냥꾼) > 머팔로 곁에서 대기(호위는 사냥꾼을 따라다님) -->
+  <DutyDef>
+    <defName>FrontierRaids_Poach</defName>
+    <alwaysShowWeapon>true</alwaysShowWeapon>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="FrontierRaids.JobGiver_PoacherFight">
+          <targetAcquireRadius>25</targetAcquireRadius>
+          <targetKeepRadius>30</targetKeepRadius>
+        </li>
+        <li Class="FrontierRaids.JobGiver_LoadPoachedCorpse" />
+        <li Class="FrontierRaids.JobGiver_PoachHunt" />
+        <li Class="FrontierRaids.JobGiver_PoacherFollow" />
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+
+  <!-- 습격 25: 짐 싣는 머팔로 = 사체나 사냥꾼 곁으로 이동 -->
+  <DutyDef>
+    <defName>FrontierRaids_PoacherMuffalo</defName>
+    <thinkNode Class="FrontierRaids.JobGiver_PoacherFollow" />
+  </DutyDef>
+
+  <JobDef>
+    <defName>FrontierRaids_LoadPoachedCorpse</defName>
+    <driverClass>FrontierRaids.JobDriver_LoadPoachedCorpse</driverClass>
+    <reportString>loading TargetA onto TargetB.</reportString>
+    <alwaysShowWeapon>false</alwaysShowWeapon>
+  </JobDef>
+</Defs>

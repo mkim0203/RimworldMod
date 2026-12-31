@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 습격 26: 야영하는 부족민 = 가까운 적과 교전 > 모닥불 > 가져온 페미컨 먹기 > 야영지 근처 음식 > 잠 > 모닥불 곁 배회 -->
+  <DutyDef>
+    <defName>FrontierRaids_ThrumboCampPeople</defName>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="JobGiver_AIDefendPoint">
+          <targetAcquireRadius>45</targetAcquireRadius>
+          <targetKeepRadius>50</targetKeepRadius>
+        </li>
+        <li Class="FrontierRaids.JobGiver_ThrumboCampfire" />
+        <li Class="FrontierRaids.JobGiver_EatCarriedPemmican" />
+        <li Class="ThinkNode_ForbidOutsideFlagRadius">
+          <maxDistToSquadFlag>25</maxDistToSquadFlag>
+          <subNodes>
+            <li Class="JobGiver_GetFood">
+              <minCategory>UrgentlyHungry</minCategory>
+            </li>
+          </subNodes>
+        </li>
+        <li Class="JobGiver_GetRest">
+          <minCategory>Tired</minCategory>
+        </li>
+        <li Class="JobGiver_WanderNearDutyLocation">
+          <wanderRadius>6</wanderRadius>
+        </li>
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+
+  <!-- 습격 26: 야영하는 트럼보 = 가까운 적과 교전 > 야영지 근처에서 먹기·자기 > 배회 -->
+  <DutyDef>
+    <defName>FrontierRaids_ThrumboCampAnimals</defName>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="JobGiver_AIDefendPoint">
+          <targetAcquireRadius>45</targetAcquireRadius>
+          <targetKeepRadius>50</targetKeepRadius>
+        </li>
+        <li Class="ThinkNode_ForbidOutsideFlagRadius">
+          <maxDistToSquadFlag>25</maxDistToSquadFlag>
+          <subNodes>
+            <li Class="ThinkNode_Subtree">
+              <treeDef>SatisfyBasicNeeds</treeDef>
+            </li>
+          </subNodes>
+        </li>
+        <li Class="JobGiver_WanderNearDutyLocation">
+          <wanderRadius>12</wanderRadius>
+        </li>
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+
+  <!-- 습격 26: 사냥 세력 = 교전(트럼보·부족 우선) > 트럼보에게 이동 > 배회 -->
+  <DutyDef>
+    <defName>FrontierRaids_HuntThrumbo</defName>
+    <alwaysShowWeapon>true</alwaysShowWeapon>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="JobGiver_TakeCombatEnhancingDrug">
+          <onlyIfInDanger>true</onlyIfInDanger>
+        </li>
+        <li Class="FrontierRaids.JobGiver_ThrumboHunterFight">
+          <targetAcquireRadius>65</targetAcquireRadius>
+          <targetKeepRadius>72</targetKeepRadius>
+        </li>
+        <li Class="FrontierRaids.JobGiver_ThrumboHunterAdvance" />
+        <li Class="JobGiver_WanderAnywhere">
+          <maxDanger>Deadly</maxDanger>
+        </li>
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+
+  <JobDef>
+    <defName>FrontierRaids_LightCampfire</defName>
+    <driverClass>FrontierRaids.JobDriver_LightThrumboCampfire</driverClass>
+    <reportString>lighting a campfire.</reportString>
+  </JobDef>
+</Defs>

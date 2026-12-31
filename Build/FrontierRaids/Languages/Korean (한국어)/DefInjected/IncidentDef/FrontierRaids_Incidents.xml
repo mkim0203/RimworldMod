@@ -56,4 +56,16 @@
   <FrontierRaid_Duplicator.description>정착민을 복제하는 복제술사가 호락스 광신도와 함께 나타납니다.</FrontierRaid_Duplicator.description>
   <FrontierRaid_HumanMech.label>고통의 기계인간</FrontierRaid_HumanMech.label>
   <FrontierRaid_HumanMech.description>기계로 개조된 인간이 정착지 밖에 잠든 채 나타납니다. 기지 가치 10만 이상에서 발생합니다.</FrontierRaid_HumanMech.description>
+
+  <FrontierRaid_FloraDevourers.label>굶주린 포식자</FrontierRaid_FloraDevourers.label>
+  <FrontierRaid_FloraDevourers.description>이상한 부족민들이 나타나 보이는 식물을 모조리 먹어 치웁니다.</FrontierRaid_FloraDevourers.description>
+
+  <FrontierRaid_Poachers.label>밀렵꾼</FrontierRaid_Poachers.label>
+  <FrontierRaid_Poachers.description>밀렵꾼들이 짐 싣는 머팔로를 끌고 와 일대의 동물을 사냥합니다.</FrontierRaid_Poachers.description>
+
+  <FrontierRaid_HappyRims.label>기분좋은 림들</FrontierRaid_HappyRims.label>
+  <FrontierRaid_HappyRims.description>맥주병과 통나무를 든 습격자들이 싸우기 전에 술판을 벌입니다.</FrontierRaid_HappyRims.description>
+
+  <FrontierRaid_ThrumboTribe.label>트럼보 부족</FrontierRaid_ThrumboTribe.label>
+  <FrontierRaid_ThrumboTribe.description>트럼보와 함께 사는 부족이 정착지 근처에서 야영합니다. 트럼보를 노리는 자들도 있습니다.</FrontierRaid_ThrumboTribe.description>
 </LanguageData>

@@ -12,6 +12,7 @@ namespace FrontierRaids
     {
         public static void Prefix(Pawn p)
         {
+            Hediff_BeerCourage.RemoveFrom(p); // 습격 27: 설정과 상관없이 맵을 떠나면 술기운 버프를 지움
             GameComponent_RaidEffects.CleanIfNeeded(p);
         }
 

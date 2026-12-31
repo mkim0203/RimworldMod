@@ -56,4 +56,16 @@
   <FrontierRaid_Duplicator.description>Вместе с культистами Хоракса приходят дупликаторы, способные копировать ваших поселенцев.</FrontierRaid_Duplicator.description>
   <FrontierRaid_HumanMech.label>измученный киборг</FrontierRaid_HumanMech.label>
   <FrontierRaid_HumanMech.description>Вдали от поселения появляется спящий человек, переделанный в машину. Требуется богатство поселения не менее 100 000.</FrontierRaid_HumanMech.description>
+
+  <FrontierRaid_FloraDevourers.label>голодные пожиратели</FrontierRaid_FloraDevourers.label>
+  <FrontierRaid_FloraDevourers.description>Приходят странные дикари и пожирают все растения, какие найдут.</FrontierRaid_FloraDevourers.description>
+
+  <FrontierRaid_Poachers.label>браконьеры</FrontierRaid_Poachers.label>
+  <FrontierRaid_Poachers.description>Приходят браконьеры с вьючными муффало и охотятся на местных животных.</FrontierRaid_Poachers.description>
+
+  <FrontierRaid_HappyRims.label>весёлые гуляки</FrontierRaid_HappyRims.label>
+  <FrontierRaid_HappyRims.description>Налётчики с пивными бутылками и брёвнами выпивают перед боем.</FrontierRaid_HappyRims.description>
+
+  <FrontierRaid_ThrumboTribe.label>племя трумбо</FrontierRaid_ThrumboTribe.label>
+  <FrontierRaid_ThrumboTribe.description>Племя, живущее рядом с трумбо, разбивает лагерь возле поселения. Но на этих зверей есть и другие охотники.</FrontierRaid_ThrumboTribe.description>
 </LanguageData>

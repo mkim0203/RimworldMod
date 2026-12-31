@@ -136,4 +136,30 @@
   <FrontierRaids_HumanMechInspectLeft>До исчезновения: {0}</FrontierRaids_HumanMechInspectLeft>
   <FrontierRaids_HumanMechFailActive>На этой карте уже есть измученный киборг.</FrontierRaids_HumanMechFailActive>
   <FrontierRaids_HumanMechFailNoSpot>Нужен разведанный свободный участок под открытым небом не ближе 35 клеток от ваших построек. Этот налёт невозможен в вакууме.</FrontierRaids_HumanMechFailNoSpot>
+
+  <FrontierRaids_FloraDevourersLetterLabel>Голодные пожиратели</FrontierRaids_FloraDevourersLetterLabel>
+  <FrontierRaids_FloraDevourersLetterText>Прибыли хищники, обезумевшие от голода.</FrontierRaids_FloraDevourersLetterText>
+  <FrontierRaids_FloraDevourersIndoor>Голодные пожиратели идут за урожаем в ваших помещениях!</FrontierRaids_FloraDevourersIndoor>
+  <FrontierRaids_FloraDevourersProvoked>Голодные пожиратели разозлились и едят ещё яростнее!</FrontierRaids_FloraDevourersProvoked>
+  <FrontierRaids_FloraDevourersFailActive>На этой карте уже есть голодные пожиратели.</FrontierRaids_FloraDevourersFailActive>
+  <FrontierRaids_FloraDevourersFailNoPlants>На карте должно быть достаточно съедобных растений. Этот налёт невозможен в вакууме.</FrontierRaids_FloraDevourersFailNoPlants>
+
+  <FrontierRaids_PoachersLetterLabel>Браконьеры</FrontierRaids_PoachersLetterLabel>
+  <FrontierRaids_PoachersLetterText>Группа браконьеров с вьючными муффало пришла охотиться на местных животных.</FrontierRaids_PoachersLetterText>
+  <FrontierRaids_PoachersTameHunt>Браконьеры принялись за ваших прирученных животных!</FrontierRaids_PoachersTameHunt>
+  <FrontierRaids_PoachersProvoked>Браконьеры разозлились и теперь враждебны!</FrontierRaids_PoachersProvoked>
+  <FrontierRaids_PoachersFailActive>Браконьеры уже здесь.</FrontierRaids_PoachersFailActive>
+  <FrontierRaids_PoachersFailNoAnimals>На карте должно быть достаточно диких животных. Этот налёт невозможен в вакууме.</FrontierRaids_PoachersFailNoAnimals>
+
+  <FrontierRaids_LetterExtra_FrontierRaid_HappyRims>Налётчики с пивными бутылками и брёвнами собираются устроить попойку. Напившись вдоволь, они, скорее всего, бросятся в атаку.\n\nЕсли испортить им веселье, они этого не простят. Зато оставшееся у них пиво выглядит заманчиво.</FrontierRaids_LetterExtra_FrontierRaid_HappyRims>
+  <FrontierRaids_HappyRimsAssault>Весёлые гуляки бросаются в атаку!</FrontierRaids_HappyRimsAssault>
+  <FrontierRaids_HappyRimsFailVacuum>Налёт весёлых гуляк невозможен на орбите и астероидах.</FrontierRaids_HappyRimsFailVacuum>
+
+  <FrontierRaids_ThrumboTribeLetterLabel>Племя трумбо</FrontierRaids_ThrumboTribeLetterLabel>
+  <FrontierRaids_ThrumboTribeLetterText>Приближается племя вместе с трумбо. Похоже, они лишь ищут место для стоянки.\n\nЭти звери для них как семья, так что лучше не трогать ни тех, ни других. Но слухи о трумбо расходятся быстро.</FrontierRaids_ThrumboTribeLetterText>
+  <FrontierRaids_ThrumboTribeProvoked>Племя трумбо даёт отпор вместе со своими зверями!</FrontierRaids_ThrumboTribeProvoked>
+  <FrontierRaids_ThrumboHuntersLabel>Охотники на трумбо</FrontierRaids_ThrumboHuntersLabel>
+  <FrontierRaids_ThrumboHuntersText>За трумбо пришла фракция: {0}. Их цель — звери, но они не пощадят никого, кто встанет на пути.</FrontierRaids_ThrumboHuntersText>
+  <FrontierRaids_ThrumboTribeFailActive>Племя трумбо уже здесь.</FrontierRaids_ThrumboTribeFailActive>
+  <FrontierRaids_ThrumboTribeFailPlace>Температура снаружи должна быть терпимой для людей. Этот налёт невозможен в вакууме.</FrontierRaids_ThrumboTribeFailPlace>
 </LanguageData>

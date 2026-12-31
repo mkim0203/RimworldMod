@@ -29,4 +29,25 @@
   <FrontierRaids_Tormented.pawnSingular>苦痛改造人</FrontierRaids_Tormented.pawnSingular>
   <FrontierRaids_Tormented.pawnsPlural>苦痛改造人</FrontierRaids_Tormented.pawnsPlural>
   <FrontierRaids_Tormented.leaderTitle>首领</FrontierRaids_Tormented.leaderTitle>
+
+  <FrontierRaids_FloraDevourers.label>饥饿吞噬者</FrontierRaids_FloraDevourers.label>
+  <FrontierRaids_FloraDevourers.description>排斥一切生长之物的流浪部落民，会吞食沿途的所有植物。</FrontierRaids_FloraDevourers.description>
+  <FrontierRaids_FloraDevourers.fixedName>饥饿吞噬者</FrontierRaids_FloraDevourers.fixedName>
+  <FrontierRaids_FloraDevourers.pawnSingular>饥饿吞噬者</FrontierRaids_FloraDevourers.pawnSingular>
+  <FrontierRaids_FloraDevourers.pawnsPlural>饥饿吞噬者</FrontierRaids_FloraDevourers.pawnsPlural>
+  <FrontierRaids_FloraDevourers.leaderTitle>酋长</FrontierRaids_FloraDevourers.leaderTitle>
+
+  <FrontierRaids_Poachers.label>偷猎者</FrontierRaids_Poachers.label>
+  <FrontierRaids_Poachers.description>四处游荡的猎人，将所到之处的动物猎杀殆尽，并把尸体运走贩卖。</FrontierRaids_Poachers.description>
+  <FrontierRaids_Poachers.fixedName>偷猎者</FrontierRaids_Poachers.fixedName>
+  <FrontierRaids_Poachers.pawnSingular>偷猎者</FrontierRaids_Poachers.pawnSingular>
+  <FrontierRaids_Poachers.pawnsPlural>偷猎者</FrontierRaids_Poachers.pawnsPlural>
+  <FrontierRaids_Poachers.leaderTitle>首领</FrontierRaids_Poachers.leaderTitle>
+
+  <FrontierRaids_ThrumboTribe.label>敲击兽部落</FrontierRaids_ThrumboTribe.label>
+  <FrontierRaids_ThrumboTribe.description>与敲击兽共同生活、视其为家人的流浪部落民。</FrontierRaids_ThrumboTribe.description>
+  <FrontierRaids_ThrumboTribe.fixedName>敲击兽部落</FrontierRaids_ThrumboTribe.fixedName>
+  <FrontierRaids_ThrumboTribe.pawnSingular>部众</FrontierRaids_ThrumboTribe.pawnSingular>
+  <FrontierRaids_ThrumboTribe.pawnsPlural>部众</FrontierRaids_ThrumboTribe.pawnsPlural>
+  <FrontierRaids_ThrumboTribe.leaderTitle>酋长</FrontierRaids_ThrumboTribe.leaderTitle>
 </LanguageData>

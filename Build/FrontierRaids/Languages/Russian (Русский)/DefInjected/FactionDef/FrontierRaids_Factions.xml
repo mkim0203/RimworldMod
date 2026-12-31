@@ -29,4 +29,25 @@
   <FrontierRaids_Tormented.pawnSingular>измученный киборг</FrontierRaids_Tormented.pawnSingular>
   <FrontierRaids_Tormented.pawnsPlural>измученные киборги</FrontierRaids_Tormented.pawnsPlural>
   <FrontierRaids_Tormented.leaderTitle>главарь</FrontierRaids_Tormented.leaderTitle>
+
+  <FrontierRaids_FloraDevourers.label>голодные пожиратели</FrontierRaids_FloraDevourers.label>
+  <FrontierRaids_FloraDevourers.description>Кочевые дикари, которые отвергают всё растущее и пожирают каждое растение на своём пути.</FrontierRaids_FloraDevourers.description>
+  <FrontierRaids_FloraDevourers.fixedName>Голодные пожиратели</FrontierRaids_FloraDevourers.fixedName>
+  <FrontierRaids_FloraDevourers.pawnSingular>голодный пожиратель</FrontierRaids_FloraDevourers.pawnSingular>
+  <FrontierRaids_FloraDevourers.pawnsPlural>голодные пожиратели</FrontierRaids_FloraDevourers.pawnsPlural>
+  <FrontierRaids_FloraDevourers.leaderTitle>вождь</FrontierRaids_FloraDevourers.leaderTitle>
+
+  <FrontierRaids_Poachers.label>браконьеры</FrontierRaids_Poachers.label>
+  <FrontierRaids_Poachers.description>Бродячие охотники, которые истребляют животных в округе и увозят туши на продажу.</FrontierRaids_Poachers.description>
+  <FrontierRaids_Poachers.fixedName>Браконьеры</FrontierRaids_Poachers.fixedName>
+  <FrontierRaids_Poachers.pawnSingular>браконьер</FrontierRaids_Poachers.pawnSingular>
+  <FrontierRaids_Poachers.pawnsPlural>браконьеры</FrontierRaids_Poachers.pawnsPlural>
+  <FrontierRaids_Poachers.leaderTitle>главарь</FrontierRaids_Poachers.leaderTitle>
+
+  <FrontierRaids_ThrumboTribe.label>племя трумбо</FrontierRaids_ThrumboTribe.label>
+  <FrontierRaids_ThrumboTribe.description>Кочевые аборигены, которые живут рядом с трумбо и считают их семьёй.</FrontierRaids_ThrumboTribe.description>
+  <FrontierRaids_ThrumboTribe.fixedName>Племя трумбо</FrontierRaids_ThrumboTribe.fixedName>
+  <FrontierRaids_ThrumboTribe.pawnSingular>абориген</FrontierRaids_ThrumboTribe.pawnSingular>
+  <FrontierRaids_ThrumboTribe.pawnsPlural>аборигены</FrontierRaids_ThrumboTribe.pawnsPlural>
+  <FrontierRaids_ThrumboTribe.leaderTitle>вождь</FrontierRaids_ThrumboTribe.leaderTitle>
 </LanguageData>

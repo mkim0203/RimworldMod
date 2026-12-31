@@ -136,4 +136,30 @@
   <FrontierRaids_HumanMechInspectLeft>离开倒计时：{0}</FrontierRaids_HumanMechInspectLeft>
   <FrontierRaids_HumanMechFailActive>这张地图上已经有一个苦痛改造人了。</FrontierRaids_HumanMechFailActive>
   <FrontierRaids_HumanMechFailNoSpot>需要有一处距离你的建筑至少35格、已探索的露天空地。此袭击不会在真空中发生。</FrontierRaids_HumanMechFailNoSpot>
+
+  <FrontierRaids_FloraDevourersLetterLabel>饥饿吞噬者</FrontierRaids_FloraDevourersLetterLabel>
+  <FrontierRaids_FloraDevourersLetterText>一群饿疯了的掠食者来了。</FrontierRaids_FloraDevourersLetterText>
+  <FrontierRaids_FloraDevourersIndoor>饥饿吞噬者正冲着室内的作物而来！</FrontierRaids_FloraDevourersIndoor>
+  <FrontierRaids_FloraDevourersProvoked>饥饿吞噬者受到了刺激，吃得更加疯狂了！</FrontierRaids_FloraDevourersProvoked>
+  <FrontierRaids_FloraDevourersFailActive>这张地图上已经有饥饿吞噬者了。</FrontierRaids_FloraDevourersFailActive>
+  <FrontierRaids_FloraDevourersFailNoPlants>地图上需要有足够的植物可供食用。此袭击不会在真空中发生。</FrontierRaids_FloraDevourersFailNoPlants>
+
+  <FrontierRaids_PoachersLetterLabel>偷猎者</FrontierRaids_PoachersLetterLabel>
+  <FrontierRaids_PoachersLetterText>一伙偷猎者牵着驮货的雪牛前来猎杀这一带的动物。</FrontierRaids_PoachersLetterText>
+  <FrontierRaids_PoachersTameHunt>偷猎者开始猎杀你驯养的动物！</FrontierRaids_PoachersTameHunt>
+  <FrontierRaids_PoachersProvoked>偷猎者被激怒，已与你敌对！</FrontierRaids_PoachersProvoked>
+  <FrontierRaids_PoachersFailActive>已经有偷猎者在这里了。</FrontierRaids_PoachersFailActive>
+  <FrontierRaids_PoachersFailNoAnimals>地图上需要有足够的野生动物。此袭击不会在真空中发生。</FrontierRaids_PoachersFailNoAnimals>
+
+  <FrontierRaids_LetterExtra_FrontierRaid_HappyRims>手持啤酒瓶和原木的袭击者正准备开怀畅饮。喝够之后，他们恐怕就会冲过来。\n\n扫了他们的兴，他们可不会善罢甘休。不过，他们喝剩的啤酒倒是很诱人。</FrontierRaids_LetterExtra_FrontierRaid_HappyRims>
+  <FrontierRaids_HappyRimsAssault>喝得正高兴的袭击者发起了冲锋！</FrontierRaids_HappyRimsAssault>
+  <FrontierRaids_HappyRimsFailVacuum>快活的边缘人袭击不会在轨道或小行星上发生。</FrontierRaids_HappyRimsFailVacuum>
+
+  <FrontierRaids_ThrumboTribeLetterLabel>敲击兽部落</FrontierRaids_ThrumboTribeLetterLabel>
+  <FrontierRaids_ThrumboTribeLetterText>一群部落民正与敲击兽一同走来，似乎只想找个地方露营一段时间。\n\n他们视敲击兽为家人，最好对两者都不要出手。不过，敲击兽出没的消息总是传得很快。</FrontierRaids_ThrumboTribeLetterText>
+  <FrontierRaids_ThrumboTribeProvoked>敲击兽部落正与敲击兽一同反击！</FrontierRaids_ThrumboTribeProvoked>
+  <FrontierRaids_ThrumboHuntersLabel>敲击兽猎手</FrontierRaids_ThrumboHuntersLabel>
+  <FrontierRaids_ThrumboHuntersText>{0}为敲击兽而来。他们的目标是敲击兽，但也不会放过碍事的人。</FrontierRaids_ThrumboHuntersText>
+  <FrontierRaids_ThrumboTribeFailActive>敲击兽部落已经来访。</FrontierRaids_ThrumboTribeFailActive>
+  <FrontierRaids_ThrumboTribeFailPlace>室外温度必须在人能承受的范围内。此袭击不会在真空中发生。</FrontierRaids_ThrumboTribeFailPlace>
 </LanguageData>

@@ -56,4 +56,16 @@
   <FrontierRaid_Duplicator.description>能够复制殖民者的复制师与霍拉克斯教徒一同出现。</FrontierRaid_Duplicator.description>
   <FrontierRaid_HumanMech.label>苦痛改造人</FrontierRaid_HumanMech.label>
   <FrontierRaid_HumanMech.description>一个被改造成机器的人类，以休眠状态出现在殖民地外。需要殖民地财富达到100,000。</FrontierRaid_HumanMech.description>
+
+  <FrontierRaid_FloraDevourers.label>饥饿吞噬者</FrontierRaid_FloraDevourers.label>
+  <FrontierRaid_FloraDevourers.description>一群古怪的部落民出现，吞食他们能找到的所有植物。</FrontierRaid_FloraDevourers.description>
+
+  <FrontierRaid_Poachers.label>偷猎者</FrontierRaid_Poachers.label>
+  <FrontierRaid_Poachers.description>偷猎者牵着驮货的雪牛前来，猎杀这一带的动物。</FrontierRaid_Poachers.description>
+
+  <FrontierRaid_HappyRims.label>快活的边缘人</FrontierRaid_HappyRims.label>
+  <FrontierRaid_HappyRims.description>手持啤酒瓶和原木的袭击者会在开战前先喝上一顿。</FrontierRaid_HappyRims.description>
+
+  <FrontierRaid_ThrumboTribe.label>敲击兽部落</FrontierRaid_ThrumboTribe.label>
+  <FrontierRaid_ThrumboTribe.description>一个与敲击兽共同生活的部落在你的殖民地附近露营。也有人盯上了这些敲击兽。</FrontierRaid_ThrumboTribe.description>
 </LanguageData>

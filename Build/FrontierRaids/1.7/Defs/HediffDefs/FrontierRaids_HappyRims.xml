@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 습격 27: 술기운. 수치는 Biotech 유전자 Robust, MeleeDamage_Strong, MoveSpeed_Slow와 같음(Biotech 없이도 동작). 제거 조건은 Hediff_BeerCourage -->
+  <HediffDef>
+    <defName>FrontierRaids_BeerCourage</defName>
+    <label>beer courage</label>
+    <description>Strength borrowed from beer. The body grows tougher and hits harder, but the feet grow heavy. It will not outlast the drink.</description>
+    <hediffClass>FrontierRaids.Hediff_BeerCourage</hediffClass>
+    <defaultLabelColor>(0.9, 0.7, 0.3)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages>
+      <li>
+        <statOffsets>
+          <MoveSpeed>-0.2</MoveSpeed>
+        </statOffsets>
+        <statFactors>
+          <IncomingDamageFactor>0.75</IncomingDamageFactor>
+          <MeleeDamageFactor>1.5</MeleeDamageFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+</Defs>
