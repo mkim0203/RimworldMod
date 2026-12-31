@@ -54,8 +54,8 @@
   <FrontierRaids_NobleCalledEscort>{0}用穿梭机召来了{1}名护卫。</FrontierRaids_NobleCalledEscort>
 
   <!-- Raid 17 -->
-  <FrontierRaids_LetterExtra_FrontierRaid_TurretDefense>他们似乎打算在附近修建炮塔防线。如果放任不管，防线会不断扩大。他们使用的能量电池看起来并不稳定。</FrontierRaids_LetterExtra_FrontierRaid_TurretDefense>
-  <FrontierRaids_TurretDefenseResupply>{0}收到了用于修建炮塔防线的补给。</FrontierRaids_TurretDefenseResupply>
+  <FrontierRaids_LetterExtra_FrontierRaid_TurretDefense>他们似乎打算在附近修建炮塔防线，并有护卫在周围把守。如果放任不管，防线会不断扩大。他们使用的能量电池看起来并不稳定。</FrontierRaids_LetterExtra_FrontierRaid_TurretDefense>
+  <FrontierRaids_TurretDefenseResupply>{0}收到了用于修建炮塔防线的补给和护卫增援。</FrontierRaids_TurretDefenseResupply>
   <FrontierRaids_TurretDefenseRetreat>修建炮塔的袭击者正带着能量电池撤退。炮塔留在了原地。</FrontierRaids_TurretDefenseRetreat>
 
   <!-- Ending raid (TASK_ENDING) -->

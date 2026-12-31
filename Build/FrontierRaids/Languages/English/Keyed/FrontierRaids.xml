@@ -54,8 +54,8 @@
   <FrontierRaids_NobleCalledEscort>{0} has called in {1} escort(s) by shuttle.</FrontierRaids_NobleCalledEscort>
 
   <!-- Raid 17 -->
-  <FrontierRaids_LetterExtra_FrontierRaid_TurretDefense>They seem to be planning to build a turret defense nearby. Left alone, it will keep growing. The power cells they use look unstable.</FrontierRaids_LetterExtra_FrontierRaid_TurretDefense>
-  <FrontierRaids_TurretDefenseResupply>{0} received more supplies for the turret defense.</FrontierRaids_TurretDefenseResupply>
+  <FrontierRaids_LetterExtra_FrontierRaid_TurretDefense>They seem to be planning to build a turret defense nearby, with guards posted around the site. Left alone, it will keep growing. The power cells they use look unstable.</FrontierRaids_LetterExtra_FrontierRaid_TurretDefense>
+  <FrontierRaids_TurretDefenseResupply>{0} received more supplies and guards for the turret defense.</FrontierRaids_TurretDefenseResupply>
   <FrontierRaids_TurretDefenseRetreat>The turret builders are retreating with their power cells. The turrets remain.</FrontierRaids_TurretDefenseRetreat>
 
   <!-- Ending raid (TASK_ENDING) -->

@@ -22,6 +22,7 @@ namespace FrontierRaids
 
         public Lord lord;
         public IntVec3 center;
+        public float raidPoints; // 증원 호위대 계산용(이전 세이브는 0 → 증원 없음)
         private int stage;
         private bool generatorPlaced;
         private int stageStartTick = -1;
@@ -88,10 +89,13 @@ namespace FrontierRaids
                 return true;
             }
 
-            // 발생 1일 뒤: 발전기를 들고 퇴각.
+            LordJob_TurretSiege siegeJob = lord.LordJob as LordJob_TurretSiege;
+            List<Pawn> builders = alive.Where(p => siegeJob == null || !siegeJob.IsGuard(p)).ToList();
+
+            // 발생 1일 뒤: 발전기를 들고 퇴각(건설 담당이 먼저 듦).
             if (TicksSinceCreated >= RetreatAfterTicks)
             {
-                Retreat(map, alive);
+                Retreat(map, builders.Concat(alive.Except(builders)).ToList());
                 return true;
             }
 
@@ -113,12 +117,12 @@ namespace FrontierRaids
 
             if (!generatorPlaced)
             {
-                bool builderArrived = alive.Any(p => p.Position.InHorDistOf(center, 4f));
+                bool builderArrived = builders.Any(p => p.Position.InHorDistOf(center, 4f));
                 if (builderArrived || Find.TickManager.TicksGame - stageStartTick >= GeneratorFallbackTicks)
                 {
                     if (stage == 0)
                     {
-                        DeployTurretPacks(map, alive); // Anomaly: 포탑 배낭 먼저
+                        DeployTurretPacks(map, builders); // Anomaly: 포탑 배낭 먼저
                     }
 
                     PlaceGenerator(map);
@@ -126,7 +130,8 @@ namespace FrontierRaids
             }
 
             // 발생 후 3시간마다 보급(건설 완료와 무관). 이동이 늦어 시간이 지났으면 도착한 뒤 한 번에 하나씩.
-            if (stage < MaxResupplies && TicksSinceCreated >= ResupplyIntervalTicks * (stage + 1))
+            // [해석, 2026-12-31] 건설 담당이 모두 죽거나 쓰러져 있으면 보급과 증원이 오지 않습니다.
+            if (builders.Count > 0 && stage < MaxResupplies && TicksSinceCreated >= ResupplyIntervalTicks * (stage + 1))
             {
                 Resupply(map);
             }
@@ -255,8 +260,32 @@ namespace FrontierRaids
             }
 
             PlaceGenerator(map);
+            DropReinforcements(map);
             Messages.Message("FrontierRaids_TurretDefenseResupply".Translate(lord.faction.Name), new TargetInfo(center, map),
                 MessageTypeDefOf.ThreatSmall);
+        }
+
+        // 보급 때마다 습격 점수의 15%만큼 호위대가 각자 지킬 자리에 드롭 포드로 내려 무리에 합류합니다(2026-12-31 사용자 결정).
+        private void DropReinforcements(Map map)
+        {
+            if (raidPoints <= 0f || !(lord.LordJob is LordJob_TurretSiege job))
+            {
+                return;
+            }
+
+            List<Pawn> guards = IncidentWorker_RaidTurretDefense.GenerateGuards(lord.faction, map.Tile,
+                raidPoints * IncidentWorker_RaidTurretDefense.ReinforceGuardPointsFactor);
+            foreach (Pawn guard in guards)
+            {
+                job.AddGuard(guard);
+            }
+
+            foreach (Pawn guard in guards)
+            {
+                IntVec3 post = job.PostFor(guard, center, map);
+                DropPodUtility.DropThingsNear(post.IsValid ? post : center, map, new Thing[] { guard }, 110, false, false, true, false, true, null);
+                lord.AddPawn(guard);
+            }
         }
 
         // 발생 1일 뒤 퇴각(2026-12-21 사용자 결정). 남아 있는 발전기는 살아 있는 습격자가 나눠 들고 갑니다
@@ -298,6 +327,7 @@ namespace FrontierRaids
             Scribe_References.Look(ref lord, "lord");
             Scribe_References.Look(ref raidFaction, "raidFaction");
             Scribe_Values.Look(ref center, "center", IntVec3.Invalid);
+            Scribe_Values.Look(ref raidPoints, "raidPoints");
             Scribe_Values.Look(ref stage, "stage");
             Scribe_Values.Look(ref generatorPlaced, "generatorPlaced");
             Scribe_Values.Look(ref stageStartTick, "stageStartTick", -1);
@@ -321,8 +351,72 @@ namespace FrontierRaids
 
     // 습격 17 공성 로드: 바닐라 공성과 같지만 공성 중 돌격으로 바뀌는 전환을 뺍니다(2026-12-21 사용자 결정: 공격받아도 돌격 안 함).
     // 클래스 이름으로 저장되므로 불러와도 그대로 유지됩니다.
+    // 호위대(2026-12-31): 건설 구역(중심 약 9칸)을 비우고 바깥 고리에 한 명씩 자리를 정해 지킵니다.
     public class LordJob_TurretSiege : LordJob_Siege
     {
+        public const float GuardFightRadius = 12f; // 싸울 때 자리에서 벗어날 수 있는 거리
+        public const float GuardWanderRadius = 3f; // 평소 자리 주변을 도는 거리(고리 안쪽 12칸 - 3칸 = 9칸)
+        private const float GuardRingInner = 12f;
+        private const float GuardRingOuter = 20f;
+        private const float GuardRingOuterLarge = 25f;
+        private const int LargeGuardCount = 20;
+
+        private List<TurretGuardPost> guards = new List<TurretGuardPost>();
+
+        public void AddGuard(Pawn pawn)
+        {
+            if (pawn != null && !IsGuard(pawn))
+            {
+                guards.Add(new TurretGuardPost { pawn = pawn });
+            }
+        }
+
+        public bool IsGuard(Pawn pawn)
+        {
+            return guards.Any(g => g.pawn == pawn);
+        }
+
+        // 호위병의 자리. 처음 물을 때 정하고 계속 씁니다. 다른 호위병과 가장 멀리 떨어진 칸을 골라 둘러싸게 합니다.
+        public IntVec3 PostFor(Pawn pawn, IntVec3 center, Map map)
+        {
+            TurretGuardPost guard = guards.FirstOrDefault(g => g.pawn == pawn);
+            if (guard == null || guard.cell.IsValid)
+            {
+                return guard?.cell ?? IntVec3.Invalid;
+            }
+
+            List<IntVec3> used = guards.Where(g => g.cell.IsValid && g.pawn != null && !g.pawn.Dead).Select(g => g.cell).ToList();
+            float outer = guards.Count(g => g.pawn != null && !g.pawn.Dead) > LargeGuardCount ? GuardRingOuterLarge : GuardRingOuter;
+            List<IntVec3> candidates = GenRadial.RadialCellsAround(center, outer, true)
+                .Where(c => c.InBounds(map) && !c.InHorDistOf(center, GuardRingInner) && c.Standable(map) && !c.Fogged(map))
+                .InRandomOrder()
+                .Where(c => map.reachability.CanReach(c, center, PathEndMode.Touch, TraverseParms.For(TraverseMode.NoPassClosedDoors)))
+                .Take(60)
+                .ToList();
+            if (candidates.Count > 0)
+            {
+                guard.cell = used.Count == 0 ? candidates[0] : candidates.MaxBy(c => used.Min(u => u.DistanceToSquared(c)));
+            }
+
+            return guard.cell;
+        }
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            if (Scribe.mode == LoadSaveMode.Saving)
+            {
+                guards.RemoveAll(g => g.pawn == null || g.pawn.Dead || g.pawn.Destroyed);
+            }
+
+            Scribe_Collections.Look(ref guards, "turretGuards", LookMode.Deep);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                guards = guards ?? new List<TurretGuardPost>();
+                guards.RemoveAll(g => g?.pawn == null);
+            }
+        }
+
         public LordJob_TurretSiege()
         {
         }
@@ -336,6 +430,19 @@ namespace FrontierRaids
             StateGraph graph = base.CreateGraph();
             graph.transitions.RemoveAll(t => t.target is LordToil_AssaultColony && t.sources.Any(s => s is LordToil_Siege));
             return graph;
+        }
+    }
+
+    // 호위병 한 명과 지킬 자리(세이브).
+    public class TurretGuardPost : IExposable
+    {
+        public Pawn pawn;
+        public IntVec3 cell = IntVec3.Invalid;
+
+        public void ExposeData()
+        {
+            Scribe_References.Look(ref pawn, "pawn");
+            Scribe_Values.Look(ref cell, "cell", IntVec3.Invalid);
         }
     }
 }

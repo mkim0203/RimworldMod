@@ -3,6 +3,7 @@ using System.Linq;
 using HarmonyLib;
 using RimWorld;
 using Verse;
+using Verse.AI;
 using Verse.AI.Group;
 
 namespace FrontierRaids
@@ -31,6 +32,12 @@ namespace FrontierRaids
         private Faction raidFaction;
         private List<Pawn> arrivedPawns;
 
+        // 2026-12-31 사용자 결정: 건설 담당과 별도로 습격 점수에 비례하는 호위대. 처음 30%, 보급 때마다 15%(RaidPawnTask_TurretDefense).
+        public const float FirstGuardPointsFactor = 0.3f;
+        public const float ReinforceGuardPointsFactor = 0.15f;
+        private float raidPoints;
+        private readonly List<Pawn> guardPawns = new List<Pawn>();
+
         protected override bool TryExecuteWorker(IncidentParms parms)
         {
             if (DefDatabase<ThingDef>.GetNamedSilentFail(GeneratorDefName) == null)
@@ -52,6 +59,8 @@ namespace FrontierRaids
             parms.raidArrivalMode = PawnsArrivalModeDefOf.EdgeDrop;
             raidFaction = parms.faction;
             arrivedPawns = null;
+            raidPoints = parms.points; // 게임이 공성 전략 계수로 줄이기 전의 습격 점수
+            guardPawns.Clear();
             Patch_PawnGroupMakerUtility_GeneratePawns.replaceGenerator = GenerateRaidPawns;
             makingTurretSiege = true;
             bool result;
@@ -71,7 +80,17 @@ namespace FrontierRaids
             if (result && map != null && arrivedPawns != null && arrivedPawns.Count > 0)
             {
                 Lord lord = arrivedPawns.Select(p => p.GetLord()).FirstOrDefault(l => l != null);
-                FrontierRaidUtility.RaidComp(map).AddTask(new RaidPawnTask_TurretDefense { pawn = arrivedPawns[0], lord = lord, center = IntVec3.Invalid });
+                FrontierRaidUtility.RaidComp(map).AddTask(new RaidPawnTask_TurretDefense
+                {
+                    pawn = arrivedPawns[0], lord = lord, center = IntVec3.Invalid, raidPoints = raidPoints
+                });
+                if (lord?.LordJob is LordJob_TurretSiege siegeJob)
+                {
+                    foreach (Pawn guard in guardPawns)
+                    {
+                        siegeJob.AddGuard(guard);
+                    }
+                }
 
                 // 보상: 고급 부품 1개를 습격자가 내린 곳 근처에 함께 떨어뜨림.
                 IntVec3 drop = parms.spawnCenter.IsValid ? parms.spawnCenter : DropCellFinder.FindRaidDropCenterDistant(map);
@@ -80,6 +99,7 @@ namespace FrontierRaids
             }
 
             arrivedPawns = null;
+            guardPawns.Clear();
             return result;
         }
 
@@ -171,7 +191,36 @@ namespace FrontierRaids
                 }
             }
 
-            return kept.Count > 0 ? kept : null;
+            if (kept.Count == 0)
+            {
+                return null;
+            }
+
+            if (raidPoints <= 0f)
+            {
+                raidPoints = groupParms.points;
+            }
+
+            guardPawns.Clear();
+            guardPawns.AddRange(GenerateGuards(groupParms.faction, groupParms.tile, raidPoints * FirstGuardPointsFactor, groupParms));
+            kept.AddRange(guardPawns);
+            return kept;
+        }
+
+        // 호위대를 포인트만큼 만듭니다. 포인트가 편성 최소치보다 낮으면 1명만 만듭니다.
+        public static List<Pawn> GenerateGuards(Faction faction, RimWorld.Planet.PlanetTile tile, float points, PawnGroupMakerParms template = null)
+        {
+            List<Pawn> guards = IncidentWorker_RaidRebelNoble.GenerateFighters(faction, tile, points, template);
+            if (guards.Count == 0)
+            {
+                Pawn single = IncidentWorker_RaidRebelNoble.GenerateSingleFighter(faction, tile);
+                if (single != null)
+                {
+                    guards.Add(single);
+                }
+            }
+
+            return guards;
         }
 
         public const string TurretPackDefName = "Apparel_PackTurret";
@@ -181,11 +230,11 @@ namespace FrontierRaids
             arrivedPawns = pawns.ToList();
 
             // 2026-12-21 사용자 결정: Anomaly가 켜져 있으면 포탑 배낭을 소지품에 가져와, 공성 자리에 도착하면 먼저 펼치고 그다음 발전기를 놓음.
-            // [해석] 습격자마다 1개씩(RaidPawnTask_TurretDefense.DeployTurretPacks).
+            // [해석] 건설 담당마다 1개씩, 호위대는 제외(RaidPawnTask_TurretDefense.DeployTurretPacks).
             ThingDef packDef = ModsConfig.AnomalyActive ? DefDatabase<ThingDef>.GetNamedSilentFail(TurretPackDefName) : null;
             if (packDef != null)
             {
-                foreach (Pawn pawn in pawns)
+                foreach (Pawn pawn in pawns.Where(p => !guardPawns.Contains(p)))
                 {
                     pawn.inventory?.innerContainer.TryAdd(ThingMaker.MakeThing(packDef));
                 }
@@ -328,6 +377,7 @@ namespace FrontierRaids
             IncidentWorker_RaidTurretDefense.placingTurretDefense = false;
 
             // 2026-12-21 사용자 결정: 건설 가능한 습격자를 전부 건설에 투입(바닐라는 일부만 건설, 나머지는 방어).
+            // 호위대는 Patch_LordToil_Siege_GuardNotBuilder에서 건설 담당 후보에서 빠집니다(2026-12-31).
             if (__instance.data is LordToilData_Siege data)
             {
                 data.desiredBuilderFraction = 1f;
@@ -356,6 +406,42 @@ namespace FrontierRaids
             }
 
             task.center = center;
+        }
+    }
+
+    // 습격 17 호위대는 건설 담당이 되지 않습니다(2026-12-31).
+    [HarmonyPatch(typeof(LordToil_Siege), "CanBeBuilder")]
+    public static class Patch_LordToil_Siege_GuardNotBuilder
+    {
+        public static void Postfix(Pawn p, ref bool __result)
+        {
+            if (__result && p?.GetLord()?.LordJob is LordJob_TurretSiege job && job.IsGuard(p))
+            {
+                __result = false;
+            }
+        }
+    }
+
+    // 습격 17 호위대는 공성 중심 대신 건설 구역 바깥의 자기 자리를 지킵니다(2026-12-31 사용자 결정: 건설을 막지 않게).
+    [HarmonyPatch(typeof(LordToil_Siege), "SetAsDefender")]
+    public static class Patch_LordToil_Siege_GuardPost
+    {
+        public static void Postfix(LordToil_Siege __instance, Pawn p)
+        {
+            Map map = __instance.lord?.Map;
+            if (map == null || p?.mindState?.duty == null || !(__instance.lord.LordJob is LordJob_TurretSiege job) || !job.IsGuard(p))
+            {
+                return;
+            }
+
+            IntVec3 post = job.PostFor(p, __instance.FlagLoc, map);
+            if (post.IsValid)
+            {
+                p.mindState.duty = new PawnDuty(DutyDefOf.Defend, post, LordJob_TurretSiege.GuardFightRadius)
+                {
+                    wanderRadius = LordJob_TurretSiege.GuardWanderRadius
+                };
+            }
         }
     }
 

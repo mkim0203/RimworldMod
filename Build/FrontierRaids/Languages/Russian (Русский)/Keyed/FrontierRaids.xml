@@ -54,8 +54,8 @@
   <FrontierRaids_NobleCalledEscort>{0} вызывает охрану на челноке. Прибывает бойцов: {1}.</FrontierRaids_NobleCalledEscort>
 
   <!-- Raid 17 -->
-  <FrontierRaids_LetterExtra_FrontierRaid_TurretDefense>Похоже, они собираются построить поблизости оборонительную линию из турелей. Если их не трогать, она будет расти. Их энергоячейки выглядят нестабильными.</FrontierRaids_LetterExtra_FrontierRaid_TurretDefense>
-  <FrontierRaids_TurretDefenseResupply>Фракция «{0}» получила новые припасы для оборонительной линии.</FrontierRaids_TurretDefenseResupply>
+  <FrontierRaids_LetterExtra_FrontierRaid_TurretDefense>Похоже, они собираются построить поблизости оборонительную линию из турелей, а вокруг неё стоит охрана. Если их не трогать, она будет расти. Их энергоячейки выглядят нестабильными.</FrontierRaids_LetterExtra_FrontierRaid_TurretDefense>
+  <FrontierRaids_TurretDefenseResupply>Фракция «{0}» получила новые припасы и охрану для оборонительной линии.</FrontierRaids_TurretDefenseResupply>
   <FrontierRaids_TurretDefenseRetreat>Строители турелей отступают, забирая энергоячейки. Турели остаются на месте.</FrontierRaids_TurretDefenseRetreat>
 
   <!-- Ending raid (TASK_ENDING) -->

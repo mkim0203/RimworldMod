@@ -18,3 +18,9 @@
 - `MapComponent_FrontierRaids.Tasks`: 작업 목록 읽기용.
 - XML: `FrontierRaid_TurretDefense`(raidNumber 17, Royalty). 번역 키 `FrontierRaids_LetterExtra_FrontierRaid_TurretDefense`, `FrontierRaids_TurretDefenseResupply`, `FrontierRaids_TurretDefenseRetreat`(영문·한글).
 - `RaidPawnTask_TurretDefense.Finish`: 작업이 끝날 때 중심 9칸 안의 습격 세력(`raidFaction`, 세이브) `Blueprint`를 `DestroyMode.Cancel`로 제거. 맵은 틱에서 기억한 `lastMap`(없으면 로드의 맵·현재 맵)(2026-12-21).
+- 호위대(2026-12-31)
+  - `IncidentWorker_RaidTurretDefense`: `GenerateRaidPawns`가 건설 담당 뒤에 `GenerateGuards`(습격 16 `GenerateFighters`, 모자라면 `GenerateSingleFighter` 1명) 결과를 붙임. `FirstGuardPointsFactor`, `ReinforceGuardPointsFactor`, `raidPoints`. 실행 뒤 로드에 `AddGuard`.
+  - `LordJob_TurretSiege`: `AddGuard`, `IsGuard`, `PostFor`(자리 정하기, `GuardRing*`·`GuardWanderRadius`·`GuardFightRadius`), 세이브 `turretGuards`(`TurretGuardPost`).
+  - `Patch_LordToil_Siege_GuardNotBuilder`(`CanBeBuilder` postfix), `Patch_LordToil_Siege_GuardPost`(`SetAsDefender` postfix: 자기 자리 `Defend` 임무).
+  - `RaidPawnTask_TurretDefense.DropReinforcements`: `Resupply`에서 호출. 세이브 `raidPoints`.
+- 확인한 게임 동작(IL, 2026-12-31): `LordToil_Siege.UpdateAllDuties`가 500틱마다 임무를 다시 줌(`SetAsDefender`/`SetAsBuilder`). 바닐라 `baseRadius`는 `InverseLerp` 뒤 14~25로 잘라서 인원과 무관하게 항상 14. `PawnDuty.wanderRadius`가 있으면 `JobGiver_Wander`가 XML 값(Defend는 8) 대신 씀. `Siege`의 `pointsFactorCurve`는 0.80~0.65.
