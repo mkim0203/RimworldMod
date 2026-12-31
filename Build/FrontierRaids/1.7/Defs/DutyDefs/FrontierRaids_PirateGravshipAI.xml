@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <!-- 습격 21: 해적 행동 순서 = 근처 적과 교전 > 추진기 수리(이륙 직전이면 탑승) > 기본 욕구 > 배 근처 배회 -->
+  <!-- 습격 21: 해적 행동 순서 = 공격해 온 적에게 반격(부양선에서 50칸 안) > 추진기 수리(이륙 직전이면 탑승) > 기본 욕구 > 배 근처 배회 -->
   <DutyDef>
     <defName>FrontierRaids_RepairPirateGravship</defName>
     <alwaysShowWeapon>true</alwaysShowWeapon>
@@ -9,9 +9,9 @@
         <li Class="JobGiver_TakeCombatEnhancingDrug">
           <onlyIfInDanger>true</onlyIfInDanger>
         </li>
-        <li Class="JobGiver_AIDefendPoint">
-          <targetAcquireRadius>50</targetAcquireRadius>
-          <targetKeepRadius>55</targetKeepRadius>
+        <li Class="FrontierRaids.JobGiver_DefendPirateGravship">
+          <!-- 거리 제한은 코드에서 부양선 기준으로 함. 이 값은 해적 자신과 적 사이의 거리라 넉넉하게 둠 -->
+          <targetKeepRadius>130</targetKeepRadius>
         </li>
         <li Class="FrontierRaids.JobGiver_RepairPirateThruster" />
         <li Class="ThinkNode_ForbidOutsideFlagRadius">

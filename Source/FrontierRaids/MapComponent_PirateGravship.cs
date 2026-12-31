@@ -31,6 +31,10 @@ namespace FrontierRaids
         private const int BoardBeforeTicks = GenDate.TicksPerHour;
         private const float RepairedHitPointsPct = 0.5f;
         private const float AssaultLossFraction = 0.1f;
+        public const float ResponseRadius = 50f;                          // 부양선에서 이 거리 안에서만 반격
+        public const float DutyRadius = ResponseRadius + 9f;              // 위 거리를 부양선 중심에서 잰 값(선체 반지름 약 9칸)
+        private const float NearShipRadius = 5f;                          // 이만큼 다가온 적은 공격하지 않아도 상대
+        private const int AggressorMemoryTicks = GenDate.TicksPerHour;    // 마지막 공격 뒤 이 시간이 지나면 잊음
 
         private PirateShipPhase phase;
         private Faction faction;
@@ -43,6 +47,10 @@ namespace FrontierRaids
         private List<Thing> cargo = new List<Thing>();
         private List<Pawn> pirates = new List<Pawn>();
         private HashSet<IntVec3> cells = new HashSet<IntVec3>();
+
+        // 부양선이나 해적을 공격한 적과 마지막 공격 시각. 저장하지 않음(불러온 뒤 다시 공격받으면 채워짐).
+        private readonly Dictionary<Thing, int> aggressors = new Dictionary<Thing, int>();
+        private CellRect? shipRect;
 
         public MapComponent_PirateGravship(Map map) : base(map)
         {
@@ -109,6 +117,7 @@ namespace FrontierRaids
             points = raidPoints;
             center = landingCenter;
             cells = new HashSet<IntVec3>(layout.cells.Select(c => c + center));
+            shipRect = null;
 
             CameraJumper.TryJump(center, map);
             ClearGround();
@@ -403,6 +412,11 @@ namespace FrontierRaids
                 return;
             }
 
+            if (phase != PirateShipPhase.Assault)
+            {
+                UpdateResponse();
+            }
+
             int elapsed = Find.TickManager.TicksGame - landedTick;
             if (phase == PirateShipPhase.Waiting && elapsed >= RepairDelayTicks)
             {
@@ -432,6 +446,87 @@ namespace FrontierRaids
         private static bool LostEnough(int lost, int total)
         {
             return lost > 0 && lost >= total * AssaultLossFraction;
+        }
+
+        // ── 반격 (2026-12-31 사용자 요청) ────────────────────
+        // 목적은 수리하고 떠나는 것이라 먼저 공격하지 않습니다. 공격받으면 부양선에서 50칸 안에서만 반격하고,
+        // 공격한 적이 더 멀리 있으면 쫓지 않고 부양선으로 돌아갑니다. 총공격으로 바뀐 뒤에는 쓰지 않습니다.
+
+        private CellRect ShipRect => (shipRect ?? (shipRect = CellRect.FromCellList(cells))).Value;
+
+        public bool CanRespondTo(Thing target)
+        {
+            if (target == null || !target.Spawned || target.Map != map || cells.Count == 0)
+            {
+                return false;
+            }
+
+            float distSquared = ShipRect.ClosestDistSquaredTo(target.Position);
+            if (distSquared <= NearShipRadius * NearShipRadius)
+            {
+                return true;
+            }
+
+            return distSquared <= ResponseRadius * ResponseRadius && aggressors.TryGetValue(target, out int tick)
+                && Find.TickManager.TicksGame - tick <= AggressorMemoryTicks;
+        }
+
+        // 새로 공격해 온 적이면 참.
+        public bool RememberAggressor(Thing attacker)
+        {
+            if (attacker == null || faction == null || !attacker.HostileTo(faction))
+            {
+                return false;
+            }
+
+            bool isNew = !aggressors.ContainsKey(attacker);
+            aggressors[attacker] = Find.TickManager.TicksGame;
+            return isNew;
+        }
+
+        private void UpdateResponse()
+        {
+            int now = Find.TickManager.TicksGame;
+            aggressors.RemoveAll(pair => !pair.Key.Spawned || now - pair.Value > AggressorMemoryTicks);
+
+            // 맞기 전이라도 부양선이나 해적을 겨누고 있으면 공격으로 봅니다(건물을 쏘는 것도 여기서 알아챔).
+            bool newAttack = false;
+            foreach (IAttackTarget enemy in map.attackTargetsCache.TargetsHostileToFaction(faction))
+            {
+                LocalTargetInfo aim = enemy.TargetCurrentlyAimingAt;
+                if (aim.IsValid && (ShipRect.Contains(aim.Cell) || (aim.Thing is Pawn pawn && pirates.Contains(pawn)) || structure.Contains(aim.Thing)))
+                {
+                    newAttack |= RememberAggressor(enemy.Thing);
+                }
+            }
+
+            foreach (Pawn p in pirates.Where(CanStillFight).ToList())
+            {
+                if (p.InMentalState || p.jobs == null)
+                {
+                    continue;
+                }
+
+                if (p.mindState.duty != null)
+                {
+                    p.mindState.duty.radius = DutyRadius; // 이 변경 전 저장 파일은 22칸으로 저장돼 있음
+                }
+
+                if (p.mindState.enemyTarget != null && !CanRespondTo(p.mindState.enemyTarget))
+                {
+                    // 상대가 멀어졌으니 쫓기를 그만두고 돌아갑니다.
+                    p.mindState.enemyTarget = null;
+                    JobDef current = p.CurJobDef;
+                    if (current == JobDefOf.AttackMelee || current == JobDefOf.Goto || current == JobDefOf.Wait_Combat)
+                    {
+                        p.jobs.EndCurrentJob(JobCondition.InterruptForced);
+                    }
+                }
+                else if (newAttack && p.mindState.enemyTarget == null)
+                {
+                    p.jobs.CheckForJobOverride();
+                }
+            }
         }
 
         private bool CanStillFight(Pawn p)
@@ -624,6 +719,8 @@ namespace FrontierRaids
             cargo.Clear();
             pirates.Clear();
             cells.Clear();
+            aggressors.Clear();
+            shipRect = null;
         }
 
         public override void ExposeData()
@@ -716,7 +813,6 @@ namespace FrontierRaids
 
     public class LordToil_PirateGravship : LordToil
     {
-        private const float DefendRadius = 22f;
         private readonly IntVec3 center;
 
         public LordToil_PirateGravship(IntVec3 center)
@@ -732,8 +828,67 @@ namespace FrontierRaids
             DutyDef duty = DefDatabase<DutyDef>.GetNamed("FrontierRaids_RepairPirateGravship");
             foreach (Pawn p in lord.ownedPawns)
             {
-                p.mindState.duty = new PawnDuty(duty, center, DefendRadius);
+                p.mindState.duty = new PawnDuty(duty, center, MapComponent_PirateGravship.DutyRadius);
             }
+        }
+
+        public override void Notify_PawnDamaged(Pawn victim, DamageInfo dinfo)
+        {
+            base.Notify_PawnDamaged(victim, dinfo);
+            lord.Map?.GetComponent<MapComponent_PirateGravship>()?.RememberAggressor(dinfo.Instigator);
+        }
+    }
+
+    // 반격: 부양선이나 해적을 공격한 적(또는 부양선 바로 옆까지 온 적)만, 부양선에서 50칸 안에서 상대합니다.
+    public class JobGiver_DefendPirateGravship : JobGiver_AIFightEnemy
+    {
+        // 도망가는 적을 오래 쫓지 않도록 짧은 간격으로 다시 판단합니다(원본 360~480).
+        protected override IntRange ExpiryInterval_Melee => new IntRange(120, 180);
+
+        private static MapComponent_PirateGravship Comp(Pawn pawn)
+        {
+            return pawn.Map?.GetComponent<MapComponent_PirateGravship>();
+        }
+
+        // 원본은 눈에 보이는 폰만 노려서, 선체 안에 있는 해적은 밖에서 쏘는 적을 알아채지 못합니다. 그래서 시야 조건을 뺍니다.
+        protected override Thing FindAttackTarget(Pawn pawn)
+        {
+            MapComponent_PirateGravship comp = Comp(pawn);
+            if (comp == null)
+            {
+                return null;
+            }
+
+            return AttackTargetFinder.BestAttackTarget(pawn,
+                TargetScanFlags.NeedReachableIfCantHitFromMyPos | TargetScanFlags.NeedThreat | TargetScanFlags.NeedActiveThreat,
+                t => comp.CanRespondTo(t) && ExtraTargetValidator(pawn, t))?.Thing;
+        }
+
+        protected override bool ShouldLoseTarget(Pawn pawn)
+        {
+            return base.ShouldLoseTarget(pawn) || Comp(pawn)?.CanRespondTo(pawn.mindState.enemyTarget) != true;
+        }
+
+        protected override bool TryFindShootingPosition(Pawn pawn, out IntVec3 dest, Verb verbToUse = null)
+        {
+            Thing target = pawn.mindState.enemyTarget;
+            Verb verb = verbToUse ?? pawn.TryGetAttackVerb(target, true, false);
+            if (verb == null)
+            {
+                dest = IntVec3.Invalid;
+                return false;
+            }
+
+            return CastPositionFinder.TryFindCastPosition(new CastPositionRequest
+            {
+                caster = pawn,
+                target = target,
+                verb = verb,
+                maxRangeFromTarget = verb.EffectiveRange,
+                locus = pawn.mindState.duty.focus.Cell,
+                maxRangeFromLocus = MapComponent_PirateGravship.DutyRadius,
+                wantCoverFromTarget = verb.EffectiveRange > 7f
+            }, out dest);
         }
     }
 

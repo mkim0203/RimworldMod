@@ -12,6 +12,7 @@
 | `MapComponent_PirateGravship.cs` | `MapComponent_PirateGravship` | 진행 상태(저장됨): 착륙 → 대기 3시간 → 수리 → 이륙 / 총공격 / 전멸. 시간 상수도 여기. 피해 10% 총공격 전환은 `HeavyLosses`(`AssaultLossFraction`), `structure`의 null(부서진 건물)은 세야 하므로 지우지 않음 |
 | 같은 파일 | `Building_PirateGravEngine` | 해적 중력 엔진(점유 불가, 남은 시간 표시) |
 | 같은 파일 | `LordJob_PirateGravship`, `LordToil_PirateGravship` | 방어 + 수리 무리 |
+| 같은 파일 | `JobGiver_DefendPirateGravship` | 반격(2026-12-31). 대상 판단은 `MapComponent_PirateGravship.CanRespondTo`, 공격자 기록은 `RememberAggressor`/`UpdateResponse`(1초마다, 멀어지면 쫓기 중단), 피격은 `LordToil_PirateGravship.Notify_PawnDamaged`. 근접 해적의 대상 거리는 게임이 `PawnDuty.radius`(`DutyRadius`)로 한 번 더 제한함(`AttackTargetFinder.BestAttackTarget`) |
 | 같은 파일 | `JobGiver_RepairPirateThruster`, `JobDriver_RepairPirateThruster` | 추진기 수리, 이륙 1시간 전 탑승 |
 | 같은 파일 | `PirateShipCutscene`와 `Patch_*` 8개 | 게임 원본 착륙·이륙 연출 연결(아래) |
 
