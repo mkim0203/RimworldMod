@@ -32,29 +32,29 @@
   <FrontierRaids_RaidFailed>Could not trigger {0}. Check the conditions.</FrontierRaids_RaidFailed>
 
   <!-- Extra letter text per raid (key: FrontierRaids_LetterExtra_ + IncidentDef defName) -->
-  <FrontierRaids_LetterExtra_FrontierRaid_UniqueWeapon>Some raiders carry unique weapons. They have dyed their clothes in their favorite color. Because of their death acidifiers, their gear will melt away when they die.</FrontierRaids_LetterExtra_FrontierRaid_UniqueWeapon>
+  <FrontierRaids_LetterExtra_FrontierRaid_UniqueWeapon>Some raiders carry unique weapons. Even if you defeat them, their gear will be hard to claim.</FrontierRaids_LetterExtra_FrontierRaid_UniqueWeapon>
   <FrontierRaids_LetterExtra_FrontierRaid_ShootingSpecialist>Shooting specialists in clothes dyed their favorite color are among the raiders. They will soon use marksman command to sharpen their comrades' aim.</FrontierRaids_LetterExtra_FrontierRaid_ShootingSpecialist>
   <FrontierRaids_LetterExtra_FrontierRaid_MeleeSpecialist>Melee specialists in clothes dyed their favorite color are among the raiders. They will fall into a berserk trance once combat begins.</FrontierRaids_LetterExtra_FrontierRaid_MeleeSpecialist>
-  <FrontierRaids_LetterExtra_FrontierRaid_DeadlifeDust>Creepjoiners are among the raiders, with corrupted archotech inside their bodies. When corpses pile up nearby, they will release deadlife dust and raise the dead as shamblers.</FrontierRaids_LetterExtra_FrontierRaid_DeadlifeDust>
+  <FrontierRaids_LetterExtra_FrontierRaid_DeadlifeDust>Creepjoiners are among the raiders. Do not let corpses pile up near them.</FrontierRaids_LetterExtra_FrontierRaid_DeadlifeDust>
   <FrontierRaids_LetterExtra_FrontierRaid_TurretPack>Some raiders are wearing turret packs. When attacked, they will deploy a turret nearby.</FrontierRaids_LetterExtra_FrontierRaid_TurretPack>
   <FrontierRaids_LetterExtra_FrontierRaid_PsychicAnimalPulser>The raider carries a psychic animal pulser. Nearby animals will go mad. A manhunter pack is approaching as well.</FrontierRaids_LetterExtra_FrontierRaid_PsychicAnimalPulser>
   <FrontierRaids_LetterExtra_FrontierRaid_BiomutationPulser>The raider carries a biomutation pulser. Nearby animals will turn into fleshbeasts.</FrontierRaids_LetterExtra_FrontierRaid_BiomutationPulser>
   <FrontierRaids_LetterExtra_FrontierRaid_MixedFactions>A mysterious band gathered from many factions. Different races, machines and monsters move together.</FrontierRaids_LetterExtra_FrontierRaid_MixedFactions>
-  <FrontierRaids_LetterExtra_FrontierRaid_UnnaturalRegeneration>The raiders with clothes and hair dyed their favorite color have unnatural regenerative power. Their wounds close quickly, and they cannot die until it runs out.</FrontierRaids_LetterExtra_FrontierRaid_UnnaturalRegeneration>
+  <FrontierRaids_LetterExtra_FrontierRaid_UnnaturalRegeneration>Some raiders have an unnatural power to regenerate. Even that power must have its limits.</FrontierRaids_LetterExtra_FrontierRaid_UnnaturalRegeneration>
   <FrontierRaids_LetterExtra_FrontierRaid_SanguophageFury>Impids carrying sanguophage blood are among the raiders. They are the ones with clothes and hair dyed their favorite color.</FrontierRaids_LetterExtra_FrontierRaid_SanguophageFury>
   <FrontierRaids_LetterExtra_FrontierRaid_InnerSpew>Raiders dyed red spew fire. Raiders dyed green spray acid.</FrontierRaids_LetterExtra_FrontierRaid_InnerSpew>
 
-  <FrontierRaids_LetterExtra_FrontierRaid_Mechanitor>Mechanitors with mechlinks lead their mechanoids into battle. They have dyed their clothes in their favorite color. Because of their death acidifiers, their gear will melt away when they die.</FrontierRaids_LetterExtra_FrontierRaid_Mechanitor>
+  <FrontierRaids_LetterExtra_FrontierRaid_Mechanitor>Mechanitors are leading their mechanoids into battle. The mechanoids depend on the link to their masters.</FrontierRaids_LetterExtra_FrontierRaid_Mechanitor>
 
   <!-- Raid 15 -->
   <FrontierRaids_MechsBerserk>Mechanitor {0} died. {1} mechanoid(s) lost their link and went berserk.</FrontierRaids_MechsBerserk>
 
   <!-- Raid 16 -->
-  <FrontierRaids_LetterExtra_FrontierRaid_RebelNoble>A noble of the rebel imperials leads this raid. Once wounded, or after six hours, the noble will call in an escort squad by shuttle. Take the noble down first and the escort never comes. The noble carries a psylink neuroformer.</FrontierRaids_LetterExtra_FrontierRaid_RebelNoble>
+  <FrontierRaids_LetterExtra_FrontierRaid_RebelNoble>A noble of the rebel imperials leads this raid and will call for help when in danger. Do not give them time.</FrontierRaids_LetterExtra_FrontierRaid_RebelNoble>
   <FrontierRaids_NobleCalledEscort>{0} has called in {1} escort(s) by shuttle.</FrontierRaids_NobleCalledEscort>
 
   <!-- Raid 17 -->
-  <FrontierRaids_LetterExtra_FrontierRaid_TurretDefense>They seem to be planning to build a turret defense nearby: mini-turrets and hidden conduits powered by an unstable power cell, which explodes violently when damaged. Every three hours they get more supplies (twice in total) and expand it. They will not assault even when attacked, and after a day they retreat, taking their power cells. They brought an advanced component.</FrontierRaids_LetterExtra_FrontierRaid_TurretDefense>
+  <FrontierRaids_LetterExtra_FrontierRaid_TurretDefense>They seem to be planning to build a turret defense nearby. Left alone, it will keep growing. The power cells they use look unstable.</FrontierRaids_LetterExtra_FrontierRaid_TurretDefense>
   <FrontierRaids_TurretDefenseResupply>{0} received more supplies for the turret defense.</FrontierRaids_TurretDefenseResupply>
   <FrontierRaids_TurretDefenseRetreat>The turret builders are retreating with their power cells. The turrets remain.</FrontierRaids_TurretDefenseRetreat>
 
@@ -72,27 +72,28 @@
   <FrontierRaids_EndingRaidCancelledReactor>The ship reactor was destroyed. The expected large-scale raid has been called off.</FrontierRaids_EndingRaidCancelledReactor>
   <FrontierRaids_EndingRaidCancelledQuest>The royal ascent has failed. The expected large-scale raid has been called off.</FrontierRaids_EndingRaidCancelledQuest>
 
-  <FrontierRaids_LetterExtra_FrontierRaid_HunterDrone>Some raiders are wearing hunter packs. Once combat begins, they will release hunter drones that chase your colonists and explode. A drone also explodes where it is shot down. EMP can stun them for a moment.</FrontierRaids_LetterExtra_FrontierRaid_HunterDrone>
+  <FrontierRaids_LetterExtra_FrontierRaid_HunterDrone>Some raiders are wearing hunter packs. Stop the drones before they get close. EMP may help.</FrontierRaids_LetterExtra_FrontierRaid_HunterDrone>
 
   <!-- 습격 18: 은 요구 -->
   <FrontierRaids_ExtortionLetterLabel>Extortion: {0}</FrontierRaids_ExtortionLetterLabel>
-  <FrontierRaids_ExtortionLetterText>{0}, an envoy of {1}, is walking into your colony to demand {2} silver.\n\nTo pay, select a colonist and right-click {0} within one day.\n\nIf you do not pay in time, {0} will leave and raiders of {1} will arrive two days later. If you harm, capture or kill {0}, the raiders set out at once and arrive in two days.</FrontierRaids_ExtortionLetterText>
+  <FrontierRaids_ExtortionLetterText>{0}, an envoy of {1}, is walking into your colony to demand {2} silver, and will not wait for long.\n\nTo pay, select a colonist and right-click {0}. If you refuse or harm the envoy, {1} will retaliate.</FrontierRaids_ExtortionLetterText>
   <FrontierRaids_ExtortionPaid>{0} received the silver and is leaving.</FrontierRaids_ExtortionPaid>
   <FrontierRaids_ExtortionRaidComingLabel>Retaliation raid: {0}</FrontierRaids_ExtortionRaidComingLabel>
-  <FrontierRaids_ExtortionRefusedText>You did not pay what {1} demanded. Raiders of {0} are marching on your colony and will arrive in two days. You can follow them on the world map.</FrontierRaids_ExtortionRefusedText>
-  <FrontierRaids_ExtortionAttackedText>{1}, the envoy of {0}, was attacked. Raiders of {0} are marching on your colony and will arrive in two days. You can follow them on the world map.</FrontierRaids_ExtortionAttackedText>
+  <FrontierRaids_ExtortionRefusedText>You did not pay what {1} demanded. Raiders of {0} are marching on your colony. You can follow them on the world map.</FrontierRaids_ExtortionRefusedText>
+  <FrontierRaids_ExtortionAttackedText>{1}, the envoy of {0}, was attacked. Raiders of {0} are marching on your colony. You can follow them on the world map.</FrontierRaids_ExtortionAttackedText>
 
   <!-- 습격 20: 군락 여왕 발견 -->
-  <FrontierRaids_HiveQueenLetterText>Giant insects are tunneling towards you! Their hives will emerge in moments.\n\nA hive queen is growing inside one of them, the red one. In {0} days she will be born, and every insect will attack your colony and fight to the death.\n\nDestroy the red hive first and the queen will never be born. But beware - the insects will defend their home.</FrontierRaids_HiveQueenLetterText>
+  <FrontierRaids_HiveQueenLetterText>Giant insects are tunneling towards you! Their hives will emerge in moments.\n\nA hive queen is growing inside the red one. Stop her before she is born.</FrontierRaids_HiveQueenLetterText>
   <FrontierRaids_HiveQueenBornLabel>Hive queen born</FrontierRaids_HiveQueenBornLabel>
   <FrontierRaids_HiveQueenBornText>A hive queen has been born from the red hive! Every insect is attacking your colony alongside her.</FrontierRaids_HiveQueenBornText>
   <FrontierRaids_HiveQueenCancelled>The red hive was destroyed. The hive queen will not be born.</FrontierRaids_HiveQueenCancelled>
   <FrontierRaids_HiveQueenCountdown>Queen is born in: {0}</FrontierRaids_HiveQueenCountdown>
   <FrontierRaids_GravshipLandedLabel>Gravship emergency landing</FrontierRaids_GravshipLandedLabel>
-  <FrontierRaids_GravshipLandedText>An illegal trader gravship crewed by {0} has broken down and made an emergency landing nearby. All of its thrusters are wrecked. The crew will start repairs in 3 hours.\n\nOne day after landing, if every surviving thruster is repaired they will leave with their cargo. If even one is not, or all of them are destroyed, they will attack your colony.\n\nDefeat the whole crew and the cargo is yours.</FrontierRaids_GravshipLandedText>
+  <FrontierRaids_GravshipLandedText>An illegal trader gravship crewed by {0} has broken down and made an emergency landing nearby. The crew plans to repair its thrusters and leave with the cargo.\n\nIf they cannot leave, or take heavy losses, they will come for your colony. Defeat them all and the cargo is yours.</FrontierRaids_GravshipLandedText>
   <FrontierRaids_GravshipRepairStarted>The pirates have started repairing their gravship's thrusters.</FrontierRaids_GravshipRepairStarted>
   <FrontierRaids_GravshipAssaultLabel>Gravship crew attack</FrontierRaids_GravshipAssaultLabel>
   <FrontierRaids_GravshipAssaultText>The crew from {0} failed to repair their gravship. With no way to leave, the pirates are attacking your colony!</FrontierRaids_GravshipAssaultText>
+  <FrontierRaids_GravshipAssaultLossesText>The crew from {0} has taken too many losses to stay by the gravship. The pirates have given up on repairs and are attacking your colony!</FrontierRaids_GravshipAssaultLossesText>
   <FrontierRaids_GravshipLeftLabel>Gravship took off</FrontierRaids_GravshipLeftLabel>
   <FrontierRaids_GravshipLeftText>The pirates finished their repairs and left with their cargo. The landing site is burning.</FrontierRaids_GravshipLeftText>
   <FrontierRaids_GravshipDefeatedLabel>Gravship cargo secured</FrontierRaids_GravshipDefeatedLabel>
@@ -106,7 +107,7 @@
   <FrontierRaids_DuplicatorFailVacuum>Duplicator raids cannot happen in orbit or on asteroids.</FrontierRaids_DuplicatorFailVacuum>
 
   <!-- 습격 22: 복제술사 -->
-  <FrontierRaids_LetterExtra_FrontierRaid_Duplicator>There are duplicators among them. As soon as they enter the area, they will perform rituals to copy your most valuable colonist, two for each duplicator and three hours each. The copies will fight on their side.\n\nWhen the rituals are done they will attack. If any duplicator is hit, the rituals stop and they all attack at once.</FrontierRaids_LetterExtra_FrontierRaid_Duplicator>
+  <FrontierRaids_LetterExtra_FrontierRaid_Duplicator>There are duplicators among them. They will perform rituals where they enter to copy one of your colonists. Give them time and their numbers will grow, but they will not sit still if the rituals are disturbed.</FrontierRaids_LetterExtra_FrontierRaid_Duplicator>
   <FrontierRaids_DuplicatorRitualStarted>The duplicators have begun their duplication rituals.</FrontierRaids_DuplicatorRitualStarted>
   <FrontierRaids_DuplicatorCloned>A duplicator has created a hostile copy of {0}.</FrontierRaids_DuplicatorCloned>
   <FrontierRaids_DuplicatorAssault>The duplicators and their followers are attacking your colony!</FrontierRaids_DuplicatorAssault>
@@ -114,17 +115,17 @@
   <!-- 습격 23: 고통의 기계인간 -->
   <FrontierRaids_HumanMechName>Unknown</FrontierRaids_HumanMechName>
   <FrontierRaids_HumanMechLabel>Tormented cyborg</FrontierRaids_HumanMechLabel>
-  <FrontierRaids_HumanMechText>Something that used to be human has appeared outside your colony. Its body has been rebuilt into a machine, and pain radiates from it. It is dormant for now, but it will wake if attacked.\n\nOnce awake it strikes everyone nearby with the powers of a nociosphere, teleporting away from anyone who gets close. Its wounds close almost at once until its regeneration runs out. After every two hours of fighting it overloads for an hour, and its armor is halved.\n\nOthers have noticed it too. A hostile group will arrive in about 3 hours to claim it. If it survives for one day, it will disappear.</FrontierRaids_HumanMechText>
+  <FrontierRaids_HumanMechText>Something that used to be human has appeared outside your colony, and pain radiates from it. It is dormant for now, but it will wake if disturbed.\n\nIt regenerates at a startling rate, though a long fight may expose a weakness. Others seem to be after it too.</FrontierRaids_HumanMechText>
   <FrontierRaids_HumanMechHuntersLabel>Hunters: {0}</FrontierRaids_HumanMechHuntersLabel>
-  <FrontierRaids_HumanMechHuntersText>Fighters from {0} have arrived to hunt the tormented cyborg. They will also attack any of your people who come close.\n\nWhoever kills it, they will try to carry its loot crate off the map. Bring down the carrier to take the crate back.</FrontierRaids_HumanMechHuntersText>
+  <FrontierRaids_HumanMechHuntersText>Fighters from {0} have arrived to hunt the tormented cyborg. They will also attack any of your people who come close.\n\nThey are after the loot it will leave behind.</FrontierRaids_HumanMechHuntersText>
   <FrontierRaids_HumanMechAwake>The tormented cyborg has awakened!</FrontierRaids_HumanMechAwake>
-  <FrontierRaids_HumanMechOverload>The tormented cyborg has overloaded. It cannot act for an hour and its armor is halved.</FrontierRaids_HumanMechOverload>
+  <FrontierRaids_HumanMechOverload>The tormented cyborg has overloaded. For now it cannot act and its defenses are weakened.</FrontierRaids_HumanMechOverload>
   <FrontierRaids_HumanMechOverloadEnd>The tormented cyborg has recovered from its overload.</FrontierRaids_HumanMechOverloadEnd>
   <FrontierRaids_HumanMechLeftLabel>Tormented cyborg left</FrontierRaids_HumanMechLeftLabel>
   <FrontierRaids_HumanMechLeftText>The tormented cyborg has vanished. Anyone hunting it is leaving too.</FrontierRaids_HumanMechLeftText>
   <FrontierRaids_HumanMechKilledLabel>Tormented cyborg destroyed</FrontierRaids_HumanMechKilledLabel>
   <FrontierRaids_HumanMechKilledText>The tormented cyborg has been destroyed, leaving a sealed crate behind. Select a colonist and right-click the crate to open it.</FrontierRaids_HumanMechKilledText>
-  <FrontierRaids_HumanMechKilledContestedText>The tormented cyborg has been destroyed, leaving a sealed crate behind.\n\nFighters from {0} are trying to carry the crate off the map. Bring down the carrier or open the crate first to claim it.</FrontierRaids_HumanMechKilledContestedText>
+  <FrontierRaids_HumanMechKilledContestedText>The tormented cyborg has been destroyed, leaving a sealed crate behind.\n\nFighters from {0} are after the crate. Do not let them take it.</FrontierRaids_HumanMechKilledContestedText>
   <FrontierRaids_HumanMechCrateStolen>{0} left the area with the loot crate.</FrontierRaids_HumanMechCrateStolen>
   <FrontierRaids_HumanMechCrateSafe>No hunters are left. The loot crate is yours.</FrontierRaids_HumanMechCrateSafe>
   <FrontierRaids_HumanMechOpenCrate>Open crate</FrontierRaids_HumanMechOpenCrate>

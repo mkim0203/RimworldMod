@@ -17,7 +17,7 @@ namespace FrontierRaids
         Waiting,   // 착지 후 3시간
         Repairing, // 수리 중 ~ 이륙 대기
         TakingOff, // 이륙 연출 중
-        Assault    // 1일 안에 수리 실패 → 정착지 공격
+        Assault    // 1일 안에 수리 실패 또는 피해 10% 이상 → 정착지 공격
     }
 
     // 습격 21: 해적 부양선 1척의 진행 상태(저장됨).
@@ -30,6 +30,7 @@ namespace FrontierRaids
         private const int StayTicks = GenDate.TicksPerDay;
         private const int BoardBeforeTicks = GenDate.TicksPerHour;
         private const float RepairedHitPointsPct = 0.5f;
+        private const float AssaultLossFraction = 0.1f;
 
         private PirateShipPhase phase;
         private Faction faction;
@@ -395,6 +396,13 @@ namespace FrontierRaids
                 return;
             }
 
+            // 2026-12-31 사용자 요청: 사거리 긴 무기로 견제만 당하다 죽지 않도록, 피해가 크면 수리를 그만두고 모두 공격합니다.
+            if (phase != PirateShipPhase.Assault && HeavyLosses)
+            {
+                StartAssault("FrontierRaids_GravshipAssaultLossesText");
+                return;
+            }
+
             int elapsed = Find.TickManager.TicksGame - landedTick;
             if (phase == PirateShipPhase.Waiting && elapsed >= RepairDelayTicks)
             {
@@ -406,13 +414,24 @@ namespace FrontierRaids
             {
                 if (!AllRepaired)
                 {
-                    StartAssault();
+                    StartAssault("FrontierRaids_GravshipAssaultText");
                 }
                 else if (CutsceneFree)
                 {
                     BeginTakeoff();
                 }
             }
+        }
+
+        // 부양선 건물의 10% 이상이 파괴됐거나, 타고 온 사람의 10% 이상이 죽었으면 참(둘 중 하나, 동물은 세지 않음) [해석].
+        // 부서진 건물과 시신까지 사라진 해적은 저장 후 불러오면 null이 되므로 null도 손실로 셉니다.
+        private bool HeavyLosses =>
+            LostEnough(structure.Count(t => t == null || t.Destroyed), structure.Count)
+            || LostEnough(pirates.Count(p => p == null || (p.RaceProps.Humanlike && p.Dead)), pirates.Count(p => p == null || p.RaceProps.Humanlike));
+
+        private static bool LostEnough(int lost, int total)
+        {
+            return lost > 0 && lost >= total * AssaultLossFraction;
         }
 
         private bool CanStillFight(Pawn p)
@@ -454,7 +473,7 @@ namespace FrontierRaids
             return t != null && t.Spawned && (t.IsBrokenDown() || t.HitPoints < t.MaxHitPoints);
         }
 
-        private void StartAssault()
+        private void StartAssault(string letterTextKey)
         {
             phase = PirateShipPhase.Assault;
             List<Pawn> attackers = pirates.Where(CanStillFight).ToList();
@@ -465,7 +484,7 @@ namespace FrontierRaids
                 p.jobs?.EndCurrentJob(JobCondition.InterruptForced);
             }
 
-            Find.LetterStack.ReceiveLetter("FrontierRaids_GravshipAssaultLabel".Translate(), "FrontierRaids_GravshipAssaultText".Translate(faction.Name),
+            Find.LetterStack.ReceiveLetter("FrontierRaids_GravshipAssaultLabel".Translate(), letterTextKey.Translate(faction.Name),
                 LetterDefOf.ThreatBig, new LookTargets(attackers), faction);
             Find.TickManager.slower.SignalForceNormalSpeedShort();
         }
@@ -633,7 +652,6 @@ namespace FrontierRaids
                 cargo = cargo ?? new List<Thing>();
                 pirates = pirates ?? new List<Pawn>();
                 cells = cells ?? new HashSet<IntVec3>();
-                structure.RemoveAll(t => t == null);
                 if (phase != PirateShipPhase.None && !ModsConfig.OdysseyActive)
                 {
                     Clear();

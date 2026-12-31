@@ -32,29 +32,29 @@
   <FrontierRaids_RaidFailed>无法触发：{0}。请检查触发条件。</FrontierRaids_RaidFailed>
 
   <!-- Extra letter text per raid (key: FrontierRaids_LetterExtra_ + IncidentDef defName) -->
-  <FrontierRaids_LetterExtra_FrontierRaid_UniqueWeapon>部分袭击者携带着特化武器，他们的衣服染成了自己最喜欢的颜色。由于体内植入了质溶器，他们死亡后装备会随之溶解。</FrontierRaids_LetterExtra_FrontierRaid_UniqueWeapon>
+  <FrontierRaids_LetterExtra_FrontierRaid_UniqueWeapon>部分袭击者携带着特化武器。即使击败他们，也很难得到这些装备。</FrontierRaids_LetterExtra_FrontierRaid_UniqueWeapon>
   <FrontierRaids_LetterExtra_FrontierRaid_ShootingSpecialist>袭击者中混有射击专家，他们的衣服染成了自己最喜欢的颜色。他们很快就会使用射手命令，提升同伴的射击精度。</FrontierRaids_LetterExtra_FrontierRaid_ShootingSpecialist>
   <FrontierRaids_LetterExtra_FrontierRaid_MeleeSpecialist>袭击者中混有格斗专家，他们的衣服染成了自己最喜欢的颜色。战斗一开始，他们就会陷入狂暴恍惚。</FrontierRaids_LetterExtra_FrontierRaid_MeleeSpecialist>
-  <FrontierRaids_LetterExtra_FrontierRaid_DeadlifeDust>袭击者中混有古怪同伴，他们体内藏着被腐化的超凡造物。当附近堆积起尸体时，他们会释放死灵尘，将死者唤起为蹒跚怪。</FrontierRaids_LetterExtra_FrontierRaid_DeadlifeDust>
+  <FrontierRaids_LetterExtra_FrontierRaid_DeadlifeDust>袭击者中混有古怪同伴。不要让尸体堆积在他们附近。</FrontierRaids_LetterExtra_FrontierRaid_DeadlifeDust>
   <FrontierRaids_LetterExtra_FrontierRaid_TurretPack>部分袭击者背着炮塔背包。受到攻击时，他们会在附近部署炮塔。</FrontierRaids_LetterExtra_FrontierRaid_TurretPack>
   <FrontierRaids_LetterExtra_FrontierRaid_PsychicAnimalPulser>这名袭击者携带着动物心灵脉冲发生器，附近的动物将会发狂。同时，一群猎杀人类的动物也在逼近。</FrontierRaids_LetterExtra_FrontierRaid_PsychicAnimalPulser>
   <FrontierRaids_LetterExtra_FrontierRaid_BiomutationPulser>这名袭击者携带着动物突变脉冲发生器，附近的动物将会变成血肉兽。</FrontierRaids_LetterExtra_FrontierRaid_BiomutationPulser>
   <FrontierRaids_LetterExtra_FrontierRaid_MixedFactions>这是一支由多个派系拼凑而成的神秘队伍。不同的种族、机械与怪物正一同行动。</FrontierRaids_LetterExtra_FrontierRaid_MixedFactions>
-  <FrontierRaids_LetterExtra_FrontierRaid_UnnaturalRegeneration>那些把衣服和头发染成自己最喜欢颜色的袭击者拥有异常的再生能力。他们的伤口会迅速愈合，在再生能力耗尽之前不会死亡。</FrontierRaids_LetterExtra_FrontierRaid_UnnaturalRegeneration>
+  <FrontierRaids_LetterExtra_FrontierRaid_UnnaturalRegeneration>部分袭击者拥有异常的再生能力。但这种力量终究会有极限。</FrontierRaids_LetterExtra_FrontierRaid_UnnaturalRegeneration>
   <FrontierRaids_LetterExtra_FrontierRaid_SanguophageFury>袭击者中混有继承了赫血种血脉的炎魔种。他们就是那些把衣服和头发染成自己最喜欢颜色的人。</FrontierRaids_LetterExtra_FrontierRaid_SanguophageFury>
   <FrontierRaids_LetterExtra_FrontierRaid_InnerSpew>染成红色的袭击者会喷吐火焰，染成绿色的袭击者会喷吐酸液。</FrontierRaids_LetterExtra_FrontierRaid_InnerSpew>
 
-  <FrontierRaids_LetterExtra_FrontierRaid_Mechanitor>植入了机控中枢的机械师正率领机械族前来作战，他们的衣服染成了自己最喜欢的颜色。由于体内植入了质溶器，他们死亡后装备会随之溶解。</FrontierRaids_LetterExtra_FrontierRaid_Mechanitor>
+  <FrontierRaids_LetterExtra_FrontierRaid_Mechanitor>机械师正率领机械族前来作战。这些机械族依赖着与主人的连接。</FrontierRaids_LetterExtra_FrontierRaid_Mechanitor>
 
   <!-- Raid 15 -->
   <FrontierRaids_MechsBerserk>机械师{0}已死亡。{1}台机械族失去连接，陷入狂暴。</FrontierRaids_MechsBerserk>
 
   <!-- Raid 16 -->
-  <FrontierRaids_LetterExtra_FrontierRaid_RebelNoble>一名帝国叛军的贵族率领着这次袭击。贵族一旦受伤，或在六小时之后，就会用穿梭机召来护卫队。抢先击倒贵族，护卫队就不会出现。这名贵族随身带着一个启灵装置。</FrontierRaids_LetterExtra_FrontierRaid_RebelNoble>
+  <FrontierRaids_LetterExtra_FrontierRaid_RebelNoble>一名帝国叛军的贵族率领着这次袭击，遇到危险时会呼叫支援。不要给对方时间。</FrontierRaids_LetterExtra_FrontierRaid_RebelNoble>
   <FrontierRaids_NobleCalledEscort>{0}用穿梭机召来了{1}名护卫。</FrontierRaids_NobleCalledEscort>
 
   <!-- Raid 17 -->
-  <FrontierRaids_LetterExtra_FrontierRaid_TurretDefense>他们似乎打算在附近修建炮塔防线：由不稳定能量电池供电的小型自动机枪塔和隐藏电缆。这种电池受损时会剧烈爆炸。他们每三小时会得到一次补给（共两次）并扩建防线。即使受到攻击，他们也不会发起进攻；一天后，他们会带着能量电池撤退。他们还带来了一个高级零部件。</FrontierRaids_LetterExtra_FrontierRaid_TurretDefense>
+  <FrontierRaids_LetterExtra_FrontierRaid_TurretDefense>他们似乎打算在附近修建炮塔防线。如果放任不管，防线会不断扩大。他们使用的能量电池看起来并不稳定。</FrontierRaids_LetterExtra_FrontierRaid_TurretDefense>
   <FrontierRaids_TurretDefenseResupply>{0}收到了用于修建炮塔防线的补给。</FrontierRaids_TurretDefenseResupply>
   <FrontierRaids_TurretDefenseRetreat>修建炮塔的袭击者正带着能量电池撤退。炮塔留在了原地。</FrontierRaids_TurretDefenseRetreat>
 
@@ -72,27 +72,28 @@
   <FrontierRaids_EndingRaidCancelledReactor>飞船反应堆已被摧毁。预计中的大规模袭击已取消。</FrontierRaids_EndingRaidCancelledReactor>
   <FrontierRaids_EndingRaidCancelledQuest>接待至高星系主宰的任务已失败。预计中的大规模袭击已取消。</FrontierRaids_EndingRaidCancelledQuest>
 
-  <FrontierRaids_LetterExtra_FrontierRaid_HunterDrone>部分袭击者背着猎手背包。战斗开始后，他们会放出猎手无人机，追逐你的殖民者并自爆。无人机被击落时也会在原地爆炸。EMP 可以让它们短暂瘫痪。</FrontierRaids_LetterExtra_FrontierRaid_HunterDrone>
+  <FrontierRaids_LetterExtra_FrontierRaid_HunterDrone>部分袭击者背着猎手背包。在无人机靠近之前拦住它们。EMP 或许会有帮助。</FrontierRaids_LetterExtra_FrontierRaid_HunterDrone>
 
   <!-- 습격 18: 은 요구 -->
   <FrontierRaids_ExtortionLetterLabel>勒索：{0}</FrontierRaids_ExtortionLetterLabel>
-  <FrontierRaids_ExtortionLetterText>{1}的使者{0}正走向你的殖民地，要求你交出{2}白银。\n\n如要支付，请在一天内选中一名殖民者并右键点击{0}。\n\n如果没有按时支付，{0}会离开，{1}的袭击者将在两天后抵达。如果你伤害、俘虏或杀死{0}，袭击者会立即出发，并在两天后抵达。</FrontierRaids_ExtortionLetterText>
+  <FrontierRaids_ExtortionLetterText>{1}的使者{0}正走向你的殖民地，要求你交出{2}白银。对方不会等太久。\n\n如要支付，请选中一名殖民者并右键点击{0}。如果拒绝或伤害使者，{1}将会报复。</FrontierRaids_ExtortionLetterText>
   <FrontierRaids_ExtortionPaid>{0}收下了白银，正在离开。</FrontierRaids_ExtortionPaid>
   <FrontierRaids_ExtortionRaidComingLabel>报复袭击：{0}</FrontierRaids_ExtortionRaidComingLabel>
-  <FrontierRaids_ExtortionRefusedText>你没有满足{1}的要求。{0}的袭击者正向你的殖民地进军，将在两天后抵达。你可以在世界地图上查看他们的行踪。</FrontierRaids_ExtortionRefusedText>
-  <FrontierRaids_ExtortionAttackedText>{0}的使者{1}遭到了攻击。{0}的袭击者正向你的殖民地进军，将在两天后抵达。你可以在世界地图上查看他们的行踪。</FrontierRaids_ExtortionAttackedText>
+  <FrontierRaids_ExtortionRefusedText>你没有满足{1}的要求。{0}的袭击者正向你的殖民地进军。你可以在世界地图上查看他们的行踪。</FrontierRaids_ExtortionRefusedText>
+  <FrontierRaids_ExtortionAttackedText>{0}的使者{1}遭到了攻击。{0}的袭击者正向你的殖民地进军。你可以在世界地图上查看他们的行踪。</FrontierRaids_ExtortionAttackedText>
 
   <!-- 습격 20: 군락 여왕 발견 -->
-  <FrontierRaids_HiveQueenLetterText>一大群巨型虫族正在向你挖掘而来！它们的虫巢很快就会破土而出。\n\n其中一个红色虫巢里正孕育着虫后。{0}天后虫后就会诞生，届时所有虫族都会进攻你的殖民地，至死方休。\n\n抢先摧毁红色虫巢，虫后就不会诞生。但是要当心——虫族会保卫它们的家园。</FrontierRaids_HiveQueenLetterText>
+  <FrontierRaids_HiveQueenLetterText>一大群巨型虫族正在向你挖掘而来！它们的虫巢很快就会破土而出。\n\n其中的红色虫巢里正孕育着虫后。在虫后诞生之前阻止它。</FrontierRaids_HiveQueenLetterText>
   <FrontierRaids_HiveQueenBornLabel>虫后诞生</FrontierRaids_HiveQueenBornLabel>
   <FrontierRaids_HiveQueenBornText>虫后从红色虫巢中诞生了！所有虫族正与它一同进攻你的殖民地。</FrontierRaids_HiveQueenBornText>
   <FrontierRaids_HiveQueenCancelled>红色虫巢已被摧毁。虫后不会诞生了。</FrontierRaids_HiveQueenCancelled>
   <FrontierRaids_HiveQueenCountdown>虫后诞生倒计时：{0}</FrontierRaids_HiveQueenCountdown>
   <FrontierRaids_GravshipLandedLabel>逆重飞船迫降</FrontierRaids_GravshipLandedLabel>
-  <FrontierRaids_GravshipLandedText>一艘由{0}驾驶的非法商队逆重飞船发生故障，迫降在附近。它的推进器全部损坏，船员将在3小时后开始修理。\n\n迫降一天后，如果所有尚存的推进器都已修好，他们就会带着货物离开。只要还有一台没有修好，或者推进器全部被毁，他们就会进攻你的殖民地。\n\n击败全部船员，货物就归你了。</FrontierRaids_GravshipLandedText>
+  <FrontierRaids_GravshipLandedText>一艘由{0}驾驶的非法商队逆重飞船发生故障，迫降在附近。船员打算修好推进器，带着货物离开。\n\n如果无法离开或损失惨重，他们就会进攻你的殖民地。击败全部船员，货物就归你了。</FrontierRaids_GravshipLandedText>
   <FrontierRaids_GravshipRepairStarted>海盗开始修理逆重飞船的推进器。</FrontierRaids_GravshipRepairStarted>
   <FrontierRaids_GravshipAssaultLabel>逆重飞船船员来袭</FrontierRaids_GravshipAssaultLabel>
   <FrontierRaids_GravshipAssaultText>{0}的船员没能修好逆重飞船。无路可走的海盗正在进攻你的殖民地！</FrontierRaids_GravshipAssaultText>
+  <FrontierRaids_GravshipAssaultLossesText>{0}的船员损失惨重。海盗放弃了修理逆重飞船，正在全力进攻你的殖民地！</FrontierRaids_GravshipAssaultLossesText>
   <FrontierRaids_GravshipLeftLabel>逆重飞船起飞</FrontierRaids_GravshipLeftLabel>
   <FrontierRaids_GravshipLeftText>海盗完成了修理，带着货物离开了。飞船的降落点正在燃烧。</FrontierRaids_GravshipLeftText>
   <FrontierRaids_GravshipDefeatedLabel>已夺得逆重飞船货物</FrontierRaids_GravshipDefeatedLabel>
@@ -106,7 +107,7 @@
   <FrontierRaids_DuplicatorFailVacuum>复制师袭击不会在轨道或小行星上发生。</FrontierRaids_DuplicatorFailVacuum>
 
   <!-- 습격 22: 복제술사 -->
-  <FrontierRaids_LetterExtra_FrontierRaid_Duplicator>他们之中有复制师。一进入这片区域，他们就会举行仪式，复制你最有价值的殖民者。每名复制师举行两次，每次三小时。复制体会为他们而战。\n\n仪式全部结束后，他们就会进攻。只要有任何一名复制师被击中，仪式就会中止，所有人会立即发起进攻。</FrontierRaids_LetterExtra_FrontierRaid_Duplicator>
+  <FrontierRaids_LetterExtra_FrontierRaid_Duplicator>他们之中有复制师。他们打算就地举行仪式，复制你的殖民者。给他们时间，敌人就会增多；但如果仪式受到干扰，他们也不会坐视不管。</FrontierRaids_LetterExtra_FrontierRaid_Duplicator>
   <FrontierRaids_DuplicatorRitualStarted>复制师开始了复制仪式。</FrontierRaids_DuplicatorRitualStarted>
   <FrontierRaids_DuplicatorCloned>一名复制师制造出了{0}的敌对复制体。</FrontierRaids_DuplicatorCloned>
   <FrontierRaids_DuplicatorAssault>复制师和他们的追随者正在进攻你的殖民地！</FrontierRaids_DuplicatorAssault>
@@ -114,17 +115,17 @@
   <!-- 습격 23: 고통의 기계인간 -->
   <FrontierRaids_HumanMechName>未知</FrontierRaids_HumanMechName>
   <FrontierRaids_HumanMechLabel>苦痛改造人</FrontierRaids_HumanMechLabel>
-  <FrontierRaids_HumanMechText>某个曾经是人类的东西出现在殖民地外。它的身体被改造成了机器，痛苦从中不断散发。它目前处于休眠状态，但受到攻击就会苏醒。\n\n苏醒后，它会用苦痛之球的力量攻击附近的所有人，并以传送躲开靠近它的人。在再生能力耗尽之前，它的伤口几乎会立刻愈合。每战斗两小时，它就会过载一小时，期间护甲减半。\n\n还有其他人也盯上了它。一支敌对势力将在大约3小时后前来夺取它。如果它存活满一天，就会消失。</FrontierRaids_HumanMechText>
+  <FrontierRaids_HumanMechText>某个曾经是人类的东西出现在殖民地外，痛苦从中不断散发。它目前处于休眠状态，但受到惊扰就会苏醒。\n\n它的再生速度惊人，不过长时间战斗或许会让它露出破绽。似乎还有其他人也盯上了它。</FrontierRaids_HumanMechText>
   <FrontierRaids_HumanMechHuntersLabel>猎手来袭：{0}</FrontierRaids_HumanMechHuntersLabel>
-  <FrontierRaids_HumanMechHuntersText>{0}的战士前来猎杀苦痛改造人。他们也会攻击任何靠近的殖民者。\n\n无论是谁杀死了它，他们都会试图把战利品箱带离地图。击倒搬运者就能夺回箱子。</FrontierRaids_HumanMechHuntersText>
+  <FrontierRaids_HumanMechHuntersText>{0}的战士前来猎杀苦痛改造人。他们也会攻击任何靠近的殖民者。\n\n他们的目标是它留下的战利品。</FrontierRaids_HumanMechHuntersText>
   <FrontierRaids_HumanMechAwake>苦痛改造人苏醒了！</FrontierRaids_HumanMechAwake>
-  <FrontierRaids_HumanMechOverload>苦痛改造人过载了。它在一小时内无法行动，护甲减半。</FrontierRaids_HumanMechOverload>
+  <FrontierRaids_HumanMechOverload>苦痛改造人过载了。它暂时无法行动，防御也变弱了。</FrontierRaids_HumanMechOverload>
   <FrontierRaids_HumanMechOverloadEnd>苦痛改造人已从过载中恢复。</FrontierRaids_HumanMechOverloadEnd>
   <FrontierRaids_HumanMechLeftLabel>苦痛改造人已离开</FrontierRaids_HumanMechLeftLabel>
   <FrontierRaids_HumanMechLeftText>苦痛改造人消失了。猎杀它的人也在离开。</FrontierRaids_HumanMechLeftText>
   <FrontierRaids_HumanMechKilledLabel>苦痛改造人已被消灭</FrontierRaids_HumanMechKilledLabel>
   <FrontierRaids_HumanMechKilledText>苦痛改造人已被消灭，留下了一个密封的箱子。选中一名殖民者并右键点击箱子即可打开。</FrontierRaids_HumanMechKilledText>
-  <FrontierRaids_HumanMechKilledContestedText>苦痛改造人已被消灭，留下了一个密封的箱子。\n\n{0}的战士正试图把箱子带离地图。击倒搬运者，或抢先打开箱子，就能得到它。</FrontierRaids_HumanMechKilledContestedText>
+  <FrontierRaids_HumanMechKilledContestedText>苦痛改造人已被消灭，留下了一个密封的箱子。\n\n{0}的战士正盯着这个箱子。别让他们抢走。</FrontierRaids_HumanMechKilledContestedText>
   <FrontierRaids_HumanMechCrateStolen>{0}的人带着战利品箱离开了这片区域。</FrontierRaids_HumanMechCrateStolen>
   <FrontierRaids_HumanMechCrateSafe>已经没有猎手了。战利品箱归你了。</FrontierRaids_HumanMechCrateSafe>
   <FrontierRaids_HumanMechOpenCrate>打开箱子</FrontierRaids_HumanMechOpenCrate>

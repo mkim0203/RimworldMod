@@ -2,58 +2,58 @@
 <LanguageData>
 
   <FrontierRaid_UniqueWeapon.label>特化武器袭击</FrontierRaid_UniqueWeapon.label>
-  <FrontierRaid_UniqueWeapon.description>部分使用远程武器的袭击者会携带特化武器出现。他们植入了质溶器，死亡后装备会溶解。</FrontierRaid_UniqueWeapon.description>
+  <FrontierRaid_UniqueWeapon.description>部分袭击者携带着特化武器出现。</FrontierRaid_UniqueWeapon.description>
 
   <FrontierRaid_ShootingSpecialist.label>射击专家袭击</FrontierRaid_ShootingSpecialist.label>
-  <FrontierRaid_ShootingSpecialist.description>部分袭击者（5%，最多10人）会以射击专家的身份出现，并在5秒后使用射手命令，提升附近友军的射击精度。</FrontierRaid_ShootingSpecialist.description>
+  <FrontierRaid_ShootingSpecialist.description>袭击者中混有能提升同伴射击精度的射击专家。</FrontierRaid_ShootingSpecialist.description>
 
   <FrontierRaid_MeleeSpecialist.label>格斗专家袭击</FrontierRaid_MeleeSpecialist.label>
-  <FrontierRaid_MeleeSpecialist.description>部分袭击者（5%，最多10人）会以格斗专家的身份出现，战斗开始后陷入狂暴恍惚。</FrontierRaid_MeleeSpecialist.description>
+  <FrontierRaid_MeleeSpecialist.description>袭击者中混有会在战斗中陷入狂暴的格斗专家。</FrontierRaid_MeleeSpecialist.description>
 
   <FrontierRaid_DeadlifeDust.label>死灵尘袭击</FrontierRaid_DeadlifeDust.label>
-  <FrontierRaid_DeadlifeDust.description>部分袭击者（5%，最多10人）是能够释放死灵尘的古怪同伴。当附近有3具或更多尸体时，他们会释放死灵尘，将死者唤起为蹒跚怪。</FrontierRaid_DeadlifeDust.description>
+  <FrontierRaid_DeadlifeDust.description>袭击者中混有能操纵死者的古怪同伴。</FrontierRaid_DeadlifeDust.description>
 
   <FrontierRaid_TurretPack.label>炮塔背包袭击</FrontierRaid_TurretPack.label>
-  <FrontierRaid_TurretPack.description>部分袭击者（5%，最多20人）会背着炮塔背包出现。受到攻击时，他们会在附近部署炮塔。</FrontierRaid_TurretPack.description>
+  <FrontierRaid_TurretPack.description>部分袭击者背着炮塔背包出现。</FrontierRaid_TurretPack.description>
 
   <FrontierRaid_PsychicAnimalPulser.label>动物心灵脉冲袭击</FrontierRaid_PsychicAnimalPulser.label>
-  <FrontierRaid_PsychicAnimalPulser.description>仅有一名袭击者，抵达后立即使用动物心灵脉冲发生器，同时还会出现一群猎杀人类的动物。</FrontierRaid_PsychicAnimalPulser.description>
+  <FrontierRaid_PsychicAnimalPulser.description>一名袭击者带着动物心灵脉冲发生器出现。</FrontierRaid_PsychicAnimalPulser.description>
 
   <FrontierRaid_BiomutationPulser.label>动物突变脉冲袭击</FrontierRaid_BiomutationPulser.label>
-  <FrontierRaid_BiomutationPulser.description>仅有一名袭击者，抵达后立即使用动物突变脉冲发生器。附近的动物会变成血肉兽。</FrontierRaid_BiomutationPulser.description>
+  <FrontierRaid_BiomutationPulser.description>一名袭击者带着动物突变脉冲发生器出现。</FrontierRaid_BiomutationPulser.description>
 
   <FrontierRaid_MixedFactions.label>混合派系袭击</FrontierRaid_MixedFactions.label>
-  <FrontierRaid_MixedFactions.description>来自多个派系的袭击者组成一队共同来袭。机械族、其他种族和 Anomaly 实体可能一同出现（不包括虫族）。</FrontierRaid_MixedFactions.description>
+  <FrontierRaid_MixedFactions.description>来自多个派系的袭击者组成一队共同来袭。</FrontierRaid_MixedFactions.description>
 
   <FrontierRaid_TwoFactions.label>双派系交战袭击</FrontierRaid_TwoFactions.label>
-  <FrontierRaid_TwoFactions.description>两个互相敌对的派系同时来袭，各占一半规模。双方相遇时会互相交战。</FrontierRaid_TwoFactions.description>
+  <FrontierRaid_TwoFactions.description>两个互相敌对的派系同时来袭。</FrontierRaid_TwoFactions.description>
 
   <FrontierRaid_UnnaturalRegeneration.label>异常再生袭击</FrontierRaid_UnnaturalRegeneration.label>
-  <FrontierRaid_UnnaturalRegeneration.description>部分袭击者（5%，最多10人）拥有高速再生能力。在储存的再生量耗尽之前，他们会迅速愈合伤口，且不会被杀死。</FrontierRaid_UnnaturalRegeneration.description>
+  <FrontierRaid_UnnaturalRegeneration.description>部分袭击者拥有异常的再生能力。</FrontierRaid_UnnaturalRegeneration.description>
 
   <FrontierRaid_SanguophageFury.label>赫血种之怒</FrontierRaid_SanguophageFury.label>
-  <FrontierRaid_SanguophageFury.description>部分袭击者（5%，最多20人）是携带赫血种基因的炎魔种。</FrontierRaid_SanguophageFury.description>
+  <FrontierRaid_SanguophageFury.description>袭击者中混有携带赫血种基因的炎魔种。</FrontierRaid_SanguophageFury.description>
 
   <FrontierRaid_InnerSpew.label>由内喷涌</FrontierRaid_InnerSpew.label>
-  <FrontierRaid_InnerSpew.description>部分袭击者（10%，最多30人）拥有火焰吐息或酸液喷吐基因。喷火者的衣服和头发染成红色，喷酸者染成绿色。</FrontierRaid_InnerSpew.description>
+  <FrontierRaid_InnerSpew.description>部分袭击者能够喷吐火焰或酸液。</FrontierRaid_InnerSpew.description>
 
   <FrontierRaid_Mechanitor.label>机械师袭击</FrontierRaid_Mechanitor.label>
-  <FrontierRaid_Mechanitor.description>敌对机械师（最多5人）从地图边缘步行进入，每人率领一支占用6点机械带宽的机械族小队。剩余的袭击点数由普通袭击者填补。仅在殖民地财富达到100,000后发生。</FrontierRaid_Mechanitor.description>
+  <FrontierRaid_Mechanitor.description>敌对机械师率领机械族来袭。需要殖民地财富达到100,000。</FrontierRaid_Mechanitor.description>
 
   <FrontierRaid_RebelNoble.label>叛乱贵族袭击</FrontierRaid_RebelNoble.label>
-  <FrontierRaid_RebelNoble.description>帝国叛军的一名敌对贵族带着少量护卫从地图边缘步行进入。贵族受伤或经过六小时后，会用穿梭机召来护卫队。抢先击倒贵族，护卫队就不会出现。这名贵族不会使用灵能，但随身带着一个启灵装置。</FrontierRaid_RebelNoble.description>
+  <FrontierRaid_RebelNoble.description>帝国叛军的一名贵族带着少量护卫出现。</FrontierRaid_RebelNoble.description>
   <FrontierRaid_TurretDefense.label>炮塔防线袭击</FrontierRaid_TurretDefense.label>
-  <FrontierRaid_TurretDefense.description>两到五名敌对的建造者带着材料和不稳定能量电池，乘空投舱降落在地图边缘。他们像围攻者一样扎营，但不架设迫击炮，而是用小型自动机枪塔、隐藏电缆和环绕炮塔的沙袋修建15x15的防线。抵达后每三小时会收到一次补给并扩建防线，共两次。即使受到攻击，他们也不会转为进攻。一天后，他们会带着能量电池撤退。将他们全部杀死，补给就会停止。他们还会带来一个高级零部件。</FrontierRaid_TurretDefense.description>
+  <FrontierRaid_TurretDefense.description>敌人在地图边缘修建炮塔防线。</FrontierRaid_TurretDefense.description>
   <FrontierRaid_Extortion.label>勒索白银</FrontierRaid_Extortion.label>
-  <FrontierRaid_Extortion.description>敌对派系的一名使者步行前来索要白银（袭击点数 x1.5，300 至 2,000）。请在一天内选中殖民者并右键点击使者来支付。如果拒绝支付，或伤害、俘虏、杀死使者，一支袭击队伍会穿越世界地图向你的殖民地进军，并在两天后抵达。</FrontierRaid_Extortion.description>
+  <FrontierRaid_Extortion.description>敌对派系的一名使者前来索要白银。</FrontierRaid_Extortion.description>
   <FrontierRaid_HiveQueen.label>发现虫后</FrontierRaid_HiveQueen.label>
-  <FrontierRaid_HiveQueen.description>虫巢会在山岩顶下或污染地面上破土而出，其中包括一个红色的虫后巢穴。五天后虫后会从中诞生，地图上的所有虫族都会进攻你的殖民地，至死方休。抢先摧毁红色虫巢，虫后就不会诞生。</FrontierRaid_HiveQueen.description>
+  <FrontierRaid_HiveQueen.description>虫巢破土而出，其中的红色虫巢里正孕育着虫后。</FrontierRaid_HiveQueen.description>
   <FrontierRaid_HunterDrone.label>猎手无人机袭击</FrontierRaid_HunterDrone.label>
-  <FrontierRaid_HunterDrone.description>部分袭击者（5%，最多20人）会背着猎手背包出现。战斗开始后，他们各自放出一架猎手无人机，追逐你的殖民者并在其身旁爆炸。</FrontierRaid_HunterDrone.description>
+  <FrontierRaid_HunterDrone.description>部分袭击者背着猎手背包出现。</FrontierRaid_HunterDrone.description>
   <FrontierRaid_Gravship.label>逆重飞船迫降</FrontierRaid_Gravship.label>
-  <FrontierRaid_Gravship.description>一艘满载海盗的非法商队逆重飞船迫降在地图一角。三小时后，他们开始修理三台推进器。一天后，如果所有尚存的推进器都已修好，飞船就会带着货物起飞，并让降落点陷入火海；否则海盗会进攻你的殖民地。将他们全部击败即可获得货物（价值最高15,000白银）。需要殖民地财富达到100,000。</FrontierRaid_Gravship.description>
+  <FrontierRaid_Gravship.description>一艘海盗的逆重飞船迫降，船员开始修理。需要殖民地财富达到100,000。</FrontierRaid_Gravship.description>
   <FrontierRaid_Duplicator.label>复制师袭击</FrontierRaid_Duplicator.label>
-  <FrontierRaid_Duplicator.description>霍拉克斯教徒与最多五名复制师一同步行前来，并在进入地图的位置立即开始仪式。每名复制师举行两次三小时的仪式，每次仪式都会制造出你最有价值的殖民者的敌对复制体，复制体会捡起放在地上的武器。所有仪式结束，或任何一名复制师被击中时，他们就会全体进攻。</FrontierRaid_Duplicator.description>
+  <FrontierRaid_Duplicator.description>能够复制殖民者的复制师与霍拉克斯教徒一同出现。</FrontierRaid_Duplicator.description>
   <FrontierRaid_HumanMech.label>苦痛改造人</FrontierRaid_HumanMech.label>
-  <FrontierRaid_HumanMech.description>一个被改造成机器、受痛苦驱使的人类，以休眠状态出现在远离殖民地的露天处。它会使用苦痛之球的力量，能够高速再生，每战斗两小时就会过载一小时。三小时后，一个敌对派系会前来猎杀它。它死后会留下一个战利品箱，幸存的猎手会抢走箱子并带离地图。它会在一天后离开。需要殖民地财富达到100,000。</FrontierRaid_HumanMech.description>
+  <FrontierRaid_HumanMech.description>一个被改造成机器的人类，以休眠状态出现在殖民地外。需要殖民地财富达到100,000。</FrontierRaid_HumanMech.description>
 </LanguageData>

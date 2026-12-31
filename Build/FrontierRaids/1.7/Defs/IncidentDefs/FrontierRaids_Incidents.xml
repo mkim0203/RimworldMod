@@ -18,7 +18,7 @@
   <IncidentDef ParentName="FrontierRaidBase">
     <defName>FrontierRaid_UniqueWeapon</defName>
     <label>unique weapon raid</label>
-    <description>Some raiders carrying ranged weapons arrive with unique weapons. They have death acidifiers implanted, so their gear melts away when they die.</description>
+    <description>Some raiders arrive with unique weapons.</description>
     <workerClass>FrontierRaids.IncidentWorker_RaidUniqueWeapon</workerClass>
     <modExtensions>
       <li Class="FrontierRaids.FrontierRaidExtension">
@@ -34,7 +34,7 @@
   <IncidentDef ParentName="FrontierRaidBase">
     <defName>FrontierRaid_ShootingSpecialist</defName>
     <label>shooting specialist raid</label>
-    <description>Some raiders (5%, up to 10) arrive as shooting specialists and use marksman command after 5 seconds to sharpen the aim of nearby allies.</description>
+    <description>Shooting specialists join the raid and sharpen the aim of their allies.</description>
     <workerClass>FrontierRaids.IncidentWorker_RaidShootingSpecialist</workerClass>
     <modExtensions>
       <li Class="FrontierRaids.FrontierRaidExtension">
@@ -50,7 +50,7 @@
   <IncidentDef ParentName="FrontierRaidBase">
     <defName>FrontierRaid_MeleeSpecialist</defName>
     <label>melee specialist raid</label>
-    <description>Some raiders (5%, up to 10) arrive as melee specialists and fall into a berserk trance when combat begins.</description>
+    <description>Melee specialists who go berserk in battle join the raid.</description>
     <workerClass>FrontierRaids.IncidentWorker_RaidMeleeSpecialist</workerClass>
     <modExtensions>
       <li Class="FrontierRaids.FrontierRaidExtension">
@@ -66,7 +66,7 @@
   <IncidentDef ParentName="FrontierRaidBase">
     <defName>FrontierRaid_DeadlifeDust</defName>
     <label>deadlife dust raid</label>
-    <description>Some raiders (5%, up to 10) arrive as creepjoiners that can release deadlife dust. When 3 or more corpses are nearby, they release the dust and raise the dead as shamblers.</description>
+    <description>Creepjoiners with a power over the dead join the raid.</description>
     <workerClass>FrontierRaids.IncidentWorker_RaidDeadlifeDust</workerClass>
     <modExtensions>
       <li Class="FrontierRaids.FrontierRaidExtension">
@@ -82,7 +82,7 @@
   <IncidentDef ParentName="FrontierRaidBase">
     <defName>FrontierRaid_TurretPack</defName>
     <label>turret pack raid</label>
-    <description>Some raiders (5%, up to 20) arrive wearing turret packs. When attacked, they deploy a turret nearby.</description>
+    <description>Some raiders arrive wearing turret packs.</description>
     <workerClass>FrontierRaids.IncidentWorker_RaidTurretPack</workerClass>
     <modExtensions>
       <li Class="FrontierRaids.FrontierRaidExtension">
@@ -98,7 +98,7 @@
   <IncidentDef ParentName="FrontierRaidBase">
     <defName>FrontierRaid_PsychicAnimalPulser</defName>
     <label>psychic animal pulser raid</label>
-    <description>A single raider uses a psychic animal pulser right after arriving, and a manhunter pack appears as well.</description>
+    <description>A lone raider arrives with a psychic animal pulser.</description>
     <workerClass>FrontierRaids.IncidentWorker_RaidPsychicAnimalPulser</workerClass>
     <modExtensions>
       <li Class="FrontierRaids.FrontierRaidExtension">
@@ -111,7 +111,7 @@
   <IncidentDef ParentName="FrontierRaidBase">
     <defName>FrontierRaid_BiomutationPulser</defName>
     <label>biomutation pulser raid</label>
-    <description>A single raider uses a biomutation pulser right after arriving. Nearby animals turn into fleshbeasts.</description>
+    <description>A lone raider arrives with a biomutation pulser.</description>
     <workerClass>FrontierRaids.IncidentWorker_RaidBiomutationPulser</workerClass>
     <modExtensions>
       <li Class="FrontierRaids.FrontierRaidExtension">
@@ -127,7 +127,7 @@
   <IncidentDef ParentName="FrontierRaidBase">
     <defName>FrontierRaid_MixedFactions</defName>
     <label>mixed faction raid</label>
-    <description>Raiders from many factions attack together as one band. Mechanoids, other races and Anomaly entities may come together (no insects).</description>
+    <description>Raiders from many factions attack together as one band.</description>
     <workerClass>FrontierRaids.IncidentWorker_RaidMixedFactions</workerClass>
     <modExtensions>
       <li Class="FrontierRaids.FrontierRaidExtension">
@@ -140,7 +140,7 @@
   <IncidentDef ParentName="FrontierRaidBase">
     <defName>FrontierRaid_TwoFactions</defName>
     <label>two-faction clash raid</label>
-    <description>Two factions hostile to each other raid at the same time, each at half strength. When they meet, they fight each other.</description>
+    <description>Two factions hostile to each other raid at the same time.</description>
     <workerClass>FrontierRaids.IncidentWorker_RaidTwoFactions</workerClass>
     <modExtensions>
       <li Class="FrontierRaids.FrontierRaidExtension">
@@ -153,7 +153,7 @@
   <IncidentDef ParentName="FrontierRaidBase">
     <defName>FrontierRaid_UnnaturalRegeneration</defName>
     <label>unnatural regeneration raid</label>
-    <description>Some raiders (5%, up to 10) arrive with rapid regeneration. Until their stored regeneration runs out, they heal wounds quickly and cannot be killed.</description>
+    <description>Some raiders have an unnatural power to regenerate.</description>
     <workerClass>FrontierRaids.IncidentWorker_RaidUnnaturalRegeneration</workerClass>
     <modExtensions>
       <li Class="FrontierRaids.FrontierRaidExtension">
@@ -169,7 +169,7 @@
   <IncidentDef ParentName="FrontierRaidBase">
     <defName>FrontierRaid_SanguophageFury</defName>
     <label>sanguophage fury</label>
-    <description>Some raiders (5%, up to 20) arrive as impids carrying sanguophage genes.</description>
+    <description>Impids carrying sanguophage genes join the raid.</description>
     <workerClass>FrontierRaids.IncidentWorker_RaidSanguophageFury</workerClass>
     <modExtensions>
       <li Class="FrontierRaids.FrontierRaidExtension">
@@ -185,7 +185,7 @@
   <IncidentDef ParentName="FrontierRaidBase">
     <defName>FrontierRaid_InnerSpew</defName>
     <label>spew from within</label>
-    <description>Some raiders (10%, up to 30) arrive with a fire spew or acid spray gene. Fire spewers have dyed their clothes and hair red, acid sprayers green.</description>
+    <description>Some raiders can spew fire or acid.</description>
     <workerClass>FrontierRaids.IncidentWorker_RaidInnerSpew</workerClass>
     <modExtensions>
       <li Class="FrontierRaids.FrontierRaidExtension">
@@ -201,7 +201,7 @@
   <IncidentDef ParentName="FrontierRaidBase">
     <defName>FrontierRaid_Mechanitor</defName>
     <label>mechanitor raid</label>
-    <description>Hostile mechanitors (up to 5) arrive on foot from the map edge, each leading a squad of mechanoids worth 6 bandwidth. Leftover raid points are filled with ordinary raiders. Can only occur once colony wealth reaches 100,000.</description>
+    <description>Hostile mechanitors lead their mechanoids into battle. Requires a colony wealth of 100,000.</description>
     <workerClass>FrontierRaids.IncidentWorker_RaidMechanitor</workerClass>
     <modExtensions>
       <li Class="FrontierRaids.FrontierRaidExtension">
@@ -219,7 +219,7 @@
   <IncidentDef ParentName="FrontierRaidBase">
     <defName>FrontierRaid_RebelNoble</defName>
     <label>rebel noble raid</label>
-    <description>A hostile noble of the rebel imperials arrives on foot from the map edge with a few guards. Once the noble is wounded or six hours have passed, the noble calls in an escort squad by shuttle. Bring the noble down first and the escort never comes. The noble has no psychic powers, but carries a psylink neuroformer.</description>
+    <description>A noble of the rebel imperials arrives with a few guards.</description>
     <workerClass>FrontierRaids.IncidentWorker_RaidRebelNoble</workerClass>
     <modExtensions>
       <li Class="FrontierRaids.FrontierRaidExtension">
@@ -236,7 +236,7 @@
   <IncidentDef ParentName="FrontierRaidBase">
     <defName>FrontierRaid_TurretDefense</defName>
     <label>turret defense raid</label>
-    <description>Two to five hostile builders drop in by pod at the map edge with materials and an unstable power cell. Like a siege, they set up a 15x15 defense with mini-turrets, hidden conduits and sandbags around each turret instead of mortars. Every three hours after they arrive they receive more supplies and expand it, twice in total. They never switch to an assault, even when attacked. After a day they retreat, taking their power cells with them. Kill them and the supplies stop. They also bring one advanced component.</description>
+    <description>Hostile builders set up a turret defense at the edge of the map.</description>
     <workerClass>FrontierRaids.IncidentWorker_RaidTurretDefense</workerClass>
     <modExtensions>
       <li Class="FrontierRaids.FrontierRaidExtension">
@@ -254,7 +254,7 @@
   <IncidentDef ParentName="FrontierRaidBase">
     <defName>FrontierRaid_Extortion</defName>
     <label>silver extortion</label>
-    <description>A single envoy of a hostile faction walks in and demands silver (raid points x1.5, 300 to 2,000). Give it within a day by right-clicking the envoy with a colonist. If you refuse, or harm, capture or kill the envoy, a raiding party marches on your colony across the world map and arrives two days later.</description>
+    <description>An envoy of a hostile faction comes to demand silver.</description>
     <workerClass>FrontierRaids.IncidentWorker_RaidExtortion</workerClass>
     <modExtensions>
       <li Class="FrontierRaids.FrontierRaidExtension">
@@ -269,7 +269,7 @@
   <IncidentDef ParentName="FrontierRaidBase">
     <defName>FrontierRaid_HiveQueen</defName>
     <label>hive queen discovered</label>
-    <description>Insect hives emerge under a mountain roof or on polluted ground, together with one red queen hive. Five days later a hive queen is born from it and every insect on the map attacks your colony to the death. Destroy the red hive first and the queen is never born.</description>
+    <description>Insect hives emerge, and a hive queen is growing inside the red one.</description>
     <workerClass>FrontierRaids.IncidentWorker_RaidHiveQueen</workerClass>
     <modExtensions>
       <li Class="FrontierRaids.FrontierRaidExtension">
@@ -286,7 +286,7 @@
   <IncidentDef ParentName="FrontierRaidBase">
     <defName>FrontierRaid_HunterDrone</defName>
     <label>hunter drone raid</label>
-    <description>Some raiders (5%, up to 20) arrive wearing hunter packs. When combat begins, each releases a hunter drone that chases your colonists and explodes next to them.</description>
+    <description>Some raiders arrive wearing hunter packs.</description>
     <workerClass>FrontierRaids.IncidentWorker_RaidHunterDrone</workerClass>
     <modExtensions>
       <li Class="FrontierRaids.FrontierRaidExtension">
@@ -304,7 +304,7 @@
   <IncidentDef ParentName="FrontierRaidBase">
     <defName>FrontierRaid_Gravship</defName>
     <label>gravship emergency landing</label>
-    <description>An illegal trader gravship full of pirates makes an emergency landing in a corner of the map. Three hours later they start repairing its three thrusters. After one day, if every surviving thruster is repaired the ship takes off with its cargo and leaves its landing site burning; otherwise the pirates attack your colony. Defeat them all to take the cargo (up to 15,000 silver in value). Requires a colony wealth of 100,000.</description>
+    <description>A pirate gravship makes an emergency landing and its crew starts repairs. Requires a colony wealth of 100,000.</description>
     <workerClass>FrontierRaids.IncidentWorker_RaidGravship</workerClass>
     <modExtensions>
       <li Class="FrontierRaids.FrontierRaidExtension">
@@ -323,7 +323,7 @@
   <IncidentDef ParentName="FrontierRaidBase">
     <defName>FrontierRaid_Duplicator</defName>
     <label>duplicator raid</label>
-    <description>Horax cultists arrive on foot with up to five duplicators and begin their rituals right where they enter. Each duplicator performs two three-hour rituals, and each ritual creates a hostile copy of your most valuable colonist, who picks up a weapon laid on the ground. When every ritual is done, or as soon as any duplicator is hit, they all attack.</description>
+    <description>Horax cultists arrive with duplicators who can copy your colonists.</description>
     <workerClass>FrontierRaids.IncidentWorker_RaidDuplicator</workerClass>
     <modExtensions>
       <li Class="FrontierRaids.FrontierRaidExtension">
@@ -341,7 +341,7 @@
   <IncidentDef ParentName="FrontierRaidBase">
     <defName>FrontierRaid_HumanMech</defName>
     <label>tormented cyborg</label>
-    <description>A human rebuilt into a machine and driven by pain appears dormant in the open, away from your colony. It uses the powers of a nociosphere, regenerates rapidly, and overloads for an hour after every two hours of fighting. Three hours later a hostile faction arrives to hunt it. When it dies it leaves a crate of loot, which surviving hunters will grab and carry off the map. It leaves after one day. Requires a colony wealth of 100,000.</description>
+    <description>A human rebuilt into a machine appears, dormant, away from your colony. Requires a colony wealth of 100,000.</description>
     <workerClass>FrontierRaids.IncidentWorker_RaidHumanMech</workerClass>
     <modExtensions>
       <li Class="FrontierRaids.FrontierRaidExtension">

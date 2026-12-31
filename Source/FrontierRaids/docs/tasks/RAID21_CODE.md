@@ -9,7 +9,7 @@
 | 같은 파일 | `PirateShipLayout` | ▷ ○ □ 설계도(선체, 문, 엔진, 추진기 3개, 분사 자리). 크기는 `Inside`, 내부 가구 배치는 `Furnish`. 가구 종류는 `PirateShipFurniture`, 실제로 놓는 곳은 `MapComponent_PirateGravship.PlaceIn` |
 | 같은 파일 | `PirateShipSite` | 네 모서리에서 빈자리 찾기 |
 | 같은 파일 | `PirateShipCargo` | 화물 3종, 가치 계산(`ValuePerPoint`, `MinValue`, `MaxValue`) |
-| `MapComponent_PirateGravship.cs` | `MapComponent_PirateGravship` | 진행 상태(저장됨): 착륙 → 대기 3시간 → 수리 → 이륙 / 총공격 / 전멸. 시간 상수도 여기 |
+| `MapComponent_PirateGravship.cs` | `MapComponent_PirateGravship` | 진행 상태(저장됨): 착륙 → 대기 3시간 → 수리 → 이륙 / 총공격 / 전멸. 시간 상수도 여기. 피해 10% 총공격 전환은 `HeavyLosses`(`AssaultLossFraction`), `structure`의 null(부서진 건물)은 세야 하므로 지우지 않음 |
 | 같은 파일 | `Building_PirateGravEngine` | 해적 중력 엔진(점유 불가, 남은 시간 표시) |
 | 같은 파일 | `LordJob_PirateGravship`, `LordToil_PirateGravship` | 방어 + 수리 무리 |
 | 같은 파일 | `JobGiver_RepairPirateThruster`, `JobDriver_RepairPirateThruster` | 추진기 수리, 이륙 1시간 전 탑승 |

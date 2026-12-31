@@ -97,6 +97,8 @@
     <label>torment plating</label>
     <description>Armor plates fused to the body of a tormented cyborg.</description>
     <techLevel>Spacer</techLevel>
+    <!-- 재료가 없어 녹여도 나오는 것이 없으므로, 부모의 smeltable을 끔(설정 오류 방지) -->
+    <smeltable>false</smeltable>
     <tradeability>None</tradeability>
     <generateCommonality>0</generateCommonality>
     <graphicData>
@@ -132,6 +134,7 @@
     <label>torment mask</label>
     <description>A helmet fused to the head of a tormented cyborg.</description>
     <techLevel>Spacer</techLevel>
+    <smeltable>false</smeltable>
     <tradeability>None</tradeability>
     <generateCommonality>0</generateCommonality>
     <graphicData>
