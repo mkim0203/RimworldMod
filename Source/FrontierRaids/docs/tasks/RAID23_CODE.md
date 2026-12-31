@@ -1,46 +1,39 @@
 # 습격 23 코드 위치: 고통의 기계인간
 
-> 경로는 `Source/FrontierRaids/` 기준. 파일을 추가·이동하면 이 문서를 같이 고칩니다.
-> 공통 코드는 [COMMON_CODE.md](COMMON_CODE.md).
+> 경로는 `Source/FrontierRaids/` 기준. 공통 코드는 [COMMON_CODE.md](COMMON_CODE.md).
 
-## 모드 코드
+| 파일 | 클래스 | 주요 메서드 / 역할 |
+|---|---|---|
+| `Raids/IncidentWorker_RaidHumanMech.cs` | `IncidentWorker_RaidHumanMech` | 발생 조건, `TryFindSpot`(등장 위치), `FindFaction`(외부 세력) |
+| 〃 | `HumanMechLoot` | `CrateContents`, `Drops`, `Gear` |
+| `MapComponent_HumanMech.cs` | `MapComponent_HumanMech` | 단계(`HumanMechPhase`: Dormant/Assault/Overload/Loot)와 저장. `Begin`, `SpawnHunters`, `SetPhase`, `BossLeaves`, `BossKilled`, `TickLoot`, `Withdraw`, `ShouldSeize`, `ReactToHit`, `ThrowEffects`(충격파), `StatusText` |
+| 〃 | `HumanMechUtility` | `MakeBoss`, `GetOrCreateBossFaction`, `IsBoss`, `ApplyGenes`(`NormalGenes`, `OverloadGenes`), `RegenLeft`/`RegenPercent`, `Pulse`, `SkipFlash` |
+| 〃 | `HumanMechDrawer`, `HumanMechCrate`, `JobDriver_OpenHumanMechCrate` | 몸의 빛(`RitualGlowDrawer`)과 재생량 막대 / 상자와 열기 |
+| `HumanMechAI.cs` | `LordJob_HumanMech`, `LordJob_HumanMechHunters` | 보스 무리, 외부 세력 무리 |
+| 〃 | `JobGiver_HumanMech` | 기술·순간이동·거리 유지, `HitReaction` |
+| 〃 | `JobGiver_SeizeHumanMechCrate`, `JobGiver_HuntHumanMech`, `JobGiver_FollowHumanMech` | 외부 세력 행동 |
+| `Patches/Patch_HumanMech.cs` | 보스 전용 패치 | 쓰러짐 방지, 기절 면역, 근접전에 묶임 방지, `Patch_HumanMech_FinishPathJobs`, `Patch_HumanMech_NoRelations`, 음성 제거, 선택 정보 |
 
-- `Raids/IncidentWorker_RaidHumanMech.cs`: 발생 조건, 등장 위치(`TryFindSpot`), 외부 세력 선택(`FindFaction`). `HumanMechLoot`(`CrateContents`, `Drops`, `Gear`): 상자와 전리품.
-- `MapComponent_HumanMech.cs`
-  - `MapComponent_HumanMech`: 단계(`HumanMechPhase`: Dormant/Assault/Overload/Loot) 진행과 저장. `Begin`, `SpawnHunters`, `SetPhase`, `BossLeaves`, `BossKilled`, `TickLoot`, `Withdraw`, `ShouldSeize`, `ReactToHit`(피격 감지), `ThrowEffects`(충격파), `StatusText`.
-  - `HumanMechUtility`: 보스 생성(`MakeBoss`), 전용 세력(`GetOrCreateBossFaction`, Def는 `FactionDefs/FrontierRaids_Factions.xml`), `IsBoss`, 상태별 유전자(`ApplyGenes`, `NormalGenes`, `OverloadGenes`), 재생량(`RegenLeft`, `RegenPercent`), `Pulse`, `SkipFlash`.
-  - `HumanMechDrawer`: 몸의 빛(`RitualGlowDrawer` 재사용)과 재생량 막대.
-  - `HumanMechCrate`, `JobDriver_OpenHumanMechCrate`: 보상 상자와 열기 작업.
-- `HumanMechAI.cs`: `LordJob_HumanMech`(보스), `LordJob_HumanMechHunters`(외부 세력), `JobGiver_HumanMech`(기술·순간이동·거리 유지, 피격 반응 `HitReaction`), `JobGiver_SeizeHumanMechCrate`, `JobGiver_HuntHumanMech`, `JobGiver_FollowHumanMech`.
-- `Patches/Patch_HumanMech.cs`: 쓰러짐 방지, 기절 면역, 근접전에 묶임 방지, 길찾기 계산 마치기(`Patch_HumanMech_FinishPathJobs`), 가족 후보 제외(`Patch_HumanMech_NoRelations`), 음성 제거, 선택 정보. 모두 보스에게만 적용.
-- `Raids/IncidentWorker_RaidGravship.cs`의 `PirateShipCargo`(`Metals`, `BodyParts`, `AddStacks`)를 같이 씀. 고치면 이 습격의 보상도 바뀜.
-- `Build/FrontierRaids/1.7/Patches/FrontierRaids_HumanMechIcons.xml`: 고통구체 기술의 아이콘 지정.
-- Def(`Build/FrontierRaids/1.7/Defs/`): `ThingDefs/FrontierRaids_HumanMech.xml`(폰 종류, 고통의 핵 상태, 겉옷, 상자), `DutyDefs/FrontierRaids_HumanMechAI.xml`, `IncidentDefs/FrontierRaids_Incidents.xml`.
-## 확인한 게임 코드 (2026-12-28, IL 호출 목록과 Def)
+- Def(`Build/FrontierRaids/1.7/`): `Defs/ThingDefs/FrontierRaids_HumanMech.xml`, `Defs/DutyDefs/FrontierRaids_HumanMechAI.xml`, 세력 `FrontierRaids_Tormented`, `Patches/FrontierRaids_HumanMechIcons.xml`(아이콘이 없는 기술 3개에 지정).
+- `PirateShipCargo`(습격 21)의 `Metals`, `BodyParts`, `AddStacks`를 같이 씀. 고치면 이 습격의 보상도 바뀜.
+- 충격파 원본: `Source/AnimaPilgrims/PilgrimCeremony.cs`의 `FinaleTick`. 다른 모드라 참조하지 않고 같은 호출을 따로 씀.
 
-- 기술 Def: `Anomaly/Defs/AbilityDefs/Abilities.xml`의 `EntitySkip`(순간이동), `Heatspikes`(12연발, 사거리 24.9), `FleshmelterBolt`(피해 150, 반경 2.49), `AgonyPulse`(대기 15초).
-- `Verb_EntitySkip`, `Verb_AbilityShoot`, `CompAbilityEffect_Teleport`(`Apply`, `Valid`), `CompAbilityEffect_GiveHediffPsychic`: 고통구체인지 확인하는 호출이 보이지 않음.
-- `JobGiver_NociosphereFight`, `JobGiver_NociosphereSkip`: 고통구체용 AI. 앞의 것은 `CompNociosphere`의 공격 목록을 읽으므로 인간형에는 쓸 수 없음. 뒤의 것은 적과 19.9칸 안의 빈칸을 골라 `Ability.GetJob`으로 순간이동.
+## 주의 (패치와 설정이 필요한 이유)
+
+- 존재 세력은 인간형 폰을 받지 않아 전용 숨은 세력을 씀.
+- `JobGiver_ReactToCloseMeleeThreat`가 무리 임무보다 먼저 실행되어 근접전에서 기술을 쓰지 않음 → 보스는 건너뜀.
+- 길찾기는 다른 스레드에서 계산하며 `pawn.CurJob`과 `curDriver`를 읽음(`PathGridDoorsBlockedJob.Execute`). 작업을 바꾸는 중에 읽히면 NullReferenceException → 보스가 작업을 바꾸기 전에 `PathFinder.ForceCompleteScheduledJobs`. 원인 폰이 보스라는 것은 추정.
+- 보스가 다른 폰의 배우자로 뽑히면 이름 형식(`NameTriple` 가정)이 달라 외부 세력이 오지 못함 → 가족 후보에서 뺌(죽은 보스 포함).
+- 상자는 닫힌 그림 하나로 고정(무작위 그림에 열린 모양이 섞여 있음). 장갑·투구는 `smeltable`을 꺼야 로딩 오류가 없음.
+
+## 확인한 게임 동작
+
+- 기술: `EntitySkip`(순간이동), `Heatspikes`(12연발, 사거리 24.9), `FleshmelterBolt`(피해 150, 반경 2.49), `AgonyPulse`(대기 15초), `FireBurst`(Biotech). 고통구체인지 확인하는 호출은 보이지 않음.
+- `JobGiver_NociosphereFight`는 `CompNociosphere`를 읽어 인간형에 쓸 수 없음. `JobGiver_NociosphereSkip`은 적과 19.9칸 안의 빈칸으로 순간이동.
+- `Hediff_RapidRegeneration`: `SetHpCapacity`가 한계량을 정하고, `hpRemaining`이 0이 되면 사라져 그 뒤에는 정상적으로 죽음.
+- `Pawn_HealthTracker.CheckForStateChange`: `kindDef.forceDeathOnDowned`면 쓰러질 때 사망. `ShouldBeDowned`는 비공개.
 - `Pawn_HealthTracker.ShouldBeDeadFromLethalDamageThreshold`: 부상 심각도 합을 `LethalDamageThreshold`와 비교.
-- 고통구체 Def: `Races_Entities_Misc.xml`(방어력, `killedLeavings`), `PawnKinds_Entities.xml`.
-
-- `Hediff_RapidRegeneration`: `SetHpCapacity`가 `hpCapacity`와 `hpRemaining`을 정함. `Notify_Regenerated`가 `hpRemaining`을 줄이고 0이 되면 상태가 사라짐(그 뒤에는 정상적으로 죽음).
-- `Pawn_HealthTracker.ShouldBeDowned`(비공개), `CheckForStateChange`: 쓰러질 때 `kindDef.forceDeathOnDowned`면 사망.
-- `StunHandler.StunFor`: 기절 적용 지점. `parent`가 대상.
-- `Ability.CanCast`(대기시간 등), `Ability.GetJob(target, dest)`, `ability.verb.CanHitTarget`.
-- `JobGiver_AIFightEnemy.FindAttackTarget`: 대상 고르기 재정의 지점.
-- `JobDriver_TakeAndExitMap`(JobDef `Steal`): targetA 물건, targetB 나갈 칸.
-- `LifeStageUtility.PlayNearestLifestageSound`: 폰 음성 재생(본문은 읽지 않고 패치 대상이 있는 것만 확인).
-- `Core/Defs/ThinkTreeDefs/Humanlike.xml`: `JobGiver_ReactToCloseMeleeThreat`가 무리 임무(DutyDef)보다 먼저 실행됨.
-- `PathFinder`: `Map.MapPreTick`의 `PathFinderTick`이 계산을 다른 스레드에 맡기고 다음 틱에 거둠. `ForceCompleteScheduledJobs`로 바로 끝낼 수 있음.
-- `PathGridDoorsBlockedJob.Execute`: `pawn.CurJob`, `pawn.jobs.curDriver`를 다른 스레드에서 읽음. `Pawn_JobTracker.StartJob`은 `curJob` 다음에 `curDriver`를 넣고, `CleanupCurrentJob`은 `curDriver`부터 비움.
-- `PawnGenerator.GeneratePawnRelations`: 살아 있거나 죽은 모든 인간형 폰 중에서 관계를 고름(`PawnRelationWorker.GenerationChance`). `SpouseRelationUtility.ResolveNameForSpouseOnGeneration`은 배우자 이름이 `NameTriple`이라고 가정함.
-- 화염 뿌리기: `Biotech/Defs/AbilityDefs/Abilities.xml`의 `FireBurst`.
-- `blocksMentalBreaks`는 HediffDef가 아니라 stage 안에 적음.
-## 참고할 모드 코드
-
-- 급속 재생: `Raids/IncidentWorker_RaidUnnaturalRegeneration.cs`
-- 단계 진행·저장·세력 무리: `MapComponent_PirateGravship.cs`
-- 보상 물품 고르기: `Raids/IncidentWorker_RaidGravship.cs`의 `PirateShipCargo`
-- 충격파: `Source/AnimaPilgrims/PilgrimCeremony.cs`의 `FinaleTick`. `FleckDefOf.PsycastAreaEffect`(크기 4~10), `FleckMaker.ThrowLightningGlow`(2~5). 원본의 `SoundDefOf.PsycastPsychicPulse` 소리는 쓰지 않음(사용자 결정). 다른 모드라 참조하지 않고 같은 호출을 FrontierRaids에 따로 씀
-- 빛 그리기: `RaidPawnTask_DuplicationRitual.cs`의 `DrawGlow`
+- `StunHandler.StunFor`(기절 적용, 대상은 `parent`), `JobGiver_AIFightEnemy.FindAttackTarget`(대상 고르기), `Ability.CanCast`/`GetJob`/`verb.CanHitTarget`.
+- `Steal` 작업(`JobDriver_TakeAndExitMap`): targetA 물건, targetB 나갈 칸.
+- 폰 음성: `LifeStageUtility.PlayNearestLifestageSound`. `blocksMentalBreaks`는 HediffDef가 아니라 stage 안에 적음.
+- 고통구체 Def: `Races_Entities_Misc.xml`, `PawnKinds_Entities.xml`.

@@ -8,13 +8,25 @@
 | `DebugActions_AnimaPilgrims.cs` | `DebugActions_AnimaPilgrims` | 개발자 모드에서 방문 호출(`VisitNow`) |
 | `PilgrimUtility.cs` | `PilgrimUtility`, `PlanItem`, `PilgrimHouse`, `MapComponent_PilgrimHouse`(마지막 집·나무 위치 저장), `PilgrimDefOf` | `TryFire`, `GetFaction`, `SetPlayerRelation`, 음식 판정, 집터 찾기(`TryFindSite`), 저장된 집 자리(`TryFindRemembered`), 이전 집 찾기(`TryFindExisting`), 인원에 맞추고 나무 영향 범위 피하기(`TryFit`, `Fits`, `MinTreeDistance`)·이어 짓기(`MarkExisting`), 설계(`MakePlan`), 덤불 판정(`IsForageBush`), 사상(`EnsureIdeo`), 새 순례자 이종족(`RandomXenotype`), 전투 못 하는 이종족(`Pacifist`, 병종 `AnimaPilgrims_Pacifist`) |
 | `IncidentWorker_AnimaPilgrims.cs` | `IncidentWorker_AnimaPilgrims` | 인원 계산, 순례자·머팔로 생성(`MakeCarriers`), 도착 편지 |
-| `LordJob_AnimaPilgrims.cs` | `LordJob_AnimaPilgrims`, `LordToil_PilgrimCamp`, `LordToil_PilgrimAssault`, `LordToil_PilgrimTravel`, `LordToil_PilgrimDefend`, `Trigger_PilgrimTargeted`(직접 겨눈 공격만 반격), `Trigger_PilgrimArrested` | 단계 진행(`UpdatePhase`), 영혼잔디(`GrowGrass`), 의식(`CompleteRitual`), 떠날 때 쓰러진 동료 업기(`Retreating`, `FallenFor`, `CallForFallen`), 구경 보너스(`GiveWatchedThoughts`), 결격 판정(`CanDo`), 굶주림 편지(`AskForFood`, 환경 판정은 `JobGiver_PilgrimGather.AnyFoodAround`), 떠날 때 문 열어 두기(`PropDoors`), 집 안의 머팔로 내보내기(`SendCarriersOut`, `TryFindSpotOutside`), 반격(`Retaliate`), 옛 집 차지(`ClaimHouse`), 집 자리 기억(`RememberHouse`), 금지해 둔 가죽(`DropLeather`, `Keep`), 청소할 것(`Dirt`), 모자란 침낭 채우기(`FillBeds`), 침낭이 필요한 자리(`NeedsBed`)와 집 안 잠자리(`FloorSpot`), 침낭 소유권 비우기(`FreeOldBeds`), 폭발물 사망 세기와 후퇴(`Notify_BlastCheck`, `Notify_PilgrimDied`, `LordJobTick`), 이동 중 반격(`RoadTick`, `Notify_RoadHarmed`), 경계(`UpdateAlarm`, `Notify_Harmed`), 회복자 복귀(`RejoinRecovered`), 소방 범위·호출(`NearCamp`, `UpdateFire`), 도축할 사냥감(`GameToButcher`), 단체 지원 대상(`Front`), 집 안 식량(`Pantry`, `PantryCell`, `PutInPantry`, `NutritionPerPerson`), 바닥 음식(`FoodOnGround`), 작업 중단(`StopJob`), 집 수리·재건설(`CheckHouse`, `DamagedParts`, `MissingBeds`, `SpotFree`, `HasRepairMaterials`, `RepairWoodFor`, `LeatherFor`, `MakeBed`), 저장 |
+| `LordJob_AnimaPilgrims.cs` | `LordJob_AnimaPilgrims`, `LordToil_PilgrimCamp`, `LordToil_PilgrimAssault`, `LordToil_PilgrimTravel`, `LordToil_PilgrimDefend`, `Trigger_PilgrimTargeted`(직접 겨눈 공격만 반격), `Trigger_PilgrimArrested` | 방문 전체 진행. 메서드는 아래 목록 |
 | `PilgrimCeremony.cs` | `PilgrimCeremony` | 의식 연출(`Tick`, `Finish`), 진행자·참석자 자리(`SpeakerSpot`, `AttendJob`) |
 | `PilgrimDefense.cs` | `PilgrimGear`, `Hediff_AnimaBlessing`, `JobGiver_PilgrimFight`(전투 못 하는 사람 제외), `JobGiver_PilgrimRally`, `JobGiver_PilgrimFirefight`, `JobGiver_PilgrimCare`(`animals`로 순례자용·동물용 구분), `JobDriver_PilgrimCare`, `JobDriver_PilgrimRescue` | 전투력·가호, 집결과 동료 돕기, 불 끄기, 치료와 옮기기 |
 | `JobGivers_Pilgrim.cs` | `JobGiver_Pilgrim*`, `JobGiver_CarrierGraze`·`JobGiver_CarrierWander`·`JobGiver_CarrierRest`(머팔로, 집 안 제외) | 할 일 고르기. 식사 챙기기·요리·줍기는 `JobGiver_PilgrimEat`의 `TakeMealJob`, `CookJob`, `PickUpJob`. 집 수리·재건설은 `JobGiver_PilgrimCamp.RepairJob`, 청소는 `CleanJob` |
 | `JobDrivers_Pilgrim.cs` | `JobDriver_Pilgrim*` | 짐 내리기, 짓기, 청소(`JobDriver_PilgrimClean`), 침낭, 채집, 사냥(집 앞으로 운반), 도축(`JobDriver_PilgrimButcher`), 줍기(`JobDriver_PilgrimPickUp`), 집에 모으기(`JobDriver_PilgrimStore`), 요리, 기도, 의식 |
 
+이야기·5번째 의식 쪽은 [FEAT02_CODE.md](FEAT02_CODE.md), 무덤은 [FEAT03_CODE.md](FEAT03_CODE.md).
+
 Def: `Build/AnimaPilgrims/1.7/Defs/AnimaPilgrims_Defs.xml`
+
+## `LordJob_AnimaPilgrims` 주요 메서드
+
+- 진행: 단계(`UpdatePhase`), 영혼잔디(`GrowGrass`), 의식(`CompleteRitual`), 구경 보너스(`GiveWatchedThoughts`), 결격 판정(`CanDo`), 작업 중단(`StopJob`)
+- 집: 옛 집 차지(`ClaimHouse`), 자리 기억(`RememberHouse`), 수리·재건설(`CheckHouse`, `DamagedParts`, `SpotFree`, `HasRepairMaterials`, `RepairWoodFor`, `LeatherFor`), 청소할 것(`Dirt`)
+- 침낭: 소유권 비우기(`FreeOldBeds`), 채우기(`FillBeds`), 만들기(`MissingBeds`, `MakeBed`), 필요한 자리(`NeedsBed`), 집 안 바닥 잠자리(`FloorSpot`)
+- 문·머팔로: 문 열어 두기(`PropDoors`), 집 밖으로 내보내기(`SendCarriersOut`, `TryFindSpotOutside`)
+- 식량: 집 안 식량(`Pantry`, `PantryCell`, `PutInPantry`, `NutritionPerPerson`), 바닥 음식(`FoodOnGround`), 도축할 사냥감(`GameToButcher`), 금지해 둔 가죽(`DropLeather`, `Keep`), 굶주림 편지(`AskForFood`, 환경 판정은 `JobGiver_PilgrimGather.AnyFoodAround`)
+- 전투: 경계(`UpdateAlarm`, `Notify_Harmed`), 단체 지원 대상(`Front`), 이동 중 반격(`RoadTick`, `Notify_RoadHarmed`), 반격(`Retaliate`), 폭발물 사망 세기와 후퇴(`Notify_BlastCheck`, `Notify_PilgrimDied`, `LordJobTick`), 소방 범위·호출(`NearCamp`, `UpdateFire`)
+- 부상자: 회복자 복귀(`RejoinRecovered`), 떠날 때 업기(`Retreating`, `FallenFor`, `CallForFallen`)
 
 ## Harmony 패치 (`LordJob_AnimaPilgrims.cs`)
 
@@ -31,7 +43,7 @@ Def: `Build/AnimaPilgrims/1.7/Defs/AnimaPilgrims_Defs.xml`
 - `CompSpawnSubplant.AddProgress(1f, true)`: 잔디를 바로 자라게 함(`MeditationPlantGrowthOffset` 반영).
 - `Lord.Notify_PawnDamaged` / `Notify_PawnAttemptArrested`: `PawnDamaged` / `PawnArrestAttempted` 신호로 전환 검사.
 - `DamageInfo.IntendedTarget`: 총알·근접·폭발 모두 겨눈 대상을 담음. 바닥을 겨눈 폭발과 불(`Fire.DoFireDamage`)은 비어 있음.
-- `Lord.SetJob`: 세력이 `autoFlee`면 도망 단계를 자동으로 붙임. 기준은 `attackersDownPercentageRangeForAutoFlee`(기본 0.4~0.7).
+- `Lord.SetJob`: 세력이 `autoFlee`면 도망 단계를 자동으로 붙임. 기준은 `attackersDownPercentageRangeForAutoFlee`(기본 0.4~0.7). `LordJob.AddFleeToil`이 false면 붙이지 않음.
 - `Faction.Notify_MemberTookDamage`: 직접 적대로 바꾸는 길은 `factionHostileOnHarmByPlayer`일 때뿐이라, 적대 전환은 모드가 `SetRelationDirect`로 한다.
 - `FactionIdeosTracker.ChooseOrGenerateIdeo(parms)`: `fixedIdeo`면 재사용 없이 새 고정 사상을 만들고 `IdeoManager`에 추가.
 - `Pawn_IdeoTracker.SetIdeo`: 플레이어 세력이 아니면 정착민 쪽 처리는 건너뜀.

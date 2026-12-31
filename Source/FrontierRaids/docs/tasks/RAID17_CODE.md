@@ -1,26 +1,33 @@
-﻿# 습격 17 코드 — 포탑 디펜스
+﻿# 습격 17 코드 위치: 포탑 디펜스
+
+> 경로는 `Source/FrontierRaids/` 기준. 공통 코드는 [COMMON_CODE.md](COMMON_CODE.md).
+
+바닐라 공성(`LordJob_Siege`)을 쓰면서 설계도만 포탑 방어선으로 바꾸는 구조입니다. 재료는 게임이 설계도 비용만큼 떨어뜨립니다.
 
 - `Raids/IncidentWorker_RaidTurretDefense.cs`
-  - `TryExecuteWorker`: 세력(`canSiege`) 결정, 전략 `Siege`, 진입 `EdgeDrop`. 실행 중 `makingTurretSiege`를 켬. 실행 뒤 로드를 찾아 `RaidPawnTask_TurretDefense` 등록, 고급 부품 1개 드롭(로드는 `PostProcessSpawnedPawns` 다음 `MakeLords`에서 생기므로 `ApplyRaidEffect`에서는 폰만 기억).
-  - `GetLetterText`: 기본 편지에서 `"\n\n" + raidStrategy.arrivalTextEnemy`(바닐라 공성 문장)를 지움.
-  - `GenerateRaidPawns`(`replaceGenerator`): 건설·전투 가능한 인간형 2~5명. `ChooseOptions`로 고른 구성 순서대로 인원이 찰 때까지만 `GenerateFromOption`(최대 4번 다시 고름).
-  - `ApplyRaidEffect`: Anomaly가 켜져 있으면 습격자마다 `Apparel_PackTurret` 1개를 `inventory`에 넣음.
-  - `GeneratorOffsets`, `TurretOffsets`, `ConduitOffsets`, `PlaceStageBlueprints`: 단계별 15×15 배치. 포탑 → 전선 → 포탑마다 둘레 8칸(`GenAdj.AdjacentCells`) 모래주머니(천). `TryPlace`가 놓을 수 없는 칸은 건너뜀.
-- `Patch_RaidStrategyWorker_Siege_MakeLordJob`(postfix): `makingTurretSiege`이면 `LordJob_Siege`를 같은 값(faction, siegeSpot, blueprintPoints, `Traverse`)의 `LordJob_TurretSiege`로 바꿈.
-- `Patch_LordToil_Siege_Init`: 로드가 `LordJob_TurretSiege`이거나 진행 작업이 있으면 `placingTurretDefense` 켜고, 끝나면 `LordToilData_Siege.desiredBuilderFraction = 1`(전원 건설)로 바꾸고 중심을 작업에 넣음(작업이 없으면 새로 만듦).
-- `Patch_SiegeBlueprintPlacer_PlaceBlueprints`: 켜져 있으면 0단계 설계도로 대체(바닐라 박격포·모래주머니 없음).
+  - `TryExecuteWorker`: 세력(`canSiege`), 전략 `Siege`, 진입 `EdgeDrop`. 실행 중 `makingTurretSiege`를 켬. 로드는 `MakeLords`에서 생기므로 실행 뒤에 로드를 찾아 `RaidPawnTask_TurretDefense`와 호위(`AddGuard`)를 등록하고 고급 부품을 떨어뜨림.
+  - `GetLetterText`: 바닐라 공성 문장을 지움.
+  - `GenerateRaidPawns`(`replaceGenerator`): 건설 담당 2~5명(`ChooseOptions` + `GenerateFromOption`, 최대 4번 다시 고름) + `GenerateGuards`(습격 16의 `GenerateFighters`/`GenerateSingleFighter`). `FirstGuardPointsFactor`, `ReinforceGuardPointsFactor`.
+  - `ApplyRaidEffect`: Anomaly가 있으면 `Apparel_PackTurret`을 소지품에.
+  - 배치: `GeneratorOffsets`, `TurretOffsets`, `ConduitOffsets`, `PlaceStageBlueprints`(포탑 → 전선 → 모래주머니), `TryPlace`(못 놓는 칸은 건너뜀).
+- 공성 패치
+  - `Patch_RaidStrategyWorker_Siege_MakeLordJob`: `LordJob_Siege`를 `LordJob_TurretSiege`로 바꿈.
+  - `Patch_LordToil_Siege_Init`: 습격 17 로드면 `desiredBuilderFraction = 1`(전원 건설)로 하고 중심을 작업에 넣음(작업이 없으면 새로 만듦).
+  - `Patch_SiegeBlueprintPlacer_PlaceBlueprints`: 바닐라 박격포 대신 0단계 설계도.
+  - `Patch_LordToil_Siege_GuardNotBuilder`(`CanBeBuilder`), `Patch_LordToil_Siege_GuardPost`(`SetAsDefender`): 호위는 건설에서 빼고 자기 자리를 지키게 함.
 - `RaidPawnTask_TurretDefense.cs`
-  - 120틱마다. 발생(`createdTick`) 1일 뒤 `Retreat`: 놓은 발전기(`generators`, 세이브 참조)를 `MinifyUtility.MakeMinified`로 접어 살아 있는 습격자 인벤토리에 나눠 넣고 `LordJob_ExitMapBest`.
-  - 중심 전에는 `LordToil_ExitMap`이 아니면 기다림(이동 중 `LordToil_DefendPoint` 포함). 중심 뒤 공성 상태가 아니면 끝.
-  - 0단계 발전기: 건설 담당이 중심 4칸 안에 오거나 2시간 뒤. 그 직전 `DeployTurretPacks`: 소지품 배낭마다 verb의 `defaultProjectile`을 중심 2~6칸 빈 칸으로 `Launch`하고 배낭 소모. 자리는 `GeneratorOffsets`, 막혔으면 `CanPutGenerator`(서 있을 수 있고 건물·설계도·프레임 없음)인 중심 4칸 안 칸.
-  - `Resupply`: 발생 후 3시간 × (단계+1)마다, 총 2회. 다음 단계 설계도 + 재료 드롭 포드 + 발전기 바로 놓기 + 메시지.
-  - `LordJob_TurretSiege : LordJob_Siege`: `CreateGraph`에서 `LordToil_Siege` → `LordToil_AssaultColony` 전환을 지움(돌격 안 함). 클래스 이름으로 저장.
-- `MapComponent_FrontierRaids.Tasks`: 작업 목록 읽기용.
-- XML: `FrontierRaid_TurretDefense`(raidNumber 17, Royalty). 번역 키 `FrontierRaids_LetterExtra_FrontierRaid_TurretDefense`, `FrontierRaids_TurretDefenseResupply`, `FrontierRaids_TurretDefenseRetreat`(영문·한글).
-- `RaidPawnTask_TurretDefense.Finish`: 작업이 끝날 때 중심 9칸 안의 습격 세력(`raidFaction`, 세이브) `Blueprint`를 `DestroyMode.Cancel`로 제거. 맵은 틱에서 기억한 `lastMap`(없으면 로드의 맵·현재 맵)(2026-12-21).
-- 호위대(2026-12-31)
-  - `IncidentWorker_RaidTurretDefense`: `GenerateRaidPawns`가 건설 담당 뒤에 `GenerateGuards`(습격 16 `GenerateFighters`, 모자라면 `GenerateSingleFighter` 1명) 결과를 붙임. `FirstGuardPointsFactor`, `ReinforceGuardPointsFactor`, `raidPoints`. 실행 뒤 로드에 `AddGuard`.
-  - `LordJob_TurretSiege`: `AddGuard`, `IsGuard`, `PostFor`(자리 정하기, `GuardRing*`·`GuardWanderRadius`·`GuardFightRadius`), 세이브 `turretGuards`(`TurretGuardPost`).
-  - `Patch_LordToil_Siege_GuardNotBuilder`(`CanBeBuilder` postfix), `Patch_LordToil_Siege_GuardPost`(`SetAsDefender` postfix: 자기 자리 `Defend` 임무).
-  - `RaidPawnTask_TurretDefense.DropReinforcements`: `Resupply`에서 호출. 세이브 `raidPoints`.
-- 확인한 게임 동작(IL, 2026-12-31): `LordToil_Siege.UpdateAllDuties`가 500틱마다 임무를 다시 줌(`SetAsDefender`/`SetAsBuilder`). 바닐라 `baseRadius`는 `InverseLerp` 뒤 14~25로 잘라서 인원과 무관하게 항상 14. `PawnDuty.wanderRadius`가 있으면 `JobGiver_Wander`가 XML 값(Defend는 8) 대신 씀. `Siege`의 `pointsFactorCurve`는 0.80~0.65.
+  - `RaidPawnTask_TurretDefense`(120틱마다): `DeployTurretPacks` → 발전기 놓기(`GeneratorOffsets`, 막혔으면 `CanPutGenerator`인 중심 4칸 안 칸) → `Resupply`(+ `DropReinforcements`) → `Retreat`(`MinifyUtility.MakeMinified`, `LordJob_ExitMapBest`). `Finish`: 중심 9칸 안 청사진 제거.
+  - `LordJob_TurretSiege`: 공성 → 돌격 전환을 지움. `AddGuard`, `IsGuard`, `PostFor`(자리 정하기), 저장 `turretGuards`.
+- Def: `FrontierRaid_TurretDefense`. 번역 키 `FrontierRaids_TurretDefenseResupply`, `FrontierRaids_TurretDefenseRetreat`.
+
+## 주의
+
+- 발전기를 매립 전선 위에 놓으면 '같은 칸에 전력망 둘' 경고가 남 → 전선 줄 옆에 놓음.
+- 이동 중 공격받으면 바닐라가 잠시 `LordToil_DefendPoint`로 바꿈. 이것을 공성 실패로 보면 박격포가 지어지므로, `LordToil_ExitMap`이 아니면 기다림.
+- 발전기 3기 1200W, 포탑 12기 960W. 미니 포탑은 6칸 안 전선에 자동 연결.
+
+## 확인한 게임 동작
+
+- `LordToil_Siege.UpdateAllDuties`가 500틱마다 임무를 다시 줌. 바닐라 `baseRadius`는 인원과 상관없이 항상 14.
+- `PawnDuty.wanderRadius`가 있으면 `JobGiver_Wander`가 XML 값 대신 씀.
+- `Siege`의 `pointsFactorCurve`는 0.80~0.65. 호위대는 줄이기 전 점수(`raidPoints`)로 계산.
