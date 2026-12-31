@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <SquadOrders_EquipEach>Each equip {0}</SquadOrders_EquipEach>
+  <SquadOrders_EquipShortage>Not enough {0}: {1} colonist(s) could not get one.</SquadOrders_EquipShortage>
+  <SquadOrders_EquipNothingBetter>Everyone selected already has {0} of the best available quality.</SquadOrders_EquipNothingBetter>
+  <SquadOrders_TakeDrugTogether>Take drug together...</SquadOrders_TakeDrugTogether>
+  <SquadOrders_TakeDrugTogetherDesc>Choose a drug. Each selected drafted colonist takes it from their own inventory. Colonists already under its effect are skipped.</SquadOrders_TakeDrugTogetherDesc>
+  <SquadOrders_TakeDrugOption>Take {0} together (colonists: {1})</SquadOrders_TakeDrugOption>
+  <SquadOrders_TakeDrugAllActive>{0}: everyone carrying it is already under its effect</SquadOrders_TakeDrugAllActive>
+  <SquadOrders_SettingHomeArea>Equip each: also use weapons lying in the home area</SquadOrders_SettingHomeArea>
+  <SquadOrders_SettingHomeAreaDesc>When off, only weapons in stockpiles and on shelves are used, plus the weapon you right-clicked.</SquadOrders_SettingHomeAreaDesc>
+  <SquadOrders_SettingDrugIcons>Show active drug icons above colonists</SquadOrders_SettingDrugIcons>
+  <SquadOrders_SettingDrugIconsDesc>The icon disappears from top to bottom as the effect wears off.</SquadOrders_SettingDrugIconsDesc>
+  <SquadOrders_SettingDrugIconsDraftedOnly>Show drug icons only while drafted</SquadOrders_SettingDrugIconsDraftedOnly>
+  <SquadOrders_SettingDrugIconSize>Drug icon size: {0}% of a map cell</SquadOrders_SettingDrugIconSize>
+  <SquadOrders_SettingReset>Reset to defaults</SquadOrders_SettingReset>
+</LanguageData>
