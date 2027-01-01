@@ -16,5 +16,5 @@
   <loadAfter>
     <li>brrainz.harmony</li>
   </loadAfter>
-  <description>Give orders to several colonists at once. Right-click a weapon to have every selected colonist equip one of that kind, best quality first. Drafted colonists can take a drug together. Active drug effects are shown as icons above colonists' heads.</description>
+  <description>Give orders to several colonists at once. Right-click a weapon to have every selected colonist equip one of that kind, best quality first. Right-click food to have every selected colonist eat until full. Drafted colonists can take a drug together. Active drug effects are shown as icons above colonists' heads.</description>
 </ModMetaData>

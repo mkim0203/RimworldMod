@@ -3,12 +3,15 @@
   <SquadOrders_EquipEach>{0} 각자 착용</SquadOrders_EquipEach>
   <SquadOrders_EquipShortage>{0} 부족: {1}명이 받지 못했습니다.</SquadOrders_EquipShortage>
   <SquadOrders_EquipNothingBetter>선택한 정착민 모두 이미 가장 좋은 등급의 무기를 들고 있습니다: {0}</SquadOrders_EquipNothingBetter>
+  <SquadOrders_EatEach>{0} 각자 먹기</SquadOrders_EatEach>
+  <SquadOrders_EatShortage>{0} 부족: {1}명이 먹지 못했습니다.</SquadOrders_EatShortage>
+  <SquadOrders_EatAllFull>선택한 정착민 모두 배가 부릅니다.</SquadOrders_EatAllFull>
   <SquadOrders_TakeDrugTogether>약물 단체 복용...</SquadOrders_TakeDrugTogether>
   <SquadOrders_TakeDrugTogetherDesc>약물을 고르면 소집한 정착민들이 각자 소지품에서 꺼내 복용합니다. 이미 약효가 있는 정착민은 제외합니다.</SquadOrders_TakeDrugTogetherDesc>
   <SquadOrders_TakeDrugOption>{0} 단체 복용 ({1}명)</SquadOrders_TakeDrugOption>
   <SquadOrders_TakeDrugAllActive>{0}: 소지한 정착민 모두 이미 약효가 있음</SquadOrders_TakeDrugAllActive>
-  <SquadOrders_SettingHomeArea>무기 각자 착용: 주거 구역에 놓인 무기도 사용</SquadOrders_SettingHomeArea>
-  <SquadOrders_SettingHomeAreaDesc>끄면 비축 구역과 선반의 무기, 그리고 우클릭한 무기만 사용합니다.</SquadOrders_SettingHomeAreaDesc>
+  <SquadOrders_SettingHomeArea>각자 착용·먹기: 주거 구역에 놓인 무기와 음식도 사용</SquadOrders_SettingHomeArea>
+  <SquadOrders_SettingHomeAreaDesc>끄면 비축 구역과 선반에 있는 것, 그리고 우클릭한 것만 사용합니다.</SquadOrders_SettingHomeAreaDesc>
   <SquadOrders_SettingDrugIcons>정착민 머리 위에 약효 아이콘 표시</SquadOrders_SettingDrugIcons>
   <SquadOrders_SettingDrugIconsDesc>약효가 줄어들수록 아이콘이 위에서 아래로 사라집니다.</SquadOrders_SettingDrugIconsDesc>
   <SquadOrders_SettingDrugIconsDraftedOnly>소집 중에만 약효 아이콘 표시</SquadOrders_SettingDrugIconsDraftedOnly>

@@ -115,7 +115,7 @@ namespace SquadOrders
             }
         }
 
-        private static bool InSearchArea(Thing weapon, Map map)
+        internal static bool InSearchArea(Thing weapon, Map map)
         {
             return StoreUtility.IsInAnyStorage(weapon)
                 || (SquadOrdersMod.Settings.useHomeArea && map.areaManager.Home[weapon.Position]);
