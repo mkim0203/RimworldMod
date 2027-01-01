@@ -32,6 +32,10 @@ Frontier Raids는 습격의 다양성을 위해 만든 모드입니다. 단순�
 [*]중력부양선 비상 착지 [i](Odyssey)[/i]
 [*]복제술사 습격 [i](Anomaly)[/i]
 [*]고통의 기계인간 [i](Anomaly, Biotech)[/i]
+[*]굶주린 포식자
+[*]밀렵꾼
+[*]트럼보 부족
+[*]기분좋은 림들
 [/list]
 엔딩 이벤트 중에도 모드 습격이 섞여 나옵니다.
 
@@ -83,6 +87,10 @@ What happens and how to stop it is up to you to find out.
 [*]Gravship emergency landing [i](Odyssey)[/i]
 [*]Duplicator raid [i](Anomaly)[/i]
 [*]Tormented cyborg [i](Anomaly, Biotech)[/i]
+[*]Ravenous devourers
+[*]Poachers
+[*]Thrumbo tribe
+[*]Merry rimfolk
 [/list]
 Mod raids also appear during ending events.
 
@@ -136,6 +144,10 @@ Frontier Raids 是一个为增加袭击多样性而制作的模组。敌人不�
 [*]逆重飞船迫降 [i](Odyssey)[/i]
 [*]复制师袭击 [i](Anomaly)[/i]
 [*]苦痛改造人 [i](Anomaly, Biotech)[/i]
+[*]饥饿吞噬者
+[*]偷猎者
+[*]敲击兽部落
+[*]快活的边缘人
 [/list]
 在结局事件期间，也会出现本模组的袭击。
 
@@ -189,6 +201,10 @@ Frontier Raids создан, чтобы сделать налёты разноо
 [*]Аварийная посадка гравикорабля [i](Odyssey)[/i]
 [*]Налёт дупликаторов [i](Anomaly)[/i]
 [*]Измученный киборг [i](Anomaly, Biotech)[/i]
+[*]Голодные пожиратели
+[*]Браконьеры
+[*]Племя трумбо
+[*]Весёлые гуляки
 [/list]
 Налёты из мода появляются и во время финальных событий.
 
