@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ModMetaData>
+  <name>Until I Return</name>
+  <author>mhkim</author>
+  <packageId>mhkim.untilireturn</packageId>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+    </li>
+    <li>
+      <packageId>Ludeon.RimWorld.Royalty</packageId>
+      <displayName>Royalty</displayName>
+    </li>
+    <li>
+      <packageId>mhkim.animapilgrims</packageId>
+      <displayName>Anima Pilgrims</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/3864104761</steamWorkshopUrl>
+    </li>
+    <li>
+      <packageId>mhkim.frontierraids</packageId>
+      <displayName>Frontier Raids</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/3860354239</steamWorkshopUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+    <li>Ludeon.RimWorld.Royalty</li>
+    <li>mhkim.animapilgrims</li>
+    <li>mhkim.frontierraids</li>
+  </loadAfter>
+  <description>[On hold] Development of this mod is currently on hold.
+[보류] 이 모드는 현재 개발을 보류하고 있습니다.
+
+A short story that unfolds in your colony. It says little. Look closely and decide for yourself.
+
+정착지에서 벌어지는 짧은 이야기입니다. 설명은 많지 않습니다. 잘 살펴보고 스스로 판단하세요.</description>
+</ModMetaData>

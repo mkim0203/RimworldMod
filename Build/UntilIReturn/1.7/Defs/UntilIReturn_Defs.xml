@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- 스포일러 주의: 이야기 내용이 들어 있습니다. -->
+<Defs>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>UntilIReturn_Box</defName>
+    <label>sealed box</label>
+    <description>A small iron-bound box, tied shut. It has no lock and no seam. It is heavier than it should be.</description>
+    <thingClass>UntilIReturn.SealedBox</thingClass>
+    <graphicData>
+      <texPath>UntilIReturn/Box</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.9, 0.9)</drawSize>
+    </graphicData>
+    <useHitPoints>false</useHitPoints>
+    <stackLimit>1</stackLimit>
+    <tradeability>None</tradeability>
+    <thingCategories>
+      <li>Artifacts</li>
+    </thingCategories>
+    <statBases>
+      <MarketValue>0</MarketValue>
+      <Mass>12</Mass>
+      <Flammability>0</Flammability>
+      <Beauty>0</Beauty>
+      <DeteriorationRate>0</DeteriorationRate>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>UntilIReturn_Copy</defName>
+    <label>iron-bound box</label>
+    <description>A small iron-bound box, tied shut. You have seen one just like it.</description>
+    <thingClass>UntilIReturn.CopyBox</thingClass>
+    <graphicData>
+      <texPath>UntilIReturn/Box</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.9, 0.9)</drawSize>
+    </graphicData>
+    <useHitPoints>false</useHitPoints>
+    <stackLimit>1</stackLimit>
+    <tradeability>None</tradeability>
+    <thingCategories>
+      <li>Artifacts</li>
+    </thingCategories>
+    <statBases>
+      <MarketValue>0</MarketValue>
+      <Mass>12</Mass>
+      <Flammability>0</Flammability>
+      <Beauty>0</Beauty>
+      <DeteriorationRate>0</DeteriorationRate>
+    </statBases>
+  </ThingDef>
+
+  <!-- 상자를 찾아오는 사람들. 올 때마다 중립으로 되돌립니다. -->
+  <FactionDef ParentName="FactionBase" Name="UntilIReturn_HiddenFaction">
+    <defName>UntilIReturn_Travelers</defName>
+    <label>travelers</label>
+    <description>People on the road, each with their own reasons.</description>
+    <fixedName>Travelers</fixedName>
+    <pawnSingular>traveler</pawnSingular>
+    <pawnsPlural>travelers</pawnsPlural>
+    <requiredCountAtGameStart>0</requiredCountAtGameStart>
+    <maxConfigurableAtWorldCreation>0</maxConfigurableAtWorldCreation>
+    <settlementGenerationWeight>0</settlementGenerationWeight>
+    <displayInFactionSelection>false</displayInFactionSelection>
+    <hidden>true</hidden>
+    <humanlikeFaction>true</humanlikeFaction>
+    <permanentEnemy>false</permanentEnemy>
+    <mustStartOneEnemy>false</mustStartOneEnemy>
+    <canSiege>false</canSiege>
+    <canStageAttacks>false</canStageAttacks>
+    <techLevel>Industrial</techLevel>
+    <basicMemberKind>Villager</basicMemberKind>
+    <leaderTitle>leader</leaderTitle>
+    <generateNewLeaderFromMapMembersOnly>true</generateNewLeaderFromMapMembersOnly>
+    <backstoryFilters>
+      <li>
+        <categories>
+          <li>Outlander</li>
+        </categories>
+      </li>
+    </backstoryFilters>
+    <factionIconPath>World/WorldObjects/Expanding/SettlementTemporary</factionIconPath>
+    <settlementTexturePath>World/WorldObjects/DefaultSettlement</settlementTexturePath>
+    <allowedArrivalTemperatureRange>-200~200</allowedArrivalTemperatureRange>
+    <colorSpectrum>
+      <li>(0.7, 0.7, 0.62)</li>
+    </colorSpectrum>
+    <raidCommonalityFromPointsCurve>
+      <points>
+        <li>(0, 0)</li>
+      </points>
+    </raidCommonalityFromPointsCurve>
+  </FactionDef>
+
+  <FactionDef ParentName="UntilIReturn_HiddenFaction">
+    <defName>UntilIReturn_Wounded</defName>
+    <label>wanderers</label>
+    <description>Someone who walked too far alone.</description>
+    <fixedName>Wanderers</fixedName>
+    <pawnSingular>wanderer</pawnSingular>
+    <pawnsPlural>wanderers</pawnsPlural>
+  </FactionDef>
+
+  <DutyDef>
+    <defName>UntilIReturn_TakeBox</defName>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="UntilIReturn.JobGiver_TakeBox" />
+        <li Class="JobGiver_ExitMapBest">
+          <defaultLocomotion>Jog</defaultLocomotion>
+          <jobMaxDuration>200</jobMaxDuration>
+        </li>
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+
+  <DutyDef>
+    <defName>UntilIReturn_NearBox</defName>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="JobGiver_GetFood">
+          <minCategory>UrgentlyHungry</minCategory>
+        </li>
+        <li Class="UntilIReturn.JobGiver_GoNearBox" />
+        <li Class="JobGiver_WanderNearDutyLocation">
+          <wanderRadius>3</wanderRadius>
+          <maxDanger>Deadly</maxDanger>
+        </li>
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+
+  <JobDef>
+    <defName>UntilIReturn_Talk</defName>
+    <driverClass>UntilIReturn.JobDriver_TalkStranger</driverClass>
+    <reportString>talking to TargetA.</reportString>
+  </JobDef>
+  <JobDef>
+    <defName>UntilIReturn_HandOver</defName>
+    <driverClass>UntilIReturn.JobDriver_HandOver</driverClass>
+    <reportString>bringing TargetA to TargetB.</reportString>
+  </JobDef>
+  <JobDef>
+    <defName>UntilIReturn_ForceOpen</defName>
+    <driverClass>UntilIReturn.JobDriver_ForceOpen</driverClass>
+    <reportString>forcing TargetA open.</reportString>
+  </JobDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>UntilIReturn_Sprout</defName>
+    <label>pale sprout</label>
+    <description>A white sprout that was not here yesterday. Its leaves would make good medicine. It turns to follow whoever walks past.</description>
+    <thingClass>UntilIReturn.PaleSprout</thingClass>
+    <graphicData>
+      <texPath>UntilIReturn/Sprout</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.8, 0.8)</drawSize>
+    </graphicData>
+    <useHitPoints>false</useHitPoints>
+    <stackLimit>1</stackLimit>
+    <alwaysHaulable>false</alwaysHaulable>
+    <tradeability>None</tradeability>
+    <statBases>
+      <MarketValue>0</MarketValue>
+      <Mass>0.1</Mass>
+      <Flammability>0</Flammability>
+      <Beauty>3</Beauty>
+      <DeteriorationRate>0</DeteriorationRate>
+    </statBases>
+  </ThingDef>
+
+  <JobDef>
+    <defName>UntilIReturn_PullSprout</defName>
+    <driverClass>UntilIReturn.JobDriver_ForceOpen</driverClass>
+    <reportString>pulling up TargetA.</reportString>
+  </JobDef>
+  <JobDef>
+    <defName>UntilIReturn_OpenCopy</defName>
+    <driverClass>UntilIReturn.JobDriver_ForceOpen</driverClass>
+    <reportString>opening TargetA.</reportString>
+  </JobDef>
+
+  <LetterDef ParentName="CustomChoiceLetterBase">
+    <defName>UntilIReturn_FinalLetter</defName>
+    <letterClass>UntilIReturn.ChoiceLetter_Final</letterClass>
+  </LetterDef>
+
+  <LetterDef ParentName="CustomChoiceLetterBase">
+    <defName>UntilIReturn_DawnLetter</defName>
+    <letterClass>UntilIReturn.ChoiceLetter_Dawn</letterClass>
+  </LetterDef>
+
+  <HediffDef>
+    <defName>UntilIReturn_Dressing</defName>
+    <label>fresh dressing</label>
+    <description>A clean bandage. The wound beneath is only a few days old.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <initialSeverity>1</initialSeverity>
+    <defaultLabelColor>(0.9, 0.75, 0.7)</defaultLabelColor>
+  </HediffDef>
+
+  <!-- 이야기가 끝날 때까지 아이가 전투에서 죽지 않게 합니다. -->
+  <HediffDef>
+    <defName>UntilIReturn_Unfinished</defName>
+    <label>unfinished</label>
+    <description>Wounds close before they can matter. This person is not done becoming whatever they will be.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <initialSeverity>1</initialSeverity>
+    <preventsDeath>true</preventsDeath>
+    <defaultLabelColor>(0.75, 0.9, 0.95)</defaultLabelColor>
+  </HediffDef>
+
+  <ThoughtDef>
+    <defName>UntilIReturn_BadDream</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>crying in a dream</label>
+        <description>In the dream something small was crying behind a wall. I could not find the door.</description>
+        <baseMoodEffect>-5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>UntilIReturn_GoodDream</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>humming in a dream</label>
+        <description>In the dream something small was humming. I slept well.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>UntilIReturn_Wail</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>heard it scream</label>
+        <description>It was calling for someone. It was not calling for us.</description>
+        <baseMoodEffect>-8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

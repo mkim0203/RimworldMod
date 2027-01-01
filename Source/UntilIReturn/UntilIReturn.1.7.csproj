@@ -1,0 +1,57 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <OutputPath>..\..\Build\UntilIReturn\1.7\Assemblies\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AssemblyName>UntilIReturn</AssemblyName>
+    <RootNamespace>UntilIReturn</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <RimWorldDir>C:\Program Files (x86)\Steam\steamapps\common\RimWorld</RimWorldDir>
+    <HarmonyDir>C:\Program Files (x86)\Steam\steamapps\workshop\content\294100\2009463077\1.7</HarmonyDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(RimWorldDir)\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(HarmonyDir)\Assemblies\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="AnimaPilgrims">
+      <HintPath>..\..\Build\AnimaPilgrims\1.7\Assemblies\AnimaPilgrims.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="FrontierRaids">
+      <HintPath>..\..\Build\FrontierRaids\1.7\Assemblies\FrontierRaids.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityStubs">
+      <HintPath>$(RimWorldDir)\UnityStubs.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Waylith">
+      <HintPath>$(RimWorldDir)\Waylith.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- 빌드가 끝나면 Build/UntilIReturn 폴더 전체를 RimWorld Mods 폴더로 복사합니다. -->
+  <PropertyGroup>
+    <ModBuildDir>$(MSBuildProjectDirectory)\..\..\Build\UntilIReturn</ModBuildDir>
+    <ModInstallDir>$(RimWorldDir)\Mods\UntilIReturn</ModInstallDir>
+  </PropertyGroup>
+
+  <Target Name="CopyToRimWorldMods" AfterTargets="Build" Condition="Exists('$(RimWorldDir)\Mods')">
+    <ItemGroup>
+      <ModFiles Include="$(ModBuildDir)\**\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(ModFiles)" DestinationFiles="@(ModFiles->'$(ModInstallDir)\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+    <Message Importance="high" Text="UntilIReturn -> $(ModInstallDir)" />
+  </Target>
+</Project>

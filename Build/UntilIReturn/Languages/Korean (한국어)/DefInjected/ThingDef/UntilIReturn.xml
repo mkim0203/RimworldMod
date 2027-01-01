@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- 스포일러 주의 -->
+<LanguageData>
+  <UntilIReturn_Box.label>봉인된 상자</UntilIReturn_Box.label>
+  <UntilIReturn_Box.description>쇠테를 두르고 끈으로 묶은 작은 상자입니다. 자물쇠도 이음매도 없습니다. 보기보다 무겁습니다.</UntilIReturn_Box.description>
+  <UntilIReturn_Copy.label>쇠테 두른 상자</UntilIReturn_Copy.label>
+  <UntilIReturn_Copy.description>쇠테를 두르고 끈으로 묶은 작은 상자입니다. 똑같이 생긴 것을 본 적이 있습니다.</UntilIReturn_Copy.description>
+  <UntilIReturn_Sprout.label>하얀 새싹</UntilIReturn_Sprout.label>
+  <UntilIReturn_Sprout.description>어제는 없던 하얀 새싹입니다. 잎은 좋은 약이 될 것 같습니다. 누가 지나가면 그쪽을 돌아봅니다.</UntilIReturn_Sprout.description>
+</LanguageData>

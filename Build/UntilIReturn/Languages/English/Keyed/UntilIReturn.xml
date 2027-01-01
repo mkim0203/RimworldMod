@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- SPOILERS: contains the whole story. -->
+<LanguageData>
+  <UntilIReturn_ModName>Until I Return</UntilIReturn_ModName>
+  <UntilIReturn_SettingEnabled>The story begins on its own</UntilIReturn_SettingEnabled>
+  <UntilIReturn_NotInGame>Load a game to start it right away.</UntilIReturn_NotInGame>
+  <UntilIReturn_StateWaiting>Status: not started</UntilIReturn_StateWaiting>
+  <UntilIReturn_StateRunning>Status: in progress</UntilIReturn_StateRunning>
+  <UntilIReturn_StateDone>Status: finished</UntilIReturn_StateDone>
+  <UntilIReturn_StartNow>Start now</UntilIReturn_StartNow>
+  <UntilIReturn_StartFailed>It cannot start right now. Try again while viewing your colony.</UntilIReturn_StartFailed>
+
+  <UntilIReturn_BoxTicking>Something inside is ticking.</UntilIReturn_BoxTicking>
+  <UntilIReturn_BoxRestless>The ticking is getting faster.</UntilIReturn_BoxRestless>
+  <UntilIReturn_BoxCalm>Quiet. With an ear against it, you hear something like breathing.</UntilIReturn_BoxCalm>
+  <UntilIReturn_BoxSilent>It makes no sound.</UntilIReturn_BoxSilent>
+  <UntilIReturn_TickingStops>The box has stopped ticking.</UntilIReturn_TickingStops>
+  <UntilIReturn_ReadNote>Read note</UntilIReturn_ReadNote>
+  <UntilIReturn_ReadNoteDesc>Look again at the note tied to the box, and at what you have been told so far.</UntilIReturn_ReadNoteDesc>
+  <UntilIReturn_ForceOpen>Force open</UntilIReturn_ForceOpen>
+  <UntilIReturn_ForceOpenConfirm>{0} will break the box open. This cannot be undone.</UntilIReturn_ForceOpenConfirm>
+
+  <UntilIReturn_Note>"Keep this until I come for it. Do not open it.\n\nLook for someone dressed as a pilgrim. Missing: {0}."</UntilIReturn_Note>
+  <UntilIReturn_CourierWords>"They caught me. I told them about the clothes. I told them about the {0}. I couldn't bear it.\n\nBut this I never told them. {1}"</UntilIReturn_CourierWords>
+  <UntilIReturn_ElderWords>"If a pilgrim came asking for that box, we did not send them.\n\nThe one who carried it away took off these clothes long ago. They live among wolves now, I hear."</UntilIReturn_ElderWords>
+  <UntilIReturn_Trait_DrugDesire>They turned down the cup even at their own wedding.</UntilIReturn_Trait_DrugDesire>
+  <UntilIReturn_Trait_Kind>They would worry about the hand of whoever struck them.</UntilIReturn_Trait_Kind>
+  <UntilIReturn_Trait_Ascetic>Offer them a bed and they will sleep on the floor.</UntilIReturn_Trait_Ascetic>
+  <UntilIReturn_Trait_GreatMemory>They never forget a thing once seen. Anything.</UntilIReturn_Trait_GreatMemory>
+  <UntilIReturn_Trait_Undergrounder>They cannot bear to stand beneath the open sky.</UntilIReturn_Trait_Undergrounder>
+
+  <UntilIReturn_ArrivalLabel>Fallen traveler</UntilIReturn_ArrivalLabel>
+  <UntilIReturn_ArrivalText>{0} walked in bleeding and collapsed outside the colony.\n\nA small box rolled out of their arms. A note is tied to it.</UntilIReturn_ArrivalText>
+  <UntilIReturn_CourierLabel>{0} speaks</UntilIReturn_CourierLabel>
+  <UntilIReturn_ElderLabel>{0} speaks</UntilIReturn_ElderLabel>
+  <UntilIReturn_PilgrimLabel>Lone pilgrim</UntilIReturn_PilgrimLabel>
+  <UntilIReturn_PilgrimText>{0}, dressed as a pilgrim, has walked up alone and stopped outside the colony. They seem to have something to say.</UntilIReturn_PilgrimText>
+  <UntilIReturn_MerchantLabel>A caller</UntilIReturn_MerchantLabel>
+  <UntilIReturn_MerchantText>{0}, neatly dressed, is waiting outside the colony with a heavy purse.</UntilIReturn_MerchantText>
+  <UntilIReturn_DrifterLabel>Drifter</UntilIReturn_DrifterLabel>
+  <UntilIReturn_DrifterText>A drifter, {0}, is standing outside the colony. They look like someone who has kept company with pirates.</UntilIReturn_DrifterText>
+
+  <UntilIReturn_Talk>Talk to {0}</UntilIReturn_Talk>
+  <UntilIReturn_CannotTalk>cannot talk</UntilIReturn_CannotTalk>
+  <UntilIReturn_AskWhat>"What is in the box?"</UntilIReturn_AskWhat>
+  <UntilIReturn_AskCourier>"Do you know who brought it?"</UntilIReturn_AskCourier>
+  <UntilIReturn_AskPart>"What happened to the {0}?"</UntilIReturn_AskPart>
+  <UntilIReturn_LetNear>Let them go near the box.</UntilIReturn_LetNear>
+  <UntilIReturn_Give>Hand over the box.</UntilIReturn_Give>
+  <UntilIReturn_Sell>Hand over the box for {0} silver.</UntilIReturn_Sell>
+  <UntilIReturn_SendAway>Send them away.</UntilIReturn_SendAway>
+  <UntilIReturn_Later>Talk again later.</UntilIReturn_Later>
+  <UntilIReturn_Back>Talk about something else.</UntilIReturn_Back>
+  <UntilIReturn_BoxNotHere>the box is not within reach</UntilIReturn_BoxNotHere>
+
+  <UntilIReturn_Greet_Mourner>"Thank goodness, it's here. That's my box. You don't know how long I've searched. Please, give it back."</UntilIReturn_Greet_Mourner>
+  <UntilIReturn_Greet_Collector>"You've read the note. The clothes, the body, all as written. I've come for what's mine."</UntilIReturn_Greet_Collector>
+  <UntilIReturn_Greet_Buyer>"I won't pretend to be the owner. {0} silver. Hand me the box and your troubles leave with it."</UntilIReturn_Greet_Buyer>
+  <UntilIReturn_Greet_Owner>"I have no pilgrim's clothes. I took them off long ago. You don't have to believe me.\n\nIs the little one well?"</UntilIReturn_Greet_Owner>
+  <UntilIReturn_Greet_OwnerAgain>"I came back. If you say no again, I won't return. It would hear me."</UntilIReturn_Greet_OwnerAgain>
+  <UntilIReturn_Notice_Mourner>{0} thinks the tears dried too quickly.</UntilIReturn_Notice_Mourner>
+  <UntilIReturn_Notice_Collector>{0} thinks this person is counting the doors and windows.</UntilIReturn_Notice_Collector>
+  <UntilIReturn_Notice_Buyer>{0} thinks the silver, at least, is real.</UntilIReturn_Notice_Buyer>
+  <UntilIReturn_Notice_Owner>{0} thinks this person only ever looks toward the box.</UntilIReturn_Notice_Owner>
+
+  <UntilIReturn_What_Cold>"It turns cold when it's scared. Any water near it will have frozen."</UntilIReturn_What_Cold>
+  <UntilIReturn_What_Wither>"Things near it wither when it's scared. Never set a vase beside it."</UntilIReturn_What_Wither>
+  <UntilIReturn_What_Dream>"It slips into people's dreams when it's scared. Has anyone heard crying at night?"</UntilIReturn_What_Dream>
+  <UntilIReturn_What_Collector>"Something dangerous. You're better off not knowing more."</UntilIReturn_What_Collector>
+  <UntilIReturn_What_Buyer>"I don't know. That is what the price is for."</UntilIReturn_What_Buyer>
+  <UntilIReturn_Courier_Mourner>"Of course, we're like family. Are they well? Hurt? Oh. I see."</UntilIReturn_Courier_Mourner>
+  <UntilIReturn_Courier_Collector>"We met a few days ago. Talkative sort."</UntilIReturn_Courier_Collector>
+  <UntilIReturn_Courier_Buyer>"Those weren't my people. They never learned how to pay for things."</UntilIReturn_Courier_Buyer>
+  <UntilIReturn_Courier_Owner>"I told them to run, not fight. It's my fault."</UntilIReturn_Courier_Owner>
+  <UntilIReturn_Part_Mourner>"What? Oh, that... is that what the note says? I must have written it in a hurry."</UntilIReturn_Part_Mourner>
+  <UntilIReturn_Part_Collector>"That was long ago. I don't even remember."</UntilIReturn_Part_Collector>
+  <UntilIReturn_Part_Owner>"When it first opened its eyes. It was only startled. It didn't hurt."</UntilIReturn_Part_Owner>
+  <UntilIReturn_Near_Buyer>"No, thank you. Keeping my distance is an old rule of mine."</UntilIReturn_Near_Buyer>
+
+  <UntilIReturn_Bye_Mourner>{0} hangs their head and turns away.</UntilIReturn_Bye_Mourner>
+  <UntilIReturn_Bye_Collector>{0}: "You'll regret this."</UntilIReturn_Bye_Collector>
+  <UntilIReturn_Bye_Buyer>{0} bows politely and leaves.</UntilIReturn_Bye_Buyer>
+  <UntilIReturn_Bye_Owner>{0}: "Then please, talk to it now and then, in my place."</UntilIReturn_Bye_Owner>
+  <UntilIReturn_Took_Mourner>{0} hurries off the moment the box changes hands.</UntilIReturn_Took_Mourner>
+  <UntilIReturn_Took_Collector>{0} takes the box and leaves without a word.</UntilIReturn_Took_Collector>
+  <UntilIReturn_Took_Buyer>{0} sets down the silver and lifts the box at arm's length.</UntilIReturn_Took_Buyer>
+
+  <UntilIReturn_TheftLabel>The box is moving</UntilIReturn_TheftLabel>
+  <UntilIReturn_TheftText>{0} is running off with the box!</UntilIReturn_TheftText>
+  <UntilIReturn_LostLabel>The ticking is gone</UntilIReturn_LostLabel>
+  <UntilIReturn_LostText>The box has left. The colony feels strangely quiet.</UntilIReturn_LostText>
+  <UntilIReturn_RetaliationLabel>A sound returns</UntilIReturn_RetaliationLabel>
+  <UntilIReturn_RetaliationText>An armed group is approaching. From among them comes a familiar ticking, closer to a scream this time.\n\nOne of them is carrying the box.</UntilIReturn_RetaliationText>
+  <UntilIReturn_RecoveredLabel>The box, recovered</UntilIReturn_RecoveredLabel>
+  <UntilIReturn_RecoveredText>The box has fallen to the ground. It is still ticking.</UntilIReturn_RecoveredText>
+  <UntilIReturn_EscapedLabel>A fading sound</UntilIReturn_EscapedLabel>
+  <UntilIReturn_EscapedText>The ticking has vanished over the horizon.</UntilIReturn_EscapedText>
+  <UntilIReturn_RestlessLabel>Quickening</UntilIReturn_RestlessLabel>
+  <UntilIReturn_RestlessText>The box is ticking faster. You can hear it through the walls now.\n\nIt does not seem able to hold on much longer.</UntilIReturn_RestlessText>
+  <UntilIReturn_WakeLabel>The box opened</UntilIReturn_WakeLabel>
+  <UntilIReturn_WakeText>The ticking stopped, and the box split open from the inside.</UntilIReturn_WakeText>
+  <UntilIReturn_OpenedLabel>The broken box</UntilIReturn_OpenedLabel>
+  <UntilIReturn_OpenedText>The iron snapped, and what was inside woke in fright.</UntilIReturn_OpenedText>
+  <UntilIReturn_Wake_Cold>Breath freezes in the air. The cold spreads along the ground.\n\nNothing is left inside.</UntilIReturn_Wake_Cold>
+  <UntilIReturn_Wake_Wither>All the green turned to ash gray in a moment.\n\nNothing is left inside.</UntilIReturn_Wake_Wither>
+  <UntilIReturn_Wake_Dream>Everyone heard the same scream. Covering your ears did not help.\n\nNothing is left inside.</UntilIReturn_Wake_Dream>
+  <UntilIReturn_NeglectLabel>The box is gone</UntilIReturn_NeglectLabel>
+  <UntilIReturn_NeglectText>The box is nowhere to be found.</UntilIReturn_NeglectText>
+
+  <UntilIReturn_VigilLabel>Until dawn</UntilIReturn_VigilLabel>
+  <UntilIReturn_VigilText>{0} set the box on the ground and sat down beside it.\n\n"Let me stay like this until dawn. It needs soothing. And keep your lights low. I was followed."</UntilIReturn_VigilText>
+  <UntilIReturn_OwnerLostLabel>Left behind</UntilIReturn_OwnerLostLabel>
+  <UntilIReturn_OwnerLostText>There is no one to sit beside it. The box begins to tick again, faster than before.</UntilIReturn_OwnerLostText>
+  <UntilIReturn_DawnLabel>Dawn</UntilIReturn_DawnLabel>
+  <UntilIReturn_Dawn_Cold>Morning has come. The frost on the box has melted.</UntilIReturn_Dawn_Cold>
+  <UntilIReturn_Dawn_Wither>Morning has come. Beside the box, a single blade of grass has lifted its head.</UntilIReturn_Dawn_Wither>
+  <UntilIReturn_Dawn_Dream>Morning has come. No one heard crying last night.</UntilIReturn_Dawn_Dream>
+  <UntilIReturn_DawnText>{0}: "The anima tree gave this child to me. The pilgrims wanted to leave it beneath the tree. I took it in my arms and ran.\n\nI'd like to stop running. What do you think we should do?"</UntilIReturn_DawnText>
+  <UntilIReturn_DawnGo>"Take the little one home."</UntilIReturn_DawnGo>
+  <UntilIReturn_DawnStay>"Stay here with us."</UntilIReturn_DawnStay>
+  <UntilIReturn_DawnTree>"Return it to the anima tree."</UntilIReturn_DawnTree>
+  <UntilIReturn_GoLabel>Two departures</UntilIReturn_GoLabel>
+  <UntilIReturn_GoText>{0} takes out something you have never seen before and sets it where the box had been. Then they leave with the box in their arms.\n\n"The little one wants you to have it."</UntilIReturn_GoText>
+  <UntilIReturn_StayLabel>Two who stayed</UntilIReturn_StayLabel>
+  <UntilIReturn_StayText>{0} has unpacked. There was hardly anything to unpack.\n\nThe box is quiet, for as long as {0} is near.</UntilIReturn_StayText>
+  <UntilIReturn_TreeLabel>Beneath the tree</UntilIReturn_TreeLabel>
+  <UntilIReturn_TreeText>{0} set the box beneath the anima tree and stood there a long while. When they looked up, it was gone.\n\nGrass has sprung up around the tree. Something glints within it.</UntilIReturn_TreeText>
+  <UntilIReturn_GriefLabel>The sound again</UntilIReturn_GriefLabel>
+  <UntilIReturn_GriefText>The box is ticking again. However long it waits, that person will not come.</UntilIReturn_GriefText>
+
+  <UntilIReturn_EpilogueLabel>A parcel from far away</UntilIReturn_EpilogueLabel>
+  <UntilIReturn_EpilogueText>A parcel has come down. The note holds a single line in crooked letters.\n\n"I'm not scared anymore."</UntilIReturn_EpilogueText>
+  <UntilIReturn_BereftLabel>Too late</UntilIReturn_BereftLabel>
+  <UntilIReturn_BereftText>Someone stood outside the colony last night. Missing, says the one who saw them from afar: {0}.\n\nThey listened for a long time, and when they heard nothing, they left.</UntilIReturn_BereftText>
+  <UntilIReturn_BereftAloneLabel>No one comes</UntilIReturn_BereftAloneLabel>
+  <UntilIReturn_BereftAloneText>No one comes looking for the box anymore.</UntilIReturn_BereftAloneText>
+<!-- Years 2 and 3 -->
+  <UntilIReturn_ElderWatch>"The tree is quiet. It goes quiet when it is paying attention.\n\nIt does not listen to words. It watches hands. Yours."</UntilIReturn_ElderWatch>
+  <UntilIReturn_EchoGood>The wind stops for a moment, as if someone had nodded.</UntilIReturn_EchoGood>
+  <UntilIReturn_EchoBad>The wind stops for a moment, as if someone had stepped back.</UntilIReturn_EchoBad>
+  <UntilIReturn_Year2HomeLabel>A heavier box</UntilIReturn_Year2HomeLabel>
+  <UntilIReturn_Year2HomeText>The box is heavier than it was. When someone walks by, it leans toward them, very slightly.\n\nIt seems to be watching.</UntilIReturn_Year2HomeText>
+  <UntilIReturn_Year2AwayLabel>A drawing</UntilIReturn_Year2AwayLabel>
+  <UntilIReturn_Year2AwayText>A passing trader left a sheet of paper. It is a drawing of the colony, seen from above.\n\nEveryone is in it, each standing exactly where they stand today.</UntilIReturn_Year2AwayText>
+  <UntilIReturn_Year2TreeLabel>A mark in the bark</UntilIReturn_Year2TreeLabel>
+  <UntilIReturn_Year2TreeText>A new mark has formed in the anima tree's bark. It looks like an eye.\n\nIt is turned toward the colony.</UntilIReturn_Year2TreeText>
+  <UntilIReturn_Year2BrokenLabel>Footprints</UntilIReturn_Year2BrokenLabel>
+  <UntilIReturn_Year2BrokenText>Every morning there are small footprints outside the window. None lead there and none lead away.\n\nAs if someone had stood all night looking in.</UntilIReturn_Year2BrokenText>
+
+  <UntilIReturn_PenitentLabel>Torn clothes</UntilIReturn_PenitentLabel>
+  <UntilIReturn_PenitentText>{0}, in torn pilgrim's clothes, has collapsed outside the colony.\n\nSomeone recalls seeing them among those who were after the box.</UntilIReturn_PenitentText>
+  <UntilIReturn_PenitentWordsLabel>{0} speaks</UntilIReturn_PenitentWordsLabel>
+  <UntilIReturn_PenitentWordsText>"Why save me? You know what I am.\n\n...There are people who make boxes just like it. You can't tell by looking. The real one gets scared, so its sound wavers. If it's too even, it's a machine."</UntilIReturn_PenitentWordsText>
+
+  <UntilIReturn_FugitiveLabel>Out of breath</UntilIReturn_FugitiveLabel>
+  <UntilIReturn_FugitiveText>{0} has stopped outside the colony, gasping, in fine clothes caked with dirt. They keep looking back.</UntilIReturn_FugitiveText>
+  <UntilIReturn_Greet_Fugitive>"Hide me. Three days is all I need. As for payment... I have nothing to give you now."</UntilIReturn_Greet_Fugitive>
+  <UntilIReturn_Notice_Fugitive>{0} thinks the trembling is real.</UntilIReturn_Notice_Fugitive>
+  <UntilIReturn_Ask1_Fugitive>"Who is after you?"</UntilIReturn_Ask1_Fugitive>
+  <UntilIReturn_Say1_Fugitive>"The ones who wanted the box. I failed to get it for them. They'll be here soon. I won't hide that from you."</UntilIReturn_Say1_Fugitive>
+  <UntilIReturn_Ask2_Fugitive>"Why come to us?"</UntilIReturn_Ask2_Fugitive>
+  <UntilIReturn_Say2_Fugitive>"Someone like me always knows where the people live who can't be bought."</UntilIReturn_Say2_Fugitive>
+  <UntilIReturn_Accept_Fugitive>Let them in.</UntilIReturn_Accept_Fugitive>
+  <UntilIReturn_FugitiveFoundLabel>A coat by the road</UntilIReturn_FugitiveFoundLabel>
+  <UntilIReturn_FugitiveFoundText>{0} nodded and left.\n\nThat evening a single gunshot sounded in the distance.</UntilIReturn_FugitiveFoundText>
+  <UntilIReturn_FugitiveDeadLabel>A guest lost</UntilIReturn_FugitiveDeadLabel>
+  <UntilIReturn_FugitiveDeadText>{0} has died. At least they were not alone.</UntilIReturn_FugitiveDeadText>
+  <UntilIReturn_FugitiveThanksLabel>Paid in full</UntilIReturn_FugitiveThanksLabel>
+  <UntilIReturn_FugitiveThanksText>{0} tore open the lining of their coat and poured {1} silver onto the ground at their feet.\n\n"I had it all along. I wanted to know if you'd take me in without it. Forgive me."</UntilIReturn_FugitiveThanksText>
+
+  <UntilIReturn_BearerLabel>Another box</UntilIReturn_BearerLabel>
+  <UntilIReturn_BearerText>{0}, dressed as a pilgrim, has stopped outside the colony, holding a familiar box.</UntilIReturn_BearerText>
+  <UntilIReturn_Greet_Bearer>"Please take it. I was told to keep the two together, so neither is lonely."</UntilIReturn_Greet_Bearer>
+  <UntilIReturn_Notice_BearerEven>{0} thinks this person wants to be gone soon.</UntilIReturn_Notice_BearerEven>
+  <UntilIReturn_Notice_BearerSilent>{0} thinks this person is sorry to let the box go.</UntilIReturn_Notice_BearerSilent>
+  <UntilIReturn_Ask1_Bearer>"Who sent you?"</UntilIReturn_Ask1_Bearer>
+  <UntilIReturn_Say1_BearerEven>"The elder. They said it was urgent."</UntilIReturn_Say1_BearerEven>
+  <UntilIReturn_Say1_BearerSilent>"The elder. They told me to take my time."</UntilIReturn_Say1_BearerSilent>
+  <UntilIReturn_Ask2_Bearer>Put an ear to the box.</UntilIReturn_Ask2_Bearer>
+  <UntilIReturn_Say2_BearerEven>Tick, tick, tick. Never a hair off.</UntilIReturn_Say2_BearerEven>
+  <UntilIReturn_Say2_BearerSilent>No sound at all. When tilted, something rolls softly inside.</UntilIReturn_Say2_BearerSilent>
+  <UntilIReturn_Accept_Bearer>Take the box.</UntilIReturn_Accept_Bearer>
+  <UntilIReturn_CopyTicking>It is ticking. Never a hair off.</UntilIReturn_CopyTicking>
+  <UntilIReturn_CopySilent>It makes no sound.</UntilIReturn_CopySilent>
+  <UntilIReturn_OpenCopy>Open it</UntilIReturn_OpenCopy>
+  <UntilIReturn_CopyBlownLabel>Explosion</UntilIReturn_CopyBlownLabel>
+  <UntilIReturn_CopyBlownText>There was no one in that box. There never was.</UntilIReturn_CopyBlownText>
+  <UntilIReturn_CopyDefusedLabel>Stopped clockwork</UntilIReturn_CopyDefusedLabel>
+  <UntilIReturn_CopyDefusedText>{0} held their breath and cut the last wire. The ticking stopped.\n\nSome of the parts are still good.</UntilIReturn_CopyDefusedText>
+  <UntilIReturn_CopyGiftLabel>Inside the box</UntilIReturn_CopyGiftLabel>
+  <UntilIReturn_CopyGiftText>{0} lifted the lid. Wrapped in cloth is gold the pilgrims gathered a pinch at a time.\n\n"For those who kept watch."</UntilIReturn_CopyGiftText>
+  <UntilIReturn_CopyGiftSelfLabel>A loosened knot</UntilIReturn_CopyGiftSelfLabel>
+  <UntilIReturn_CopyGiftSelfText>The knot on the untouched box has come undone. Inside are gold wrapped in cloth and a note.\n\n"For those who kept watch."</UntilIReturn_CopyGiftSelfText>
+
+  <UntilIReturn_EnvoyLabel>Empty hands</UntilIReturn_EnvoyLabel>
+  <UntilIReturn_EnvoyText>{0}, sent by {1}, who were after the box, has stopped outside the colony with both hands raised.</UntilIReturn_EnvoyText>
+  <UntilIReturn_Greet_Envoy>"I'm not here to fight. Your side and ours have fought too long over that one box. Let's be done with it. Say the word, and we'll let it go too."</UntilIReturn_Greet_Envoy>
+  <UntilIReturn_Notice_EnvoyPlain>{0} thinks this person is bone tired.</UntilIReturn_Notice_EnvoyPlain>
+  <UntilIReturn_Notice_EnvoySweet>{0} thinks this person keeps resting a hand on their pack.</UntilIReturn_Notice_EnvoySweet>
+  <UntilIReturn_Ask1_Envoy>"Why now?"</UntilIReturn_Ask1_Envoy>
+  <UntilIReturn_Say1_EnvoyPlain>"I've buried too many. That's all."</UntilIReturn_Say1_EnvoyPlain>
+  <UntilIReturn_Say1_EnvoySweet>"Why not? Everyone wins. Let's all be friends."</UntilIReturn_Say1_EnvoySweet>
+  <UntilIReturn_Ask2_Envoy>"Why should we trust you?"</UntilIReturn_Ask2_Envoy>
+  <UntilIReturn_Say2_EnvoyPlain>"Don't. I wouldn't. Look me over, me and my pack."</UntilIReturn_Say2_EnvoyPlain>
+  <UntilIReturn_Say2_EnvoySweet>"Empty hands, as you see. Sleep soundly tonight."</UntilIReturn_Say2_EnvoySweet>
+  <UntilIReturn_Accept_Envoy>Accept the peace.</UntilIReturn_Accept_Envoy>
+  <UntilIReturn_AmbushLabel>A broken promise</UntilIReturn_AmbushLabel>
+  <UntilIReturn_AmbushText>The mouth that spoke of peace is calling the charge.</UntilIReturn_AmbushText>
+
+  <UntilIReturn_OmenLabel>Light at midnight</UntilIReturn_OmenLabel>
+  <UntilIReturn_OmenText>Light is moving across the sky. Every animal is facing the same way.\n\nSomething is coming. It is in no hurry.</UntilIReturn_OmenText>
+  <UntilIReturn_ChildName_Cold>Frost</UntilIReturn_ChildName_Cold>
+  <UntilIReturn_ChildName_Wither>Moss</UntilIReturn_ChildName_Wither>
+  <UntilIReturn_ChildName_Dream>Dawn</UntilIReturn_ChildName_Dream>
+  <UntilIReturn_ReturnHomeLabel>The open box</UntilIReturn_ReturnHomeLabel>
+  <UntilIReturn_ReturnHomeText>The box has opened, this time without a sound.\n\nA white-haired person stands where it was. They already know everyone's name. Their own, they say, is {0}.</UntilIReturn_ReturnHomeText>
+  <UntilIReturn_ReturnAwayLabel>Someone returns</UntilIReturn_ReturnAwayLabel>
+  <UntilIReturn_ReturnAwayText>A white-haired person is walking in, without asking the way.\n\n"I'm {0}. I slept here once. When I was very small."</UntilIReturn_ReturnAwayText>
+  <UntilIReturn_ReturnTreeLabel>From under the tree</UntilIReturn_ReturnTreeLabel>
+  <UntilIReturn_ReturnTreeText>A white-haired person has risen from beneath the anima tree, covered in blades of grass.\n\n"I'm {0}. I slept well."</UntilIReturn_ReturnTreeText>
+  <UntilIReturn_ReturnBrokenLabel>The one at the window</UntilIReturn_ReturnBrokenLabel>
+  <UntilIReturn_ReturnBrokenText>A white-haired person is walking toward the colony. The footprints are familiar.\n\n"I'm {0}. I thought for a long time about whether I could come in."</UntilIReturn_ReturnBrokenText>
+  <UntilIReturn_ReturnHostileLabel>The one among them</UntilIReturn_ReturnHostileLabel>
+  <UntilIReturn_ReturnHostileText>In the middle of an armed group walks a white-haired person with no weapon. The eyes looking this way are familiar.\n\nThe others call them {0}. They may be trembling.</UntilIReturn_ReturnHostileText>
+  <UntilIReturn_LastNightLabel>The last night</UntilIReturn_LastNightLabel>
+  <UntilIReturn_LastNightText>{0} was the first to look up.\n\n"They're here. I don't want to hide this time."</UntilIReturn_LastNightText>
+
+  <UntilIReturn_Greet_ChildKind>"You're {0}, aren't you? I know your footsteps."</UntilIReturn_Greet_ChildKind>
+  <UntilIReturn_Greet_ChildCruel>"{0}. I remember everything you did."</UntilIReturn_Greet_ChildCruel>
+  <UntilIReturn_Ask1_Child>"Where have you been?"</UntilIReturn_Ask1_Child>
+  <UntilIReturn_Say1_ChildHome>"Here. Always here. People say good morning even to a box."</UntilIReturn_Say1_ChildHome>
+  <UntilIReturn_Say1_ChildAway>"Far away. I was told about this house every night."</UntilIReturn_Say1_ChildAway>
+  <UntilIReturn_Say1_ChildTree>"Under the roots. You can hear everything above. Even laughing."</UntilIReturn_Say1_ChildTree>
+  <UntilIReturn_Say1_ChildBroken>"Outside. It was cold. But I could see the lights."</UntilIReturn_Say1_ChildBroken>
+  <UntilIReturn_Ask2_Child>"What have you learned?"</UntilIReturn_Ask2_Child>
+  <UntilIReturn_Say2_ChildKind>"To walk slowly when you go to someone who has fallen."</UntilIReturn_Say2_ChildKind>
+  <UntilIReturn_Say2_ChildCruel>"That doors are for closing. Whoever closes first wins."</UntilIReturn_Say2_ChildCruel>
+
+  <UntilIReturn_FinalLabel>Until I return</UntilIReturn_FinalLabel>
+  <UntilIReturn_FinalKind>It has gone quiet. {0} is closing the eyes of the fallen, one by one.\n\n"No one will come looking for me now. So for the first time, I don't know where to go."</UntilIReturn_FinalKind>
+  <UntilIReturn_FinalCruel>It has gone quiet. {0} does not trouble to step around the fallen.\n\n"It's over. Where will you put me now?"</UntilIReturn_FinalCruel>
+  <UntilIReturn_FinalHostile>{0} looks up from the ground. There is a ticking, very faint.\n\n"Someone was supposed to come for me. No one came."</UntilIReturn_FinalHostile>
+  <UntilIReturn_Final_Stay>"This is your home."</UntilIReturn_Final_Stay>
+  <UntilIReturn_Final_Tree>"The tree is waiting for you."</UntilIReturn_Final_Tree>
+  <UntilIReturn_Final_Free>"Go wherever you like."</UntilIReturn_Final_Free>
+
+  <UntilIReturn_EndStayKindLabel>The one who stayed</UntilIReturn_EndStayKindLabel>
+  <UntilIReturn_EndStayKindText>{0} picked an empty bed, sat on it, lay down on it, and fell asleep.\n\nA note is pinned to the wall. It is the old one, asking you to keep the box until someone came for it. A line has been added at the bottom.\n\n"Found."</UntilIReturn_EndStayKindText>
+  <UntilIReturn_EndStayCruelLabel>The one who stayed</UntilIReturn_EndStayCruelLabel>
+  <UntilIReturn_EndStayCruelText>{0} took the seat farthest from the door and turns their back to no one.\n\nBefore dawn someone laid a blanket over them. It was still there in the morning.</UntilIReturn_EndStayCruelText>
+  <UntilIReturn_EndTreeKindLabel>What became of the tree</UntilIReturn_EndTreeKindLabel>
+  <UntilIReturn_EndTreeKindText>{0} held each person's hand in turn, leaned against the tree, and closed their eyes. When you looked again there was only the tree.\n\nThey say no one has nightmares beside it now.</UntilIReturn_EndTreeKindText>
+  <UntilIReturn_EndTreeCruelLabel>What became of the tree</UntilIReturn_EndTreeCruelLabel>
+  <UntilIReturn_EndTreeCruelText>{0} walked into the tree without looking back.\n\nThere is an eye in the bark. It is closed.</UntilIReturn_EndTreeCruelText>
+  <UntilIReturn_EndFreeKindLabel>Until I come for it</UntilIReturn_EndFreeKindLabel>
+  <UntilIReturn_EndFreeKindText>Before leaving, {0} set something down. A note is tied to it.\n\n"Keep this until I come for it. You can open it this time."</UntilIReturn_EndFreeKindText>
+  <UntilIReturn_EndFreeCruelLabel>An empty place</UntilIReturn_EndFreeCruelLabel>
+  <UntilIReturn_EndFreeCruelText>{0} left without a goodbye. Something remains where they stood.\n\nLike a person who will not be in anyone's debt.</UntilIReturn_EndFreeCruelText>
+  <UntilIReturn_EndDeadLabel>The sound stops</UntilIReturn_EndDeadLabel>
+  <UntilIReturn_EndDeadText>{0} has died. Only then did everyone realize there had been a tiny ticking all this time.</UntilIReturn_EndDeadText>
+  <UntilIReturn_EndGoneLabel>The horizon</UntilIReturn_EndGoneLabel>
+  <UntilIReturn_EndGoneText>{0} is gone. They may have looked back once.</UntilIReturn_EndGoneText>
+<!-- Branches -->
+  <UntilIReturn_BoxLeans>The box keeps tilting in the packs, always toward home.</UntilIReturn_BoxLeans>
+  <UntilIReturn_CameBackLabel>The box at the door</UntilIReturn_CameBackLabel>
+  <UntilIReturn_CameBackText>The box, which should be far away, is sitting at the colony's door. There is road dirt on its iron bands.</UntilIReturn_CameBackText>
+  <UntilIReturn_TraceLabel>Stacked stones</UntilIReturn_TraceLabel>
+  <UntilIReturn_TraceText>{0}, dressed as a pilgrim, walks in without a word, stacks some neat stones, and turns back. There is exactly one for each colonist.\n\n"The tree asked me to count."</UntilIReturn_TraceText>
+  <UntilIReturn_BoxFever>It is burning hot. When someone sits beside it, its breathing steadies a little.</UntilIReturn_BoxFever>
+  <UntilIReturn_FeverLabel>A feverish box</UntilIReturn_FeverLabel>
+  <UntilIReturn_FeverText>The box is almost too hot to touch. The breathing inside is fast.\n\nIt has no mouth for medicine and no body to wrap in a blanket.</UntilIReturn_FeverText>
+  <UntilIReturn_FeverGoneLabel>The fever breaks</UntilIReturn_FeverGoneLabel>
+  <UntilIReturn_FeverGoneText>The box has cooled. It is leaning slightly toward the one who was beside it.</UntilIReturn_FeverGoneText>
+  <UntilIReturn_FeverAloneLabel>A cold box</UntilIReturn_FeverAloneLabel>
+  <UntilIReturn_FeverAloneText>The fever passed on its own. The box no longer leans when people walk by.</UntilIReturn_FeverAloneText>
+  <UntilIReturn_PleaLabel>A request from far away</UntilIReturn_PleaLabel>
+  <UntilIReturn_PleaText>{0} has stopped outside the colony, looking as if they walked without rest. They hold out a note in familiar handwriting.\n\n"The little one is sick. Could you spare {1} medicine? I don't know yet how I'd repay you."</UntilIReturn_PleaText>
+  <UntilIReturn_PleaGivenLabel>Hurrying back</UntilIReturn_PleaGivenLabel>
+  <UntilIReturn_PleaGivenText>{0} runs back the way they came without stopping for even a sip of water.</UntilIReturn_PleaGivenText>
+  <UntilIReturn_PleaEmptyLabel>Empty-handed</UntilIReturn_PleaEmptyLabel>
+  <UntilIReturn_PleaEmptyText>The request went unanswered. Only the note is left on the ground.</UntilIReturn_PleaEmptyText>
+  <UntilIReturn_SproutsLabel>Pale sprouts</UntilIReturn_SproutsLabel>
+  <UntilIReturn_SproutsText>White sprouts came up around the colony overnight. The anima tree's roots must reach this far.\n\nThe leaves look like good medicine. When you come close, the sprouts turn to face you.</UntilIReturn_SproutsText>
+  <UntilIReturn_PullSprout>Pull it up for medicine</UntilIReturn_PullSprout>
+  <UntilIReturn_SproutsBloomLabel>Where the flowers fell</UntilIReturn_SproutsBloomLabel>
+  <UntilIReturn_SproutsBloomText>The sprouts flowered for one night and fell on their own. Where each stood lies neatly dried medicine.</UntilIReturn_SproutsBloomText>
+  <UntilIReturn_SproutsGoneLabel>Roots withdrawn</UntilIReturn_SproutsGoneLabel>
+  <UntilIReturn_SproutsGoneText>The sprouts are all gone. They left holes, as if something had snatched back its hand.</UntilIReturn_SproutsGoneText>
+  <UntilIReturn_SpoonLabel>A spoon</UntilIReturn_SpoonLabel>
+  <UntilIReturn_SpoonText>A single spoon has been laid neatly on the ground outside the window. Small footprints stop in front of it.\n\nNothing was stolen.</UntilIReturn_SpoonText>
+  <UntilIReturn_SpoonTaken>A little of the food left outside is gone. A clean spoon lies beside it.</UntilIReturn_SpoonTaken>
+  <UntilIReturn_SpoonFedLabel>Footprints, closer</UntilIReturn_SpoonFedLabel>
+  <UntilIReturn_SpoonFedText>Today the footprints come not to the window but to the door. The spoon is hanging from the handle.</UntilIReturn_SpoonFedText>
+  <UntilIReturn_SpoonColdLabel>The spoon is gone</UntilIReturn_SpoonColdLabel>
+  <UntilIReturn_SpoonColdText>The spoon is gone. The footprints are farther from the window than before.</UntilIReturn_SpoonColdText>
+  <!-- 연출과 소식 -->
+  <UntilIReturn_OpenHint_Cold>Your fingertips go numb where they touch it. Something inside curls up. It might be better if no one else were near.</UntilIReturn_OpenHint_Cold>
+  <UntilIReturn_OpenHint_Wither>The grass underfoot droops as you touch it. Something inside curls up. It might be better to do this away from crops and food.</UntilIReturn_OpenHint_Wither>
+  <UntilIReturn_OpenHint_Dream>As you touch it, someone sniffles inside your ear. Something in the box curls up. It might be better if no one else were near.</UntilIReturn_OpenHint_Dream>
+  <UntilIReturn_Porter>{0}, dressed as a pilgrim, is walking in with an armful of {1}. They do not answer when called.</UntilIReturn_Porter>
+  <UntilIReturn_Greet_BearerAlone>"Please take it. I was told to put it in the empty place."</UntilIReturn_Greet_BearerAlone>
+  <UntilIReturn_BlanketLabel>A small blanket</UntilIReturn_BlanketLabel>
+  <UntilIReturn_BlanketText>{0}, dressed as a pilgrim, set down a small folded blanket.\n\n"This was meant to go in that box. The little one scared easily and could never sleep alone.\n\nIf you hear something outside the window at night, please don't chase it away."</UntilIReturn_BlanketText>
+  <UntilIReturn_RumorLabel>New graves</UntilIReturn_RumorLabel>
+  <UntilIReturn_RumorText>A passerby says there are several new graves near {0}.\n\nThey say those who want to keep after the box and those who want to stop shout at each other every night.</UntilIReturn_RumorText>
+  <UntilIReturn_RumorAfterLabel>New graves</UntilIReturn_RumorAfterLabel>
+  <UntilIReturn_RumorAfterText>A passerby says there are several new graves near {0}. Too many died over the box, and some of them now want to stop.\n\nThe passerby could not say which side your last visitor was on.</UntilIReturn_RumorAfterText>
+  <UntilIReturn_FugitivePaidLabel>A late payment</UntilIReturn_FugitivePaidLabel>
+  <UntilIReturn_FugitivePaidText>{0} set down a purse of silver.\n\n"The one who hid here asked me to bring this. They were sorry to leave without a goodbye."</UntilIReturn_FugitivePaidText>
+</LanguageData>

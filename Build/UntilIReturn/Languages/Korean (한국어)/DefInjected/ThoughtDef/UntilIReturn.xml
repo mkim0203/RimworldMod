@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- 스포일러 주의 -->
+<LanguageData>
+  <UntilIReturn_BadDream.stages.0.label>꿈속의 울음소리</UntilIReturn_BadDream.stages.0.label>
+  <UntilIReturn_BadDream.stages.0.description>꿈에서 작은 무언가가 벽 너머에서 울고 있었어. 문을 찾을 수가 없었어.</UntilIReturn_BadDream.stages.0.description>
+  <UntilIReturn_GoodDream.stages.0.label>꿈속의 콧노래</UntilIReturn_GoodDream.stages.0.label>
+  <UntilIReturn_GoodDream.stages.0.description>꿈에서 작은 무언가가 콧노래를 불렀어. 푹 잤어.</UntilIReturn_GoodDream.stages.0.description>
+  <UntilIReturn_Wail.stages.0.label>비명을 들음</UntilIReturn_Wail.stages.0.label>
+  <UntilIReturn_Wail.stages.0.description>누군가를 부르고 있었어. 우리를 부른 게 아니었어.</UntilIReturn_Wail.stages.0.description>
+</LanguageData>

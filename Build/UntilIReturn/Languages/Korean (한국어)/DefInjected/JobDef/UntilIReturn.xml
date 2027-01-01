@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- 스포일러 주의 -->
+<LanguageData>
+  <UntilIReturn_Talk.reportString>TargetA(와)과 이야기하는 중.</UntilIReturn_Talk.reportString>
+  <UntilIReturn_HandOver.reportString>TargetB에게 TargetA(을)를 가져가는 중.</UntilIReturn_HandOver.reportString>
+  <UntilIReturn_ForceOpen.reportString>TargetA(을)를 억지로 여는 중.</UntilIReturn_ForceOpen.reportString>
+  <UntilIReturn_OpenCopy.reportString>TargetA(을)를 여는 중.</UntilIReturn_OpenCopy.reportString>
+  
+  <UntilIReturn_PullSprout.reportString>TargetA(을)를 뽑는 중.</UntilIReturn_PullSprout.reportString>
+  
+</LanguageData>
