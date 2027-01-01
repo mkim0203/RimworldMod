@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <NomadVillage_HerdBond.label>유목 생활</NomadVillage_HerdBond.label>
+  <NomadVillage_HerdBond.labelNoun>유목 생활</NomadVillage_HerdBond.labelNoun>
+  <NomadVillage_HerdBond.description>평생을 가축과 함께 살아왔습니다. 동물을 다루는 솜씨가 남다릅니다.</NomadVillage_HerdBond.description>
+  <NomadVillage_WellTended.label>유목민의 보살핌</NomadVillage_WellTended.label>
+  <NomadVillage_WellTended.labelNoun>유목민의 보살핌</NomadVillage_WellTended.labelNoun>
+  <NomadVillage_WellTended.description>유목민의 능숙한 손길로 자랐습니다. 젖과 털이 보통보다 빨리 찹니다.</NomadVillage_WellTended.description>
+</LanguageData>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <NomadVillage_RequestLabel>유목민</NomadVillage_RequestLabel>
+  <NomadVillage_RequestText>부족 유목민 한 무리가 가축을 이끌고 가까이 왔습니다. 한동안 이 땅에 머물게 해 달라고 청합니다.\n\n"집도 먹을 것도 저희가 마련하겠습니다. 때가 되면 떠나겠습니다."</NomadVillage_RequestText>
+  <NomadVillage_RequestAgainText>유목민들이 가축을 이끌고 다시 찾아왔습니다. 이번에도 한동안 머물게 해 달라고 청합니다.</NomadVillage_RequestAgainText>
+  <NomadVillage_RequestAccept>정착을 허락한다</NomadVillage_RequestAccept>
+  <NomadVillage_NoRoom>유목민들이 머물 곳을 찾지 못하고 지나갔습니다.</NomadVillage_NoRoom>
+  <NomadVillage_ArrivedLabel>유목민 도착</NomadVillage_ArrivedLabel>
+  <NomadVillage_Arrived>유목민들이 도착했습니다.</NomadVillage_Arrived>
+  <NomadVillage_ArrivedGrown>유목민들이 전보다 커진 무리로 도착했습니다.</NomadVillage_ArrivedGrown>
+  <NomadVillage_ArrivedRare>거래할 특이한 물건도 가져왔습니다.</NomadVillage_ArrivedRare>
+  <NomadVillage_ArrivedWary>지난 일을 잊지 않은 듯 거래를 꺼립니다.</NomadVillage_ArrivedWary>
+  <NomadVillage_Packing>유목민들이 떠나려고 짐을 쌉니다.</NomadVillage_Packing>
+  <NomadVillage_Starving>굶주린 유목민들이 떠나려고 짐을 쌉니다.</NomadVillage_Starving>
+  <NomadVillage_NoFood>먹을 것을 더 찾지 못한 유목민들이 떠나려고 짐을 쌉니다.</NomadVillage_NoFood>
+  <NomadVillage_Leaving>유목민들이 길을 떠납니다.</NomadVillage_Leaving>
+  <NomadVillage_Sheltering>유목민들이 위험을 피해 급히 짐을 꾸립니다.</NomadVillage_Sheltering>
+  <NomadVillage_Robbed>유목민들이 창고가 털리는 것을 보고 서둘러 떠날 채비를 합니다.</NomadVillage_Robbed>
+  <NomadVillage_Poisoned>유목민들이 독에 뒤덮인 땅을 서둘러 떠날 채비를 합니다.</NomadVillage_Poisoned>
+  <NomadVillage_CameBack>피했던 유목민들이 마을로 돌아왔습니다.</NomadVillage_CameBack>
+  <NomadVillage_ShelterGaveUp>유목민들이 돌아오기를 포기하고 떠났습니다.</NomadVillage_ShelterGaveUp>
+  <NomadVillage_RetaliateLabel>유목민의 반격</NomadVillage_RetaliateLabel>
+  <NomadVillage_RetaliateText>공격받은 유목민들이 정착지를 공격합니다!</NomadVillage_RetaliateText>
+  <NomadVillage_VillageInUse>유목민이 살고 있는 마을입니다.</NomadVillage_VillageInUse>
+  <NomadVillage_SettingEnabled>유목민 방문 켜기</NomadVillage_SettingEnabled>
+  <NomadVillage_SettingAskFirst>유목민이 들어오기 전에 물어보기</NomadVillage_SettingAskFirst>
+  <NomadVillage_SettingAskFirstTip>켜면 유목민이 올 때마다 편지로 허락을 묻습니다. 끄면 묻지 않고 들어와 정착하고, 도착했다고 편지로 알립니다.</NomadVillage_SettingAskFirstTip>
+  <NomadVillage_SettingStay>머무는 기간: {0} ~ {1}일</NomadVillage_SettingStay>
+  <NomadVillage_SettingAway>떠난 뒤 돌아오기까지: {0} ~ {1}일</NomadVillage_SettingAway>
+  <NomadVillage_SettingReset>기본값으로 되돌리기</NomadVillage_SettingReset>
+  <NomadVillage_RequestNow>지금 유목민이 찾아오게 하기</NomadVillage_RequestNow>
+  <NomadVillage_RequestFailed>지금은 이 맵에 유목민이 올 수 없습니다. 풀과 나무가 자라고 따 먹을 야생 열매가 있는 땅이며, 정착지에서 떨어진 넓은 빈 땅이 있어야 하며, 맵에 적이나 유독성 낙진, 이미 온 유목민이 없어야 합니다.</NomadVillage_RequestFailed>
+  <NomadVillage_LeaveNowFailed>이 맵에 짐을 쌀 유목민이 없습니다.</NomadVillage_LeaveNowFailed>
+  <NomadVillage_NotInGame>(게임을 불러온 뒤 발생시킬 수 있습니다.)</NomadVillage_NotInGame>
+</LanguageData>

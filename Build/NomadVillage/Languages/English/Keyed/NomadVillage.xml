@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <NomadVillage_RequestLabel>Nomads</NomadVillage_RequestLabel>
+  <NomadVillage_RequestText>A small band of tribal nomads has come near with their herd. They ask to settle here for a while.\n\n"We will build our own homes and find our own food. When it is time, we will move on."</NomadVillage_RequestText>
+  <NomadVillage_RequestAgainText>The nomads have returned with their herd. They ask to settle here again for a while.</NomadVillage_RequestAgainText>
+  <NomadVillage_RequestAccept>Let them settle</NomadVillage_RequestAccept>
+  <NomadVillage_NoRoom>The nomads could not find a place to settle and moved on.</NomadVillage_NoRoom>
+  <NomadVillage_ArrivedLabel>Nomads arrived</NomadVillage_ArrivedLabel>
+  <NomadVillage_Arrived>The nomads have arrived.</NomadVillage_Arrived>
+  <NomadVillage_ArrivedGrown>The nomads have arrived, in greater number than before.</NomadVillage_ArrivedGrown>
+  <NomadVillage_ArrivedRare>They have brought some unusual goods to trade.</NomadVillage_ArrivedRare>
+  <NomadVillage_ArrivedWary>They have not forgotten what happened and are unwilling to trade.</NomadVillage_ArrivedWary>
+  <NomadVillage_Packing>The nomads are packing up to move on.</NomadVillage_Packing>
+  <NomadVillage_Starving>The starving nomads are packing up to leave.</NomadVillage_Starving>
+  <NomadVillage_NoFood>The nomads can find nothing more to eat here and are packing up to leave.</NomadVillage_NoFood>
+  <NomadVillage_Leaving>The nomads are leaving.</NomadVillage_Leaving>
+  <NomadVillage_Sheltering>The nomads are grabbing what they can and fleeing from the danger.</NomadVillage_Sheltering>
+  <NomadVillage_Robbed>The nomads saw their storehouse being robbed and are hurrying to leave.</NomadVillage_Robbed>
+  <NomadVillage_Poisoned>The nomads are hurrying to leave the poisoned land.</NomadVillage_Poisoned>
+  <NomadVillage_CameBack>The nomads have returned to their village.</NomadVillage_CameBack>
+  <NomadVillage_ShelterGaveUp>The nomads gave up on returning and moved on.</NomadVillage_ShelterGaveUp>
+  <NomadVillage_RetaliateLabel>Nomads fight back</NomadVillage_RetaliateLabel>
+  <NomadVillage_RetaliateText>The nomads have been attacked and are turning on the colony!</NomadVillage_RetaliateText>
+  <NomadVillage_VillageInUse>This belongs to the nomads living here.</NomadVillage_VillageInUse>
+  <NomadVillage_SettingEnabled>Enable nomad visits</NomadVillage_SettingEnabled>
+  <NomadVillage_SettingAskFirst>Ask before nomads settle</NomadVillage_SettingAskFirst>
+  <NomadVillage_SettingAskFirstTip>When on, a letter asks for your permission each time nomads come. When off, they settle without asking and a letter tells you they have arrived.</NomadVillage_SettingAskFirstTip>
+  <NomadVillage_SettingStay>Length of stay: {0} ~ {1} days</NomadVillage_SettingStay>
+  <NomadVillage_SettingAway>Time away before returning: {0} ~ {1} days</NomadVillage_SettingAway>
+  <NomadVillage_SettingReset>Reset to defaults</NomadVillage_SettingReset>
+  <NomadVillage_RequestNow>Have nomads visit now</NomadVillage_RequestNow>
+  <NomadVillage_RequestFailed>Nomads cannot come to this map now. They need land where plants grow, ripe wild food to gather, enough open ground away from the colony, no enemies or toxic fallout on the map, and no nomads already visiting.</NomadVillage_RequestFailed>
+  <NomadVillage_LeaveNowFailed>There are no nomads on this map who can pack up.</NomadVillage_LeaveNowFailed>
+  <NomadVillage_NotInGame>(Load a game to trigger a visit.)</NomadVillage_NotInGame>
+</LanguageData>

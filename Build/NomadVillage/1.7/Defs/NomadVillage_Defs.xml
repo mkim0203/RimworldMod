@@ -1,0 +1,378 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- 유목민 전용 숨은 중립 세력. 게임에 하나만 만들어 재사용합니다. -->
+  <FactionDef ParentName="FactionBase">
+    <defName>NomadVillage_Faction</defName>
+    <label>nomads</label>
+    <description>Tribal nomads who wander with their herds, building a village where they are welcome and moving on when the season turns.</description>
+    <fixedName>Nomads</fixedName>
+    <pawnSingular>nomad</pawnSingular>
+    <pawnsPlural>nomads</pawnsPlural>
+    <requiredCountAtGameStart>0</requiredCountAtGameStart>
+    <maxConfigurableAtWorldCreation>0</maxConfigurableAtWorldCreation>
+    <settlementGenerationWeight>0</settlementGenerationWeight>
+    <displayInFactionSelection>false</displayInFactionSelection>
+    <hidden>true</hidden>
+    <humanlikeFaction>true</humanlikeFaction>
+    <permanentEnemy>false</permanentEnemy>
+    <mustStartOneEnemy>false</mustStartOneEnemy>
+    <canSiege>false</canSiege>
+    <canStageAttacks>false</canStageAttacks>
+    <techLevel>Neolithic</techLevel>
+    <basicMemberKind>Tribal_Warrior</basicMemberKind>
+    <leaderTitle>leader</leaderTitle>
+    <generateNewLeaderFromMapMembersOnly>true</generateNewLeaderFromMapMembersOnly>
+    <allowedCultures><li>Corunan</li></allowedCultures>
+    <backstoryFilters>
+      <li>
+        <categories>
+          <li>Tribal</li>
+        </categories>
+      </li>
+    </backstoryFilters>
+    <factionIconPath>World/WorldObjects/Expanding/Village</factionIconPath>
+    <settlementTexturePath>World/WorldObjects/TribalSettlement</settlementTexturePath>
+    <allowedArrivalTemperatureRange>-200~200</allowedArrivalTemperatureRange>
+    <colorSpectrum>
+      <li>(0.85, 0.65, 0.35)</li>
+    </colorSpectrum>
+    <raidCommonalityFromPointsCurve>
+      <points>
+        <li>(0, 0)</li>
+      </points>
+    </raidCommonalityFromPointsCurve>
+  </FactionDef>
+
+  <LetterDef ParentName="CustomChoiceLetterBase">
+    <defName>NomadVillage_RequestLetter</defName>
+    <letterClass>NomadVillage.ChoiceLetter_NomadRequest</letterClass>
+  </LetterDef>
+
+  <!-- 사람: 함께 싸우기 > 불 끄기 > 사람 치료 > 이동·짐 싸기 > 식사 > 잠 > 가축 치료 > 젖·털 > 식량과 창고 > 도축·길들이기·건초 > 짓기·수리·청소 > 배회 -->
+  <DutyDef>
+    <defName>NomadVillage_Stay</defName>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="NomadVillage.JobGiver_NomadRally" />
+        <li Class="NomadVillage.JobGiver_NomadFight">
+          <targetAcquireRadius>35</targetAcquireRadius>
+          <targetKeepRadius>40</targetKeepRadius>
+        </li>
+        <li Class="NomadVillage.JobGiver_NomadFirefight" />
+        <li Class="NomadVillage.JobGiver_NomadCare" />
+        <li Class="NomadVillage.JobGiver_NomadUrgent" />
+        <li Class="NomadVillage.JobGiver_NomadEat" />
+        <li Class="NomadVillage.JobGiver_NomadSleep" />
+        <li Class="NomadVillage.JobGiver_NomadCare">
+          <animals>true</animals>
+        </li>
+        <li Class="NomadVillage.JobGiver_NomadTendHerd" />
+        <li Class="NomadVillage.JobGiver_NomadGather" />
+        <li Class="NomadVillage.JobGiver_NomadHusbandry" />
+        <li Class="NomadVillage.JobGiver_NomadCamp" />
+        <li Class="NomadVillage.JobGiver_NomadHerbs" />
+        <li Class="NomadVillage.JobGiver_NomadHerding" />
+        <li Class="NomadVillage.JobGiver_NomadFireside" />
+        <li Class="JobGiver_WanderNearDutyLocation">
+          <wanderRadius>9</wanderRadius>
+        </li>
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+
+  <!-- 가축: 이동(마을 터·울타리·풀밭) > 풀 뜯기 > 잠 > 배회 -->
+  <DutyDef>
+    <defName>NomadVillage_Herd</defName>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="NomadVillage.JobGiver_HerdMove" />
+        <li Class="NomadVillage.JobGiver_HerdGraze" />
+        <li Class="NomadVillage.JobGiver_HerdRest" />
+        <li Class="NomadVillage.JobGiver_HerdWander">
+          <wanderRadius>11</wanderRadius> <!-- 12를 넘으면 게임이 경고를 냅니다. -->
+        </li>
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+
+  <!-- 맵 밖으로: 따라잡은 적과 싸우기 > 나가기(쓰러진 동료 업기) -->
+  <DutyDef>
+    <defName>NomadVillage_Exit</defName>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="NomadVillage.JobGiver_NomadFight">
+          <targetAcquireRadius>12</targetAcquireRadius>
+          <targetKeepRadius>16</targetKeepRadius>
+        </li>
+        <li Class="NomadVillage.JobGiver_NomadExit" />
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+  <JobDef>
+    <defName>NomadVillage_Unload</defName>
+    <driverClass>NomadVillage.JobDriver_NomadUnload</driverClass>
+    <reportString>unloading TargetA.</reportString>
+  </JobDef>
+  <JobDef>
+    <defName>NomadVillage_Build</defName>
+    <driverClass>NomadVillage.JobDriver_NomadBuild</driverClass>
+    <reportString>building the village.</reportString>
+  </JobDef>
+  <JobDef>
+    <defName>NomadVillage_Clean</defName>
+    <driverClass>NomadVillage.JobDriver_NomadClean</driverClass>
+    <reportString>cleaning the house.</reportString>
+  </JobDef>
+  <JobDef>
+    <defName>NomadVillage_PlaceBed</defName>
+    <driverClass>NomadVillage.JobDriver_NomadPlaceBed</driverClass>
+    <reportString>laying out a bedroll.</reportString>
+  </JobDef>
+  <JobDef>
+    <defName>NomadVillage_Pack</defName>
+    <driverClass>NomadVillage.JobDriver_NomadPack</driverClass>
+    <reportString>packing up.</reportString>
+  </JobDef>
+  <JobDef>
+    <defName>NomadVillage_TakeCargo</defName>
+    <driverClass>NomadVillage.JobDriver_NomadTakeCargo</driverClass>
+    <reportString>unloading TargetA.</reportString>
+  </JobDef>
+  <JobDef>
+    <defName>NomadVillage_TendHerd</defName>
+    <driverClass>NomadVillage.JobDriver_NomadTendHerd</driverClass>
+    <reportString>tending TargetA.</reportString>
+  </JobDef>
+  <JobDef>
+    <defName>NomadVillage_Forage</defName>
+    <driverClass>NomadVillage.JobDriver_NomadForage</driverClass>
+    <reportString>foraging TargetA.</reportString>
+  </JobDef>
+  <JobDef>
+    <defName>NomadVillage_Hunt</defName>
+    <driverClass>NomadVillage.JobDriver_NomadHunt</driverClass>
+    <reportString>fighting off TargetA.</reportString>
+    <alwaysShowWeapon>true</alwaysShowWeapon>
+  </JobDef>
+  <JobDef>
+    <defName>NomadVillage_PickUp</defName>
+    <driverClass>NomadVillage.JobDriver_NomadPickUp</driverClass>
+    <reportString>picking up TargetA.</reportString>
+  </JobDef>
+  <JobDef>
+    <defName>NomadVillage_Store</defName>
+    <driverClass>NomadVillage.JobDriver_NomadStore</driverClass>
+    <reportString>putting things in the storehouse.</reportString>
+  </JobDef>
+  <JobDef>
+    <defName>NomadVillage_Butcher</defName>
+    <driverClass>NomadVillage.JobDriver_NomadButcher</driverClass>
+    <reportString>butchering TargetA.</reportString>
+  </JobDef>
+  <JobDef>
+    <defName>NomadVillage_Cook</defName>
+    <driverClass>NomadVillage.JobDriver_NomadCook</driverClass>
+    <reportString>cooking.</reportString>
+  </JobDef>
+  <JobDef>
+    <defName>NomadVillage_Care</defName>
+    <driverClass>NomadVillage.JobDriver_NomadCare</driverClass>
+    <reportString>tending to TargetA.</reportString>
+  </JobDef>
+  <JobDef>
+    <defName>NomadVillage_Rescue</defName>
+    <driverClass>NomadVillage.JobDriver_NomadRescue</driverClass>
+    <reportString>carrying TargetA to a bedroll.</reportString>
+  </JobDef>
+
+  <JobDef>
+    <defName>NomadVillage_Herbs</defName>
+    <driverClass>NomadVillage.JobDriver_NomadHerbs</driverClass>
+    <reportString>gathering TargetA.</reportString>
+  </JobDef>
+  <JobDef>
+    <defName>NomadVillage_Herding</defName>
+    <driverClass>NomadVillage.JobDriver_NomadHerding</driverClass>
+    <reportString>grazing the herd.</reportString>
+  </JobDef>
+  <JobDef>
+    <defName>NomadVillage_Fireside</defName>
+    <driverClass>NomadVillage.JobDriver_NomadFireside</driverClass>
+    <reportString>resting by the fire.</reportString>
+  </JobDef>
+  <JobDef>
+    <defName>NomadVillage_CutTree</defName>
+    <driverClass>NomadVillage.JobDriver_NomadCutTree</driverClass>
+    <reportString>cutting down TargetA.</reportString>
+  </JobDef>
+  <JobDef>
+    <defName>NomadVillage_Preserve</defName>
+    <driverClass>NomadVillage.JobDriver_NomadPreserve</driverClass>
+    <reportString>making pemmican.</reportString>
+  </JobDef>
+  <JobDef>
+    <defName>NomadVillage_MakeHay</defName>
+    <driverClass>NomadVillage.JobDriver_NomadMakeHay</driverClass>
+    <reportString>making hay.</reportString>
+  </JobDef>
+  <JobDef>
+    <defName>NomadVillage_Tame</defName>
+    <driverClass>NomadVillage.JobDriver_NomadTame</driverClass>
+    <reportString>taming TargetA.</reportString>
+  </JobDef>
+  <JobDef>
+    <defName>NomadVillage_Slaughter</defName>
+    <driverClass>NomadVillage.JobDriver_NomadSlaughter</driverClass>
+    <reportString>slaughtering TargetA.</reportString>
+  </JobDef>
+
+  <!-- 유목민의 조련 버프. -->
+  <HediffDef>
+    <defName>NomadVillage_HerdBond</defName>
+    <label>herding life</label>
+    <labelNoun>herding life</labelNoun>
+    <description>A life spent among herds. Nomads handle animals with a skill others take years to learn.</description>
+    <hediffClass>NomadVillage.Hediff_HerdBond</hediffClass>
+    <defaultLabelColor>(0.6, 0.9, 0.6)</defaultLabelColor>
+    <initialSeverity>1</initialSeverity>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <aptitudes>
+      <Animals>8</Animals>
+    </aptitudes>
+  </HediffDef>
+
+  <!-- 유목민 가축의 젖·털 버프. 배수는 NomadBuff.cs에 있습니다. -->
+  <HediffDef>
+    <defName>NomadVillage_WellTended</defName>
+    <label>nomad care</label>
+    <labelNoun>nomad care</labelNoun>
+    <description>Raised in the skilled hands of nomads. Milk and wool come in faster than usual.</description>
+    <hediffClass>NomadVillage.Hediff_HerdBond</hediffClass>
+    <defaultLabelColor>(0.6, 0.9, 0.6)</defaultLabelColor>
+    <initialSeverity>1</initialSeverity>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+  </HediffDef>
+
+  <!-- 지도자의 거래. 물건은 만들지 않고 마을 창고의 것을 씁니다(NomadTrade.cs). 여기에는 사고팔 수 있는 종류만 적습니다. -->
+  <TraderKindDef>
+    <defName>NomadVillage_Trader</defName>
+    <label>nomad leader</label>
+    <stockGenerators>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>Silver</thingDef>
+        <countRange>0~0</countRange>
+      </li>
+      <li Class="StockGenerator_Category">
+        <categoryDef>Foods</categoryDef>
+        <thingDefCountRange>0~0</thingDefCountRange>
+      </li>
+      <li Class="StockGenerator_Category">
+        <categoryDef>ResourcesRaw</categoryDef>
+        <thingDefCountRange>0~0</thingDefCountRange>
+      </li>
+      <li Class="StockGenerator_Category">
+        <categoryDef>Manufactured</categoryDef>
+        <thingDefCountRange>0~0</thingDefCountRange>
+        <maxTechLevelBuy>Industrial</maxTechLevelBuy>
+      </li>
+      <li Class="StockGenerator_Category">
+        <categoryDef>WeaponsRanged</categoryDef>
+        <thingDefCountRange>0~0</thingDefCountRange>
+        <maxTechLevelBuy>Industrial</maxTechLevelBuy>
+      </li>
+      <li Class="StockGenerator_Category">
+        <categoryDef>WeaponsMelee</categoryDef>
+        <thingDefCountRange>0~0</thingDefCountRange>
+        <maxTechLevelBuy>Industrial</maxTechLevelBuy>
+      </li>
+      <li Class="StockGenerator_Category">
+        <categoryDef>Apparel</categoryDef>
+        <thingDefCountRange>0~0</thingDefCountRange>
+        <maxTechLevelBuy>Industrial</maxTechLevelBuy>
+      </li>
+      <li Class="NomadVillage.StockGenerator_NomadRare">
+        <countRange>0~0</countRange>
+      </li>
+      <li Class="StockGenerator_Animals">
+        <tradeTagsSell>
+          <li>AnimalFarm</li>
+        </tradeTagsSell>
+        <tradeTagsBuy>
+          <li>AnimalFarm</li>
+          <li>AnimalCommon</li>
+          <li>AnimalUncommon</li>
+          <li>AnimalExotic</li>
+        </tradeTagsBuy>
+        <kindCountRange>0~0</kindCountRange>
+        <countRange>0~0</countRange>
+      </li>
+    </stockGenerators>
+  </TraderKindDef>
+
+  <!-- 예전 저장에만 있는 벽. 불러올 때 보통 나무 벽으로 바꿉니다(MapComponent_NomadVillage.FinalizeInit). -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>NomadVillage_GerWall</defName>
+    <label>wooden wall</label>
+    <description>A wooden wall.</description>
+    <thingClass>Building</thingClass>
+    <category>Building</category>
+    <graphicData>
+      <texPath>Things/Building/Linked/Wall</texPath>
+      <graphicClass>Graphic_Appearances</graphicClass>
+      <color>(0.93, 0.90, 0.82)</color>
+      <linkType>CornerFiller</linkType>
+      <linkFlags>
+        <li>Wall</li>
+        <li>Rock</li>
+      </linkFlags>
+      <damageData>
+        <cornerTL>Damage/Corner</cornerTL>
+        <cornerTR>Damage/Corner</cornerTR>
+        <cornerBL>Damage/Corner</cornerBL>
+        <cornerBR>Damage/Corner</cornerBR>
+        <edgeTop>Damage/Edge</edgeTop>
+        <edgeBot>Damage/Edge</edgeBot>
+        <edgeLeft>Damage/Edge</edgeLeft>
+        <edgeRight>Damage/Edge</edgeRight>
+      </damageData>
+    </graphicData>
+    <uiIconPath>Things/Building/Linked/WallSmooth_MenuIcon</uiIconPath>
+    <statBases>
+      <MaxHitPoints>150</MaxHitPoints>
+      <WorkToBuild>135</WorkToBuild>
+      <Flammability>1.0</Flammability>
+    </statBases>
+    <costList>
+      <WoodLog>4</WoodLog>
+    </costList>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <blockWind>true</blockWind>
+    <castEdgeShadows>true</castEdgeShadows>
+    <fillPercent>1</fillPercent>
+    <coversFloor>true</coversFloor>
+    <tickerType>Never</tickerType>
+    <rotatable>false</rotatable>
+    <selectable>true</selectable>
+    <neverMultiSelect>true</neverMultiSelect>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <holdsRoof>true</holdsRoof>
+    <staticSunShadowHeight>1.0</staticSunShadowHeight>
+    <blockLight>true</blockLight>
+    <canOverlapZones>false</canOverlapZones>
+    <fertility>0</fertility>
+    <building>
+      <isInert>true</isInert>
+      <isWall>true</isWall>
+      <ai_chillDestination>false</ai_chillDestination>
+      <blueprintGraphicData>
+        <texPath>Things/Building/Linked/Wall_Blueprint_Atlas</texPath>
+      </blueprintGraphicData>
+    </building>
+  </ThingDef>
+
+</Defs>

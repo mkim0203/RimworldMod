@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <NomadVillage_Faction.label>유목민</NomadVillage_Faction.label>
+  <NomadVillage_Faction.description>가축을 이끌고 떠도는 부족민입니다. 반겨 주는 곳에 마을을 짓고 지내다가 때가 되면 다시 길을 떠납니다.</NomadVillage_Faction.description>
+  <NomadVillage_Faction.fixedName>유목민</NomadVillage_Faction.fixedName>
+  <NomadVillage_Faction.pawnSingular>유목민</NomadVillage_Faction.pawnSingular>
+  <NomadVillage_Faction.pawnsPlural>유목민들</NomadVillage_Faction.pawnsPlural>
+  <NomadVillage_Faction.leaderTitle>지도자</NomadVillage_Faction.leaderTitle>
+</LanguageData>

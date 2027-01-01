@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <NomadVillage_Unload.reportString>TargetA의 짐을 내리는 중.</NomadVillage_Unload.reportString>
+  <NomadVillage_Build.reportString>마을을 짓는 중.</NomadVillage_Build.reportString>
+  <NomadVillage_Clean.reportString>집을 청소하는 중.</NomadVillage_Clean.reportString>
+  <NomadVillage_PlaceBed.reportString>침낭을 펴는 중.</NomadVillage_PlaceBed.reportString>
+  <NomadVillage_Pack.reportString>짐을 싸는 중.</NomadVillage_Pack.reportString>
+  <NomadVillage_TakeCargo.reportString>TargetA의 짐을 내리는 중.</NomadVillage_TakeCargo.reportString>
+  <NomadVillage_TendHerd.reportString>TargetA 돌보는 중.</NomadVillage_TendHerd.reportString>
+  <NomadVillage_Forage.reportString>TargetA 채집 중.</NomadVillage_Forage.reportString>
+  <NomadVillage_Hunt.reportString>TargetA 막아 내는 중.</NomadVillage_Hunt.reportString>
+  <NomadVillage_PickUp.reportString>TargetA 줍는 중.</NomadVillage_PickUp.reportString>
+  <NomadVillage_Store.reportString>창고에 물건을 넣는 중.</NomadVillage_Store.reportString>
+  <NomadVillage_Butcher.reportString>TargetA 도축 중.</NomadVillage_Butcher.reportString>
+  <NomadVillage_Cook.reportString>요리하는 중.</NomadVillage_Cook.reportString>
+  <NomadVillage_Care.reportString>TargetA 치료 중.</NomadVillage_Care.reportString>
+  <NomadVillage_Rescue.reportString>TargetA(을)를 침낭으로 옮기는 중.</NomadVillage_Rescue.reportString>
+  <NomadVillage_Preserve.reportString>페미컨을 만드는 중.</NomadVillage_Preserve.reportString>
+  <NomadVillage_MakeHay.reportString>건초를 만드는 중.</NomadVillage_MakeHay.reportString>
+  <NomadVillage_Tame.reportString>TargetA 길들이는 중.</NomadVillage_Tame.reportString>
+  <NomadVillage_Slaughter.reportString>TargetA 도축 중.</NomadVillage_Slaughter.reportString>
+  <NomadVillage_CutTree.reportString>TargetA 벌목 중.</NomadVillage_CutTree.reportString>
+  <NomadVillage_Herbs.reportString>TargetA 모으는 중.</NomadVillage_Herbs.reportString>
+  <NomadVillage_Herding.reportString>가축을 방목하는 중.</NomadVillage_Herding.reportString>
+  <NomadVillage_Fireside.reportString>모닥불 곁에서 쉬는 중.</NomadVillage_Fireside.reportString>
+</LanguageData>
