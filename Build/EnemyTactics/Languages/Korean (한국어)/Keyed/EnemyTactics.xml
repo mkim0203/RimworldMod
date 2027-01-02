@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <EnemyTactics_SettingRanged>원거리 일점사</EnemyTactics_SettingRanged>
+  <EnemyTactics_SettingRangedDesc>비슷한 무기를 든 적끼리 조를 짜서 함께 이동하고 한 명을 함께 쏩니다. 엄폐를 먼저 하고, 엄폐할 곳이 없으면 뭉쳐서 쏩니다. 폭발형 무기에는 적용되지 않습니다.</EnemyTactics_SettingRangedDesc>
+  <EnemyTactics_SettingSquadSize>한 조의 최대 인원: {0}명</EnemyTactics_SettingSquadSize>
+  <EnemyTactics_SettingMelee>근거리 상대 나누기</EnemyTactics_SettingMelee>
+  <EnemyTactics_SettingMeleeDesc>근접 무기를 든 적이 가장 가까운 상대를 공격하고, 상대가 여럿이면 나뉘어 붙습니다. 계속 달아나는 상대는 쫓기를 그만둡니다.</EnemyTactics_SettingMeleeDesc>
+  <EnemyTactics_SettingMeleePerTarget>상대 한 명에게 붙는 인원: {0}명</EnemyTactics_SettingMeleePerTarget>
+  <EnemyTactics_SettingInterval>판단 간격: {0}초</EnemyTactics_SettingInterval>
+  <EnemyTactics_SettingIntervalDesc>큰 전투에서 게임이 느려지면 늘리세요. 대신 적의 반응이 늦어집니다.</EnemyTactics_SettingIntervalDesc>
+  <EnemyTactics_SettingReset>기본값으로 되돌리기</EnemyTactics_SettingReset>
+  <EnemyTactics_SettingShowSquads>조 표시</EnemyTactics_SettingShowSquads>
+  <EnemyTactics_SettingShowSquadsDesc>적 아래에 조 번호를 표시합니다. 적을 선택하면 조원은 하늘색, 노리는 대상은 빨간색 선으로 이어서 보여 줍니다.</EnemyTactics_SettingShowSquadsDesc>
+  <EnemyTactics_SquadLabel>{0}조</EnemyTactics_SquadLabel>
+  <EnemyTactics_TestMelee>근접 {0} 대 {0}</EnemyTactics_TestMelee>
+  <EnemyTactics_TestRanged>원거리 {0} 대 {0}</EnemyTactics_TestRanged>
+  <EnemyTactics_TestMixed>혼합 {0} 대 {0}</EnemyTactics_TestMixed>
+  <EnemyTactics_TestRounds>{0}판</EnemyTactics_TestRounds>
+  <EnemyTactics_TestOn>적용</EnemyTactics_TestOn>
+  <EnemyTactics_TestOff>미적용</EnemyTactics_TestOff>
+  <EnemyTactics_TestRoundResult>{0}/{1}판: {2} (남은 인원: 적용 {3}명, 미적용 {4}명)</EnemyTactics_TestRoundResult>
+  <EnemyTactics_TestWinOn>적용 쪽 승리</EnemyTactics_TestWinOn>
+  <EnemyTactics_TestWinOff>미적용 쪽 승리</EnemyTactics_TestWinOff>
+  <EnemyTactics_TestDraw>무승부</EnemyTactics_TestDraw>
+  <EnemyTactics_TestBusy>이미 비교 전투가 진행 중입니다.</EnemyTactics_TestBusy>
+  <EnemyTactics_TestSummary>비교 전투 결과: {0}\n\n적용 쪽 승리: {1}판\n미적용 쪽 승리: {2}판\n무승부: {3}판\n\n평균 남은 인원: 적용 {4}명, 미적용 {5}명\n평균 전투 시간: {6}초</EnemyTactics_TestSummary>
+  <EnemyTactics_TestPreparing>비교 전투 준비 중</EnemyTactics_TestPreparing>
+  <EnemyTactics_TestNoEntry>서로 오갈 수 있는 맵 가장자리 두 곳을 찾지 못했습니다.</EnemyTactics_TestNoEntry>
+  <EnemyTactics_TestDamage>적에게 준 평균 피해: 적용 {0}, 미적용 {1}\n아군 오사 평균 피해: 적용 {2}, 미적용 {3}</EnemyTactics_TestDamage>
+  <EnemyTactics_SettingKite>원거리: 물러나며 쏘기(카이팅)</EnemyTactics_SettingKite>
+  <EnemyTactics_SettingKiteDesc>근접 무기를 든 상대가 달려오면 원거리 적이 뒤로 물러나고, 그동안 다른 조원이 쏩니다.</EnemyTactics_SettingKiteDesc>
+  <EnemyTactics_SettingHold>근거리: 지키다가 받아치기</EnemyTactics_SettingHold>
+  <EnemyTactics_SettingHoldDesc>원거리가 쏘는 동안 근거리 적이 옆에서 기다렸다가, 상대가 가까이 오면 받아칩니다. 오래 기다렸거나 근거리 상대가 없으면 돌격합니다.</EnemyTactics_SettingHoldDesc>
+  <EnemyTactics_SettingEncircle>빠른 정착민 감싸기</EnemyTactics_SettingEncircle>
+  <EnemyTactics_SettingEncircleDesc>고주스를 쓴 경우처럼 정착민이 습격자보다 훨씬 빠르면, 쫓아가는 적이 일렬로 따라가지 않고 양옆으로 펼쳐 감쌉니다.</EnemyTactics_SettingEncircleDesc>
+  <EnemyTactics_TestPlayer>{0} 대 {1} ({2})</EnemyTactics_TestPlayer>
+  <EnemyTactics_TestPlayerSummary>직접 조종 시험 결과: {0}\n\n결과: {1}\n남은 정착민: {2}명\n남은 습격자: {3}명\n전투 시간: {4}초\n\n준 피해: {5}\n받은 피해: {6}\n\n이 창을 닫으면 시험용 정착민과 습격자를 치웁니다.</EnemyTactics_TestPlayerSummary>
+  <EnemyTactics_TestPlayerWon>승리</EnemyTactics_TestPlayerWon>
+  <EnemyTactics_TestPlayerLost>패배</EnemyTactics_TestPlayerLost>
+  <EnemyTactics_TestIdeoName>시험용 이념</EnemyTactics_TestIdeoName>
+</LanguageData>

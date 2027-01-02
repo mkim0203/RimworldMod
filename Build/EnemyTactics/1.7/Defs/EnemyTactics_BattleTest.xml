@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <!-- 비교 전투 전용 임무: 기본 습격의 전투 AI에서 건물 파괴를 뺀 것 -->
+  <DutyDef>
+    <defName>EnemyTactics_BattleTest</defName>
+    <alwaysShowWeapon>true</alwaysShowWeapon>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="JobGiver_AIFightEnemies">
+          <targetAcquireRadius>65</targetAcquireRadius>
+          <targetKeepRadius>72</targetKeepRadius>
+        </li>
+        <li Class="JobGiver_AIGotoNearestHostile" />
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+  <!-- 직접 조종하는 시험의 정착민에게만 줍니다. 수치는 이념의 사격 전문가 역할과 같습니다. -->
+  <HediffDef>
+    <defName>EnemyTactics_TestShootingSpecialist</defName>
+    <label>shooting specialist (test)</label>
+    <description>Gives a test colonist the same shooting bonuses as the shooting specialist role.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <defaultLabelColor>(0.6, 0.9, 1)</defaultLabelColor>
+    <stages>
+      <li>
+        <statOffsets>
+          <ShootingAccuracyPawn>7</ShootingAccuracyPawn>
+          <AimingDelayFactor>-0.5</AimingDelayFactor>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+</Defs>

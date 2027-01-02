@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ModMetaData>
+  <name>기술 테스트 (Enemy Tactics)</name>
+  <author>mhkim</author>
+  <packageId>mhkim.enemytactics</packageId>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+  </loadAfter>
+  <description>Hostile factions fight as a team. Shooters with similar weapons form small squads and focus their fire, and gather together when there is no cover. Melee fighters spread out over nearby opponents instead of all chasing the same one. Explosive weapons work as in the base game.</description>
+</ModMetaData>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <EnemyTactics_SettingRanged>Ranged focus fire</EnemyTactics_SettingRanged>
+  <EnemyTactics_SettingRangedDesc>Enemies with similar weapons form squads and shoot the same target. They approach together, use cover first, and gather when there is none. Explosive weapons are not affected.</EnemyTactics_SettingRangedDesc>
+  <EnemyTactics_SettingSquadSize>Maximum squad size: {0}</EnemyTactics_SettingSquadSize>
+  <EnemyTactics_SettingMelee>Spread melee attackers</EnemyTactics_SettingMelee>
+  <EnemyTactics_SettingMeleeDesc>Melee enemies attack the nearest opponent and spread out when there are several. They stop chasing an opponent who keeps running away.</EnemyTactics_SettingMeleeDesc>
+  <EnemyTactics_SettingMeleePerTarget>Melee attackers per opponent: {0}</EnemyTactics_SettingMeleePerTarget>
+  <EnemyTactics_SettingInterval>Decision interval: {0} seconds</EnemyTactics_SettingInterval>
+  <EnemyTactics_SettingIntervalDesc>Raise this if large battles slow the game down. Enemies will react more slowly.</EnemyTactics_SettingIntervalDesc>
+  <EnemyTactics_SettingReset>Reset to defaults</EnemyTactics_SettingReset>
+  <EnemyTactics_SettingShowSquads>Show squads</EnemyTactics_SettingShowSquads>
+  <EnemyTactics_SettingShowSquadsDesc>Shows a squad number under each enemy. Select an enemy to see lines to squad members (blue) and to the target (red).</EnemyTactics_SettingShowSquadsDesc>
+  <EnemyTactics_SquadLabel>Squad {0}</EnemyTactics_SquadLabel>
+  <EnemyTactics_TestMelee>Melee {0} vs {0}</EnemyTactics_TestMelee>
+  <EnemyTactics_TestRanged>Ranged {0} vs {0}</EnemyTactics_TestRanged>
+  <EnemyTactics_TestMixed>Mixed {0} vs {0}</EnemyTactics_TestMixed>
+  <EnemyTactics_TestRounds>{0} round(s)</EnemyTactics_TestRounds>
+  <EnemyTactics_TestOn>ON</EnemyTactics_TestOn>
+  <EnemyTactics_TestOff>OFF</EnemyTactics_TestOff>
+  <EnemyTactics_TestRoundResult>Round {0}/{1}: {2} (still standing: ON {3}, OFF {4})</EnemyTactics_TestRoundResult>
+  <EnemyTactics_TestWinOn>ON side won</EnemyTactics_TestWinOn>
+  <EnemyTactics_TestWinOff>OFF side won</EnemyTactics_TestWinOff>
+  <EnemyTactics_TestDraw>draw</EnemyTactics_TestDraw>
+  <EnemyTactics_TestBusy>A comparison battle is already running.</EnemyTactics_TestBusy>
+  <EnemyTactics_TestSummary>Comparison battle finished: {0}\n\nWins with Enemy Tactics: {1}\nWins without: {2}\nDraws: {3}\n\nAverage still standing: ON {4}, OFF {5}\nAverage battle length: {6} seconds</EnemyTactics_TestSummary>
+  <EnemyTactics_TestPreparing>Preparing the comparison battle</EnemyTactics_TestPreparing>
+  <EnemyTactics_TestNoEntry>Could not find two map edges that connect to each other.</EnemyTactics_TestNoEntry>
+  <EnemyTactics_TestDamage>Average damage to enemies: ON {0}, OFF {1}\nAverage friendly fire damage: ON {2}, OFF {3}</EnemyTactics_TestDamage>
+  <EnemyTactics_SettingKite>Ranged: fall back from melee</EnemyTactics_SettingKite>
+  <EnemyTactics_SettingKiteDesc>Ranged enemies step back when a melee opponent charges them, while their squad keeps shooting.</EnemyTactics_SettingKiteDesc>
+  <EnemyTactics_SettingHold>Melee: guard and counter</EnemyTactics_SettingHold>
+  <EnemyTactics_SettingHoldDesc>While ranged allies are shooting, melee enemies wait beside them and strike when opponents come close. They charge after a while, or when no melee opponents are left.</EnemyTactics_SettingHoldDesc>
+  <EnemyTactics_SettingEncircle>Surround fast colonists</EnemyTactics_SettingEncircle>
+  <EnemyTactics_SettingEncircleDesc>When a colonist is much faster than the raiders, such as on go-juice, the raiders chasing them fan out to both sides and close in instead of following in a line.</EnemyTactics_SettingEncircleDesc>
+  <EnemyTactics_TestPlayer>{0} vs {1} ({2})</EnemyTactics_TestPlayer>
+  <EnemyTactics_TestPlayerSummary>Player battle finished: {0}\n\nResult: {1}\nYour colonists still standing: {2}\nRaiders still standing: {3}\nTime: {4} seconds\n\nDamage you dealt: {5}\nDamage you took: {6}\n\nThe test colonists and raiders will be removed when you close this window.</EnemyTactics_TestPlayerSummary>
+  <EnemyTactics_TestPlayerWon>you won</EnemyTactics_TestPlayerWon>
+  <EnemyTactics_TestPlayerLost>you lost</EnemyTactics_TestPlayerLost>
+  <EnemyTactics_TestIdeoName>Test ideoligion</EnemyTactics_TestIdeoName>
+</LanguageData>
